@@ -173,6 +173,7 @@ const ACTIONS = [
   [/▾/, () => UI.toast('Filter options open here.')],
   [/^search$/i, () => { location.href = 'clients.html'; }],
   [/^(add key|set up|finish|switch on)$/i, (l) => UI.toast(l + ': part of the setup when the CRM goes live.')],
+  [/^(roles and permissions|services and fees|company details)$/i, (l) => UI.toast(l + ': this settings section comes in the full build.')],
   [/^(not yet|no action needed)$/i, () => UI.toast('Nothing to do here for now.')]
 ];
 
