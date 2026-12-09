@@ -50,10 +50,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   /* Page content */
   .zk-main{padding:18px 16px 28px!important;gap:16px!important}
   .zk-main h1{font-size:26px!important;line-height:1.15!important}
+  .zk-main h1[style*="font-size: 24px"]{font-size:20px!important}
+  .zk-main div[style*="width: 56px; height: 56px"]{width:44px!important;height:44px!important;font-size:15px!important}
+  .zk-main div:has(> div[style*="width: 56px; height: 56px"]){align-items:flex-start!important;gap:12px!important}
   .zk-main [style*="flex: "]{min-width:0}
   .zk-main [style*="1 360px"],.zk-main [style*="1 320px"],.zk-main [style*="1 340px"],.zk-main [style*="1 460px"],.zk-main [style*="1 520px"],.zk-main [style*="1 560px"],.zk-main [style*="1 600px"]{flex-basis:100%!important}
-  .zk-main section,.zk-main article{padding-left:14px!important;padding-right:14px!important}
-  .zk-main [aria-label="Key numbers"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .zk-main section[style*="background"],.zk-main article[style*="background"]{padding-left:14px!important;padding-right:14px!important}
+  .zk-main [aria-label="Summary"],.zk-main [aria-label="Totals"],.zk-main [aria-label="Key numbers"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
   .zk-main [aria-label="Key numbers"] > a{padding:12px!important}
   .zk-main [style*="grid-template-columns: 170px 1fr 28px"]{grid-template-columns:96px 1fr 28px!important}
   .zk-main button{min-height:40px}
