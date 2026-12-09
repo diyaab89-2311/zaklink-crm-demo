@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ZAKLINK CRM · Renewals</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+h1,h2,h3{font-family:"Instrument Sans",Inter,system-ui,sans-serif}
+body{margin:0;background:#F4EDE4}
+a{color:#0E0E10}a:hover{color:#B3241D}
+</style>
+<link rel="stylesheet" href="zk.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="zk.js"></script>
+<script type="text/zk-template" id="t-Sidebar">
+
+<nav aria-label="Main menu" style="box-sizing: border-box; width: 100%; min-height: 900px; background: #0E0E10; color: #F4EDE4; font-family: Inter, system-ui, sans-serif; padding: 26px 14px 22px; display: flex; flex-direction: column; gap: 26px">
+  <a href="dashboard.html" aria-label="ZAKLINK home" style="display: flex; flex-direction: column; align-items: center; gap: 0; padding: 4px 10px 6px; text-decoration: none; color: #F4EDE4">
+    <span style="font-family: 'Instrument Sans', Inter, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: 0.12em; line-height: 1">ZAKLINK</span>
+    <span style="width: 34px; height: 2px; background: #E03A2F; margin-top: 8px"></span>
+    <span style="font-family: 'Instrument Sans', Inter, sans-serif; font-size: 8.5px; font-weight: 400; letter-spacing: 0.3em; color: #A9A49E; margin-top: 8px">CORPORATE SERVICES DUBAI</span>
+  </a>
+
+  <div style="display: flex; flex-direction: column; gap: 20px; flex: 1">
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <a href="dashboard.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Dashboard.color}}; background: {{n.Dashboard.bg}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Dashboard.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+        <span style="flex: 1">Dashboard</span>
+      </a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8A857F; padding: 0 12px 6px">WORK</div>
+      <a href="clients.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Clients.color}}; background: {{n.Clients.bg}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Clients.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16"></path><path d="M16 9h2a2 2 0 012 2v10"></path><path d="M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>
+        <span style="flex: 1">Clients</span><span style="font-size: 12px; color: #8A857F">20</span>
+      </a>
+      <a href="projects.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Projects.color}}; background: {{n.Projects.bg}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Projects.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>
+        <span style="flex: 1">Projects</span><span style="font-size: 12px; color: #8A857F">17</span>
+      </a>
+      <a href="tasks.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Tasks.color}}; background: {{n.Tasks.bg}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Tasks.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>
+        <span style="flex: 1">Tasks</span><span style="font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 2px; background: #DA3529; color: #FFFFFF">2</span>
+      </a>
+      <a href="renewals.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Renewals.color}}; background: {{n.Renewals.bg}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Renewals.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+        <span style="flex: 1">Renewals</span><span style="font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 2px; background: #DA3529; color: #FFFFFF">2</span>
+      </a>
+    </div>
+
+
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8A857F; padding: 0 12px 6px">SETUP</div>
+      <a href="processes.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Processes.color}}; background: {{n.Processes.bg}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Processes.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"></path><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"></path></svg>
+        <span style="flex: 1">Processes</span><span style="font-size: 12px; color: #8A857F">12</span>
+      </a>
+      </div>
+
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8A857F; padding: 0 12px 6px; display: flex; align-items: center; gap: 6px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>ADMIN ONLY</div>
+      <a href="analytics.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Analytics.color}}; background: {{n.Analytics.bg}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Analytics.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"></path></svg>
+        <span style="flex: 1">Analytics</span>
+      </a>
+      <a href="settings.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Settings.color}}; background: {{n.Settings.bg}}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Settings.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>
+        <span style="flex: 1">Settings</span>
+      </a>
+    </div>
+  </div>
+
+  <div style="background: #18171A; border-radius: 2px; padding: 12px; display: flex; align-items: center; gap: 10px">
+    <span style="width: 36px; height: 36px; border-radius: 2px; background: #F4EDE4; color: #0E0E10; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none">FZ</span>
+    <span style="flex: 1; min-width: 0">
+      <span style="display: block; font-size: 13.5px; font-weight: 600">Firas Zakout</span>
+      <span style="display: block; font-size: 12px; color: #A9A49E">Admin</span>
+    </span>
+    <a href="index.html" aria-label="Sign out" style="width: 32px; height: 32px; border-radius: 2px; display: flex; align-items: center; justify-content: center; color: #B6B0AA">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3"></path><path d="M10 16l-4-4 4-4M6 12h10"></path></svg>
+    </a>
+  </div>
+</nav>
+</script>
+<script>ZK.def("Sidebar", (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const cur = this.props.current ?? 'Dashboard';
+    const n = {};
+    ['Dashboard', 'Clients', 'Projects', 'Tasks', 'Renewals', 'Processes', 'Analytics', 'Settings'].forEach((k) => {
+      const on = k === cur;
+      n[k] = { bg: on ? '#1D1C1E' : 'transparent', color: on ? '#F4EDE4' : '#B3B0AD', icon: on ? '#E03A2F' : '#87837F' };
+    });
+    return { n };
+  }
+}
+
+return Component; })());</script>
+<script type="text/zk-template" id="t-TopBar">
+
+<header style="box-sizing: border-box; width: 100%; min-height: 68px; padding: 12px 32px; background: #FFFCF7; border-bottom: 1px solid #E2D8CB; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: Inter, system-ui, sans-serif; color: #0E0E10">
+  <label style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 14px; background: #F4EDE4; border-radius: 2px; flex: 1 1 280px; max-width: 520px; color: #64615E">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input aria-label="Search everything" placeholder="Search clients, projects, Emirates IDs…" style="border: 0; outline: 0; font: inherit; font-size: 14px; flex: 1; min-width: 0; background: transparent; color: #0E0E10">
+    <span style="font-size: 11.5px; font-weight: 600; color: #5E5A56; background: #FFFCF7; border-radius: 2px; padding: 2px 7px">⌘K</span>
+  </label>
+  <div style="flex: 1"></div>
+  <button style="height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: #DA3529; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New
+  </button>
+  <button aria-label="Help" style="width: 44px; height: 44px; border: 0; border-radius: 2px; background: #F4EDE4; color: #413F3E; display: flex; align-items: center; justify-content: center">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"></path></svg>
+  </button>
+  <button aria-label="Notifications, 3 new" style="position: relative; width: 44px; height: 44px; border: 0; border-radius: 2px; background: #F4EDE4; color: #413F3E; display: flex; align-items: center; justify-content: center">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 004 0"></path></svg>
+    <span style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 4px; background: #DA3529; border: 2px solid #F4EDE4"></span>
+  </button>
+</header>
+</script>
+<script>ZK.def("TopBar", (function () {
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+return Component; })());</script>
+<script type="text/zk-template" id="t-Renewals">
+
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #0E0E10; background: #F4EDE4">
+  <div style="flex: 1 1 232px; background: #0E0E10">
+    <dc-import name="Sidebar" current="Renewals" hint-size="100%,900px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+  <dc-import name="TopBar" hint-size="100%,68px"></dc-import>
+  <main style="box-sizing: border-box; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 18px">
+    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div>
+        <p style="margin: 0 0 8px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #B3241D">Work · Renewals</p>
+        <h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">Renewals</h1>
+        <p style="margin: 4px 0 0; font-size: 13.5px; color: #5E5A56">Licences, visas, Emirates IDs, Ejari and tax deadlines. Expiry = issue date + term − 1 day.</p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+        <div role="tablist" aria-label="View" style="display: flex; gap: 4px; background: #E9E1D5; padding: 3px; border-radius: 2px">
+          <button role="tab" aria-selected="true" style="border: 0; font: inherit; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 2px; background: #FFFCF7; color: #0E0E10">List</button>
+          <button role="tab" aria-selected="false" style="border: 0; font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 2px; background: transparent; color: #413F3E">Calendar</button>
+        </div>
+        <button style="height: 40px; padding: 0 12px; border: 1px solid #D9CFC2; border-radius: 2px; background: #FFFCF7; font: inherit; font-size: 13px; color: #0E0E10">Item: All ▾</button>
+        <button style="height: 40px; padding: 0 16px; border: 0; border-radius: 2px; background: #DA3529; color: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 600">+ Add renewal</button>
+      </div>
+    </header>
+
+    <section aria-label="Summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+      <div style="background: #DA3529; color: #FFFFFF; border-radius: 2px; padding: 14px 16px"><div style="font-size: 13px; opacity: 0.9">Overdue</div><div style="font-size: 28px; font-weight: 700">2</div></div>
+      <div style="background: #FFFCF7; border: 1px solid #E2D8CB; border-radius: 2px; padding: 14px 16px"><div style="font-size: 13px; color: #5E5A56">Next 30 days</div><div style="font-size: 28px; font-weight: 700">1</div></div>
+      <div style="background: #FFFCF7; border: 1px solid #E2D8CB; border-radius: 2px; padding: 14px 16px"><div style="font-size: 13px; color: #5E5A56">31 – 90 days</div><div style="font-size: 28px; font-weight: 700">2</div></div>
+      <div style="background: #FFFCF7; border: 1px solid #E2D8CB; border-radius: 2px; padding: 14px 16px"><div style="font-size: 13px; color: #5E5A56">Later</div><div style="font-size: 28px; font-weight: 700">7</div></div>
+    </section>
+
+    <section style="background: #FFFCF7; border: 1px solid #E2D8CB; border-radius: 2px; overflow-x: auto">
+      <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 1040px">
+        <thead><tr style="text-align: left; color: #64615E; font-size: 12px; background: #F8F3EC">
+          <th style="padding: 12px 10px 12px 20px; font-weight: 500">Due</th>
+          <th style="padding: 12px 10px; font-weight: 500">Client</th>
+          <th style="padding: 12px 10px; font-weight: 500">Item</th>
+          <th style="padding: 12px 10px; font-weight: 500">Expiry</th>
+          <th style="padding: 12px 10px; font-weight: 500">Reminders (days before)</th>
+          <th style="padding: 12px 10px; font-weight: 500">Client alerts</th>
+          <th style="padding: 12px 20px 12px 10px; font-weight: 500; text-align: right"><span style="position: absolute; left: -9999px">Action</span></th>
+        </tr></thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+            <tr style="border-top: 1px solid #EAE2D6">
+              <td style="padding: 12px 10px 12px 20px"><span style="font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 2px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; {{r.pill}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: currentColor"></span>{{r.due}}</span></td>
+              <td style="padding: 12px 10px"><span style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; border-radius: 2px; background: {{r.av}}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">{{r.ini}}</span><a href="client.html" style="font-weight: 600; text-decoration: none">{{r.client}}</a></span></td>
+              <td style="padding: 12px 10px; color: #413F3E">{{r.item}}</td>
+              <td style="padding: 12px 10px; color: #413F3E; white-space: nowrap">{{r.date}}</td>
+              <td style="padding: 12px 10px">
+                <span style="display: flex; gap: 4px" aria-label="{{r.ladderLabel}}">
+                  <sc-for list="{{r.ladder}}" as="s" hint-placeholder-count="6">
+                    <span style="min-width: 26px; text-align: center; font-size: 11px; font-weight: 600; padding: 3px 0; border-radius: 2px; {{s.style}}">{{s.d}}</span>
+                  </sc-for>
+                </span>
+              </td>
+              <td style="padding: 12px 10px; color: {{r.alertColor}}">{{r.alerts}}</td>
+              <td style="padding: 12px 20px 12px 10px; text-align: right"><button style="height: 32px; padding: 0 12px; border: 1px solid #D9CFC2; border-radius: 2px; background: #FFFCF7; font: inherit; font-size: 12.5px; font-weight: 600; color: #0E0E10; white-space: nowrap">Mark renewed</button></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </section>
+    <p style="margin: 0; font-size: 12.5px; color: #5E5A56; display: flex; flex-wrap: wrap; gap: 16px">
+      <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #0E0E10; vertical-align: -1px"></span> Stage passed</span>
+      <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #DA3529; vertical-align: -1px"></span> Next stage</span>
+      <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: #E9E2D8; vertical-align: -1px"></span> Upcoming</span>
+      <span>Marking renewed creates the next renewal automatically. No daily or overdue messages.</span>
+    </p>
+  </main>
+  </div>
+</div>
+</script>
+<script>ZK.def("Renewals", (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const P = { red: 'background:#F6DCD6;color:#8E1C15', amber: 'background:#F3E3C4;color:#6E4A0E', grey: 'background:#E9E2D8;color:#4D4A47' };
+    const AV = (n) => { const c = ['#DA3529', '#0E0E10', '#46575F', '#2E5A2B', '#8A5300', '#5B3A8E']; let h = 0; for (const ch of n) h = (h * 31 + ch.charCodeAt(0)) % 997; const w = n.replace(/[^A-Za-z ]/g, ' ').trim().split(/\s+/); return { ini: (w[0][0] + (w[1] ? w[1][0] : '')).toUpperCase(), av: c[h % c.length] }; };
+    const stages = [90, 60, 30, 15, 5, 0];
+    const ladder = (days) => {
+      const next = stages.find((s) => s <= days);
+      return stages.map((s) => ({ d: s === 0 ? 'Day' : String(s),
+        style: s > days ? 'background:#0E0E10;color:#FFFFFF' : s === next ? 'background:#DA3529;color:#FFFFFF' : 'background:#E9E2D8;color:#4D4A47' }));
+    };
+    const r = (days, client, item, date, alerts) => Object.assign(AV(client), {
+      due: days < 0 ? 'Overdue ' + (-days) + 'd' : days + ' days', pill: days < 0 ? P.red : days <= 30 ? P.amber : P.grey,
+      client, item, date, alerts: alerts ? 'On' : 'Off (ADGM)', alertColor: alerts ? '#2E5A2B' : '#64615E',
+      ladder: ladder(days), ladderLabel: 'Reminder stages for ' + item });
+    return { rows: [
+      r(-19, 'Northgate HR Consultancy', 'Trade licence', '18 Nov 2026', true),
+      r(-17, 'Northgate HR Consultancy', 'Ejari', '20 Nov 2026', true),
+      r(22, 'Northgate HR Consultancy', 'Establishment card', '29 Dec 2026', true),
+      r(64, 'NG Holdings SPV Ltd', 'Trade licence', '9 Feb 2027', false),
+      r(71, 'Harbour Lane 2 SPV Ltd', 'Trade licence', '16 Feb 2027', false),
+      r(149, 'Meridian Management', 'Trade licence', '5 May 2027', true),
+      r(196, 'NG Liftworks Holdings Ltd', 'Trade licence', '21 Jun 2027', false),
+      r(303, 'Brightline Marketing', 'Trade licence', '6 Oct 2027', true),
+      r(331, 'ORBITAL TECH FZ L.L.C', 'Trade licence', '3 Nov 2027', true),
+      r(332, 'Sandcrest FZ', 'Trade licence', '4 Nov 2027', true),
+      r(3599, 'Karim Nassar', 'Golden Visa + Emirates ID', '14 Oct 2036', true)
+    ] };
+  }
+}
+
+return Component; })());</script>
+<script>ZK.mount("Renewals");</script>
+</body>
+</html>
