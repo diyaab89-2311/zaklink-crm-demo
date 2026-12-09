@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E10">
 <meta name="robots" content="noindex, nofollow">
 <title>ZAKLINK CRM · Dashboard</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<script>if (window.innerWidth < 700 && !sessionStorage.zkDesk) location.replace("mobile.html");</script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 h1,h2,h3{font-family:"Instrument Sans",Inter,system-ui,sans-serif}
@@ -105,7 +105,7 @@ class Component extends DCLogic {
 return Component; })());</script>
 <script type="text/zk-template" id="t-TopBar">
 
-<header style="box-sizing: border-box; width: 100%; min-height: 68px; padding: 12px 32px; background: #FFFCF7; border-bottom: 1px solid #E2D8CB; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: Inter, system-ui, sans-serif; color: #0E0E10">
+<header class="zk-top" style="box-sizing: border-box; width: 100%; min-height: 68px; padding: 12px 32px; background: #FFFCF7; border-bottom: 1px solid #E2D8CB; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: Inter, system-ui, sans-serif; color: #0E0E10">
   <label style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 14px; background: #F4EDE4; border-radius: 2px; flex: 1 1 280px; max-width: 520px; color: #64615E">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
     <input aria-label="Search everything" placeholder="Search clients, projects, Emirates IDs…" style="border: 0; outline: 0; font: inherit; font-size: 14px; flex: 1; min-width: 0; background: transparent; color: #0E0E10">
@@ -133,12 +133,12 @@ return Component; })());</script>
 <script type="text/zk-template" id="t-Main">
 
 <div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #0E0E10; background: #F4EDE4">
-  <div style="flex: 1 1 232px; background: #0E0E10">
+  <div class="zk-side" style="flex: 1 1 232px; background: #0E0E10">
     <dc-import name="Sidebar" current="Dashboard" hint-size="100%,900px"></dc-import>
   </div>
-  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+  <div class="zk-body" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
   <dc-import name="TopBar" hint-size="100%,68px"></dc-import>
-  <main style="box-sizing: border-box; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 22px">
+  <main class="zk-main" style="box-sizing: border-box; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 22px">
     <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
       <div>
         <p style="margin: 0; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #B3241D">Monday · 7 December 2026</p>

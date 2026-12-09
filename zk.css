@@ -25,3 +25,73 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .zk-list{list-style:none;margin:0;padding:0}
 .zk-list li{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-top:1px solid #EAE2D6;font-size:13.5px}
 .zk-list li:first-child{border-top:0}.zk-list span{color:#64615E;font-size:13px}.zk-list a{color:#B3241D;font-weight:600;font-size:13px}
+
+/* ---------- Phone shell (hidden on desktop) ---------- */
+.zk-mh,.zk-mnav{display:none}
+@media (max-width: 760px){
+  body.zk-app{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .zk-side,.zk-top{display:none!important}
+  .zk-body{flex-basis:100%!important}
+  .zk-mh{display:flex;position:sticky;top:0;z-index:40;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:#0E0E10;color:#F4EDE4}
+  .zk-mh .zk-logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#F4EDE4}
+  .zk-mh .zk-logo b{font:500 18px/1 "Instrument Sans",Inter,sans-serif;letter-spacing:.12em}
+  .zk-mh .zk-logo i{display:block;width:24px;height:2px;background:#E03A2F;margin-top:5px}
+  .zk-mh .zk-logo small{font:400 6.5px "Instrument Sans",Inter,sans-serif;letter-spacing:.3em;color:#A9A49E;margin-top:5px}
+  .zk-mh .zk-acts{display:flex;gap:6px}
+  .zk-mh button{position:relative;width:44px;height:44px;border:0;border-radius:2px;background:#1D1C1E;color:#F4EDE4;display:flex;align-items:center;justify-content:center}
+  .zk-mh button.red{background:#DA3529;color:#FFFFFF}
+  .zk-mh .dot{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:4px;background:#E03A2F;border:2px solid #1D1C1E}
+  .zk-mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:#FFFCF7;border-top:1px solid #E2D8CB;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .zk-mnav a{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;justify-content:center;text-decoration:none;color:#5E5A56;font:500 11px Inter,sans-serif}
+  .zk-mnav a.on{color:#B3241D;font-weight:650}
+  .zk-mnav a.on::before{content:"";position:absolute;top:-6px;width:24px;height:2px;background:#DA3529}
+  .zk-mnav .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#DA3529;color:#fff;font:700 10px/16px Inter,sans-serif;text-align:center}
+
+  /* Page content */
+  .zk-main{padding:18px 16px 28px!important;gap:16px!important}
+  .zk-main h1{font-size:26px!important;line-height:1.15!important}
+  .zk-main [style*="flex: "]{min-width:0}
+  .zk-main [style*="1 360px"],.zk-main [style*="1 320px"],.zk-main [style*="1 340px"],.zk-main [style*="1 460px"],.zk-main [style*="1 520px"],.zk-main [style*="1 560px"],.zk-main [style*="1 600px"]{flex-basis:100%!important}
+  .zk-main section,.zk-main article{padding-left:14px!important;padding-right:14px!important}
+  .zk-main [aria-label="Key numbers"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .zk-main [aria-label="Key numbers"] > a{padding:12px!important}
+  .zk-main [style*="grid-template-columns: 170px 1fr 28px"]{grid-template-columns:96px 1fr 28px!important}
+  .zk-main button{min-height:40px}
+
+  /* Tables become stacked cards */
+  .zk-main table{min-width:0!important;width:100%!important}
+  .zk-main thead{display:none}
+  .zk-main table,.zk-main tbody,.zk-main tr,.zk-main td{display:block;box-sizing:border-box}
+  .zk-main td{width:auto!important;padding:3px 0!important;text-align:left!important;border:0!important}
+  .zk-main tr{position:relative;padding:12px 14px!important;border-top:1px solid #EAE2D6}
+  .zk-main tr:has(input[type="checkbox"]){padding-left:46px!important}
+  .zk-main td:has(> input[type="checkbox"]){position:absolute;left:14px;top:14px;padding:0!important}
+  .zk-main [style*="overflow-x: auto"]:has(table){overflow:visible!important}
+
+  /* Projects board: swipe between columns */
+  .zk-kanban-wrap{margin:0 -16px;padding:0 16px 8px!important;scroll-snap-type:x mandatory;scroll-padding:0 16px}
+  .zk-kanban{min-width:0!important}
+  .zk-kanban > section{flex:0 0 84%!important;min-width:0!important;scroll-snap-align:start}
+
+  /* Settings menu becomes a chip row */
+  .zk-setnav{flex:1 1 100%!important;max-width:none!important;flex-direction:row!important;overflow-x:auto;gap:6px!important;padding-bottom:4px}
+  .zk-setnav a{flex:none;white-space:nowrap;min-height:38px!important;border:1px solid #E2D8CB;background:#FFFCF7!important}
+
+  /* Sign-in */
+  .zk-login-brand{flex:none!important;width:100%;min-height:0!important;padding:28px 20px!important;gap:22px!important}
+  .zk-login-brand p[style*="font-size: 46px"]{font-size:28px!important}
+  .zk-login-brand > p:last-child{display:none}
+  .zk-login-form{flex:none!important;width:100%;padding:28px 20px 40px!important;align-items:flex-start!important}
+
+  /* Forms, sheets and toasts */
+  #zk-modal{padding:0;align-items:flex-end}
+  .zk-box{width:100%;max-height:92vh;border-left:0;border-right:0;border-bottom:0}
+  .zk-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .zk-foot .zk-btn{flex:1}
+  .zk-grid{grid-template-columns:1fr}
+  .zk-field input,.zk-field select,.zk-field textarea,#app input:not([type="checkbox"]){font-size:16px!important}
+  #zk-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .zk-menu a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 4px;border-top:1px solid #EAE2D6;color:#0E0E10;text-decoration:none;font-size:15px;font-weight:550}
+  .zk-menu a:first-child{border-top:0}
+  .zk-menu small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#B3241D;display:block;margin:14px 0 4px}
+}

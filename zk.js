@@ -64,7 +64,7 @@ const ZK = {
     c.props = props;
     return this.nodes(this.tree(name), c.renderVals(), key);
   },
-  mount(name) { this.page = name; this.root = document.getElementById('app'); this.render(); },
+  mount(name) { this.page = name; this.root = document.getElementById('app'); this.render(); if (this.root.querySelector('.zk-side')) Shell.build(name); },
   render() {
     this.handlers = [];
     this.root.innerHTML = this.comp(this.page, {}, 'p');
@@ -193,3 +193,46 @@ document.addEventListener('keydown', (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { const s = document.querySelector('input[aria-label="Search everything"]'); if (s) { e.preventDefault(); s.focus(); } }
   if (e.key === 'Enter' && e.target.matches && e.target.matches('input[aria-label="Search everything"]')) location.href = 'clients.html';
 });
+
+/* ---------- Phone shell: top bar, bottom menu, full menu ---------- */
+const Shell = {
+  icon: {
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    clients: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .8 3.2 2.5 3.5 5.2"/>',
+    projects: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M9 4v16M15 4v16"/>',
+    tasks: '<rect x="3.5" y="3.5" width="17" height="17" rx="1"/><path d="M8 12l3 3 5-6"/>',
+    renewals: '<rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+  },
+  svg(n, s) { return '<svg width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + this.icon[n] + '</svg>'; },
+  build(page) {
+    document.body.classList.add('zk-app');
+    const on = { Main: 'home', Clients: 'clients', Client: 'clients', Projects: 'projects', Tasks: 'tasks', Renewals: 'renewals' }[page];
+    const h = document.createElement('header'); h.className = 'zk-mh';
+    h.innerHTML = '<a class="zk-logo" href="dashboard.html" aria-label="ZAKLINK home"><b>ZAKLINK</b><i></i><small>CORPORATE SERVICES DUBAI</small></a>' +
+      '<div class="zk-acts"><button data-m="search" aria-label="Search">' + this.svg('search', 20) + '</button><button data-m="notes" aria-label="Notifications">' + this.svg('bell', 20) + '<span class="dot"></span></button><button data-m="new" class="red" aria-label="Create new">' + this.svg('plus', 20) + '</button><button data-m="menu" aria-label="Menu">' + this.svg('menu', 20) + '</button></div>';
+    document.body.insertBefore(h, this.rootEl());
+    const items = [['home', 'Home', 'dashboard.html'], ['clients', 'Clients', 'clients.html'], ['projects', 'Projects', 'projects.html'], ['tasks', 'Tasks', 'tasks.html', 2], ['renewals', 'Renewals', 'renewals.html', 2]];
+    const n = document.createElement('nav'); n.className = 'zk-mnav'; n.setAttribute('aria-label', 'Main menu');
+    n.innerHTML = items.map(([k, l, href, b]) => '<a href="' + href + '"' + (k === on ? ' class="on" aria-current="page"' : '') + '>' + this.svg(k) + (b ? '<span class="badge">' + b + '</span>' : '') + l + '</a>').join('');
+    document.body.appendChild(n);
+    h.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-m]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+      ({ search: () => this.search(), notes: FORMS.notes, new: FORMS.newMenu, menu: () => this.menu() })[b.dataset.m]();
+    });
+  },
+  rootEl() { return document.getElementById('app'); },
+  search() {
+    const m = UI.modal('Search', '<form id="zk-s"><label class="zk-field">Find a client, project or Emirates ID<input type="search" placeholder="e.g. Northgate or ZL-0001" enterkeyhint="search"></label></form>');
+    m.querySelector('form').onsubmit = (e) => { e.preventDefault(); location.href = 'clients.html'; };
+  },
+  menu() {
+    const a = (href, label, extra) => '<a href="' + href + '">' + label + '<span>' + (extra || '›') + '</span></a>';
+    UI.modal('Menu', '<div class="zk-menu"><small>Work</small>' + a('dashboard.html', 'Dashboard') + a('clients.html', 'Clients', '20') + a('projects.html', 'Projects', '17') + a('tasks.html', 'Tasks', '2 late') + a('renewals.html', 'Renewals', '2 overdue') +
+      '<small>Setup</small>' + a('processes.html', 'Processes', '12') + '<small>Admin only</small>' + a('analytics.html', 'Analytics') + a('settings.html', 'Settings') + a('import.html', 'Import from Zoho Practice') +
+      '<small>Firas Zakout · Admin</small>' + a('index.html', 'Sign out') + '</div>');
+  }
+};
