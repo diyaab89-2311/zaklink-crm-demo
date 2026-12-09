@@ -31,7 +31,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (max-width: 760px){
   body.zk-app{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .zk-side,.zk-top{display:none!important}
-  .zk-body{flex-basis:100%!important}
+  .zk-page{flex-basis:100%!important}
   .zk-mh{display:flex;position:sticky;top:0;z-index:40;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:#0E0E10;color:#F4EDE4}
   .zk-mh .zk-logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#F4EDE4}
   .zk-mh .zk-logo b{font:500 18px/1 "Instrument Sans",Inter,sans-serif;letter-spacing:.12em}
