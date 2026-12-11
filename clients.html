@@ -3,89 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E0E10">
+<meta name="theme-color" content="#FAF9F7">
 <meta name="robots" content="noindex, nofollow">
 <title>ZAKLINK CRM · Clients</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-h1,h2,h3{font-family:"Instrument Sans",Inter,system-ui,sans-serif}
-body{margin:0;background:#F4EDE4}
-a{color:#0E0E10}a:hover{color:#B3241D}
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style data-ui>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F7;color:#0E0E10;font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Instrument Sans",Inter,system-ui,sans-serif;margin:0;letter-spacing:-0.01em;font-weight:600}
+h1{font-size:22px;line-height:1.2}h2{font-size:14.5px}h3{font-size:13.5px}
+p{margin:0}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:flex;min-height:100vh}
+.zk-side{flex:0 0 216px;position:sticky;top:0;height:100vh;align-self:flex-start}
+.zk-page{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.zk-main{width:100%;max-width:1180px;padding:32px 40px 64px;display:flex;flex-direction:column;gap:32px}
+.zk-main.wide{max-width:none}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sub{margin-top:4px;font-size:13px;color:#6B6863}
+.mute{color:#6B6863}.faint{color:#9A968F}
+.sm{font-size:12.5px}.xs{font-size:12px}
+.num{font-variant-numeric:tabular-nums}
+.row-g{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{height:34px;padding:0 13px;border-radius:6px;border:1px solid #E6E3DE;background:#FFFFFF;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#CFCAC2}
+.btn.pri{background:#0E0E10;border-color:#0E0E10;color:#FFFFFF}
+.btn.pri:hover{background:#2A2A2D}
+.btn.ghost{border-color:transparent;background:transparent;color:#4A4744}
+.btn.ghost:hover{background:#F1EFEB}
+.btn.s{height:28px;padding:0 10px;font-size:12.5px}
+.link{color:#B3241D;font-weight:500;font-size:13px}
+.link:hover{text-decoration:underline}
+.seg{display:inline-flex;gap:2px;padding:2px;background:#F0EEEA;border-radius:7px}
+.seg button{border:0;background:transparent;height:28px;padding:0 11px;border-radius:5px;font-size:12.5px;font-weight:500;color:#6B6863}
+.seg button[aria-selected="true"]{background:#FFFFFF;color:#0E0E10;box-shadow:0 1px 2px rgba(14,14,16,.08)}
+.card{background:#FFFFFF;border:1px solid #ECE9E4;border-radius:10px}
+.pad{padding:18px 20px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sec-h h2 .n{font-weight:400;color:#9A968F;margin-left:6px}
+.list{list-style:none;margin:0;padding:0}
+.li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid #F0EDE8}
+.li:first-child{border-top:0}
+.li .grow{flex:1;min-width:0}
+.li .t{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.li .m{font-size:12.5px;color:#6B6863;margin-top:1px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap;color:#6B6863}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.red{color:#B3241D}.amber{color:#97650A}.green{color:#2F6A3A}.blue{color:#3F5E6E}.grey{color:#9A968F}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;background:#F3F1ED;font-size:12px;color:#4A4744;white-space:nowrap}
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#DA3529;color:#FFFFFF;font-size:11px;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px}
+.stat .v{font-family:"Instrument Sans",Inter,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:#6B6863}
+.stat .v.red{color:#B3241D}
+table.t{width:100%;border-collapse:collapse}
+.t th{text-align:left;font-size:12px;font-weight:500;color:#9A968F;padding:0 12px 8px;border-bottom:1px solid #ECE9E4;white-space:nowrap}
+.t td{padding:11px 12px;border-bottom:1px solid #F0EDE8;vertical-align:middle}
+.t th:first-child,.t td:first-child{padding-left:0}.t th:last-child,.t td:last-child{padding-right:0}
+.t tr:last-child td{border-bottom:0}
+.t a.name{font-weight:500}.t a.name:hover{color:#B3241D}
+.t .r{text-align:right}
+.bar{height:4px;border-radius:2px;background:#EFECE7;overflow:hidden;display:block}
+.bar > span{display:block;height:4px;background:#0E0E10}
+.cols{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.cols > *{min-width:0}
+.input{height:34px;border:1px solid #E6E3DE;border-radius:6px;background:#FFFFFF;padding:0 11px;font:inherit;font-size:13px;color:#0E0E10;outline:0}
+.input:focus{border-color:#0E0E10}
+.check{width:16px;height:16px;margin:0;accent-color:#0E0E10;flex:none}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;background:#FBF3F1;color:#5C100B;font-size:13px}
+.dl{display:grid;grid-template-columns:120px 1fr;row-gap:9px;margin:0;font-size:13px}
+.dl dt{color:#9A968F}.dl dd{margin:0}
+.kanban{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.kcol{flex:1 0 190px;min-width:190px}
+.kcol h3{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#4A4744;padding:0 2px 10px}
+.kcol h3 .n{color:#9A968F;font-weight:400}
+.kcol h3 .v{margin-left:auto;color:#9A968F;font-weight:400;font-family:Inter,sans-serif}
+.kcard{display:block;background:#FFFFFF;border:1px solid #ECE9E4;border-radius:8px;padding:11px 12px;margin-bottom:8px}
+.kcard:hover{border-color:#CFCAC2}
+.kcard .t{font-size:13px;font-weight:500;line-height:1.35}
+.kcard .m{font-size:12px;color:#6B6863;margin-top:3px}
+.kcard .f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px;color:#6B6863}
+.kcard .f{flex-wrap:wrap;row-gap:4px}.kcard .f .st{font-size:12px;white-space:normal}
+.kempty{border:1px dashed #E1DDD6;border-radius:8px;padding:14px;text-align:center;font-size:12px;color:#9A968F}
+.tabs{display:flex;gap:20px;border-bottom:1px solid #ECE9E4;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:0 0 10px;font-size:13px;font-weight:500;color:#6B6863;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:#0E0E10;border-bottom-color:#0E0E10}
+.sr{position:absolute;left:-9999px}
+/* sidebar */
+.sb{width:100%;height:100%;min-height:100vh;background:#F5F3EF;border-right:1px solid #ECE9E4;padding:20px 12px 14px;display:flex;flex-direction:column;gap:22px}
+.sb-logo{display:flex;flex-direction:column;align-items:flex-start;padding:0 10px}
+.sb-logo b{font:500 17px/1 "Instrument Sans",Inter,sans-serif;letter-spacing:.14em}
+.sb-logo i{display:block;width:22px;height:2px;background:#E03A2F;margin-top:6px}
+.sb-g{display:flex;flex-direction:column;gap:1px}
+.sb-l{font-size:11px;color:#9A968F;padding:0 10px 6px;letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;font-size:13.5px;font-weight:500;color:#4A4744}
+.nav svg{flex:none;color:#8A867F}
+.nav:hover{background:#ECE9E4}
+.nav.on{background:#FFFFFF;color:#0E0E10;box-shadow:0 1px 2px rgba(14,14,16,.07)}
+.nav.on svg{color:#DA3529}
+.nav .k{margin-left:auto;font-size:12px;color:#9A968F;font-weight:400}
+.sb-me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px}
+.sb-me .av{width:28px;height:28px;border-radius:50%;background:#0E0E10;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxg2m7b1">
+<link rel="stylesheet" href="zk.css?v=mxis00yw">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxg2m7b1"></script>
+<script src="zk.js?v=mxis00yw"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
-<nav aria-label="Main menu" style="box-sizing: border-box; width: 100%; min-height: 900px; background: #0E0E10; color: #F4EDE4; font-family: Inter, system-ui, sans-serif; padding: 26px 14px 22px; display: flex; flex-direction: column; gap: 26px">
-  <a href="dashboard.html" aria-label="ZAKLINK home" style="display: flex; flex-direction: column; align-items: center; gap: 0; padding: 4px 10px 6px; text-decoration: none; color: #F4EDE4">
-    <span style="font-family: 'Instrument Sans', Inter, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: 0.12em; line-height: 1">ZAKLINK</span>
-    <span style="width: 34px; height: 2px; background: #E03A2F; margin-top: 8px"></span>
-    <span style="font-family: 'Instrument Sans', Inter, sans-serif; font-size: 8.5px; font-weight: 400; letter-spacing: 0.3em; color: #A9A49E; margin-top: 8px">CORPORATE SERVICES DUBAI</span>
-  </a>
+<nav class="sb" aria-label="Main menu">
+  <a class="sb-logo" href="dashboard.html" aria-label="ZAKLINK home"><b>ZAKLINK</b><i></i></a>
 
-  <div style="display: flex; flex-direction: column; gap: 20px; flex: 1">
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <a href="dashboard.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Dashboard.color}}; background: {{n.Dashboard.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Dashboard.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
-        <span style="flex: 1">Dashboard</span>
-      </a>
-    </div>
-
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8A857F; padding: 0 12px 6px">WORK</div>
-      <a href="clients.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Clients.color}}; background: {{n.Clients.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Clients.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16"></path><path d="M16 9h2a2 2 0 012 2v10"></path><path d="M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>
-        <span style="flex: 1">Clients</span><span style="font-size: 12px; color: #8A857F">20</span>
-      </a>
-      <a href="projects.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Projects.color}}; background: {{n.Projects.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Projects.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>
-        <span style="flex: 1">Projects</span><span style="font-size: 12px; color: #8A857F">17</span>
-      </a>
-      <a href="tasks.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Tasks.color}}; background: {{n.Tasks.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Tasks.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>
-        <span style="flex: 1">Tasks</span><span style="font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 2px; background: #DA3529; color: #FFFFFF">2</span>
-      </a>
-      <a href="renewals.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Renewals.color}}; background: {{n.Renewals.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Renewals.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
-        <span style="flex: 1">Renewals</span><span style="font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 2px; background: #DA3529; color: #FFFFFF">2</span>
-      </a>
-    </div>
-
-
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8A857F; padding: 0 12px 6px">SETUP</div>
-      <a href="processes.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Processes.color}}; background: {{n.Processes.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Processes.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"></path><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"></path></svg>
-        <span style="flex: 1">Processes</span><span style="font-size: 12px; color: #8A857F">12</span>
-      </a>
-      </div>
-
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8A857F; padding: 0 12px 6px; display: flex; align-items: center; gap: 6px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>ADMIN ONLY</div>
-      <a href="analytics.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Analytics.color}}; background: {{n.Analytics.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Analytics.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"></path></svg>
-        <span style="flex: 1">Analytics</span>
-      </a>
-      <a href="settings.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Settings.color}}; background: {{n.Settings.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Settings.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>
-        <span style="flex: 1">Settings</span>
-      </a>
-    </div>
+  <div class="sb-g">
+    <a class="nav {{n.Dashboard}}" href="dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"></path></svg>Today</a>
+    <a class="nav {{n.Sales}}" href="sales.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales<span class="k">12</span></a>
+    <a class="nav {{n.Clients}}" href="clients.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>Clients<span class="k">10</span></a>
+    <a class="nav {{n.Projects}}" href="projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>Projects<span class="k">5</span></a>
+    <a class="nav {{n.Tasks}}" href="tasks.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>Tasks<span class="k"><span class="count">2</span></span></a>
+    <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><span class="count">2</span></span></a>
   </div>
 
-  <div style="background: #18171A; border-radius: 2px; padding: 12px; display: flex; align-items: center; gap: 10px">
-    <span style="width: 36px; height: 36px; border-radius: 2px; background: #F4EDE4; color: #0E0E10; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none">FZ</span>
-    <span style="flex: 1; min-width: 0">
-      <span style="display: block; font-size: 13.5px; font-weight: 600">Firas Zakout</span>
-      <span style="display: block; font-size: 12px; color: #A9A49E">Admin</span>
-    </span>
-    <a href="index.html" aria-label="Sign out" style="width: 32px; height: 32px; border-radius: 2px; display: flex; align-items: center; justify-content: center; color: #B6B0AA">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3"></path><path d="M10 16l-4-4 4-4M6 12h10"></path></svg>
-    </a>
+  <div class="sb-g">
+    <div class="sb-l">Admin</div>
+    <a class="nav {{n.Processes}}" href="processes.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 6h.01M4 12h.01M4 18h.01"></path></svg>Processes</a>
+    <a class="nav {{n.Analytics}}" href="analytics.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"></path></svg>Analytics</a>
+    <a class="nav {{n.Settings}}" href="settings.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>Settings</a>
+  </div>
+
+  <div class="sb-me">
+    <span class="av">FZ</span>
+    <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500">Firas Zakout<span style="display: block; font-size: 12px; color: #9A968F; font-weight: 400">Admin</span></span>
+    <a href="index.html" aria-label="Sign out" style="color: #9A968F; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
   </div>
 </nav>
 </script>
@@ -94,10 +144,7 @@ class Component extends DCLogic {
   renderVals() {
     const cur = this.props.current ?? 'Dashboard';
     const n = {};
-    ['Dashboard', 'Clients', 'Projects', 'Tasks', 'Renewals', 'Processes', 'Analytics', 'Settings'].forEach((k) => {
-      const on = k === cur;
-      n[k] = { bg: on ? '#1D1C1E' : 'transparent', color: on ? '#F4EDE4' : '#B3B0AD', icon: on ? '#E03A2F' : '#87837F' };
-    });
+    ['Dashboard', 'Sales', 'Clients', 'Projects', 'Tasks', 'Renewals', 'Processes', 'Analytics', 'Settings'].forEach((k) => { n[k] = k === cur ? 'on' : ''; });
     return { n };
   }
 }
@@ -105,22 +152,19 @@ class Component extends DCLogic {
 return Component; })());</script>
 <script type="text/zk-template" id="t-TopBar">
 
-<header class="zk-top" style="box-sizing: border-box; width: 100%; min-height: 68px; padding: 12px 32px; background: #FFFCF7; border-bottom: 1px solid #E2D8CB; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: Inter, system-ui, sans-serif; color: #0E0E10">
-  <label style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 14px; background: #F4EDE4; border-radius: 2px; flex: 1 1 280px; max-width: 520px; color: #64615E">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-    <input aria-label="Search everything" placeholder="Search clients, projects, Emirates IDs…" style="border: 0; outline: 0; font: inherit; font-size: 14px; flex: 1; min-width: 0; background: transparent; color: #0E0E10">
-    <span style="font-size: 11.5px; font-weight: 600; color: #5E5A56; background: #FFFCF7; border-radius: 2px; padding: 2px 7px">⌘K</span>
+<header class="zk-top" style="height: 56px; padding: 0 40px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #ECE9E4; background: #FAF9F7">
+  <label style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 6px; background: #F0EEEA; flex: 0 1 380px; color: #9A968F">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input aria-label="Search everything" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; flex: 1; min-width: 0; color: #0E0E10">
+    <span style="font-size: 11px; color: #9A968F">⌘K</span>
   </label>
   <div style="flex: 1"></div>
-  <button style="height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: #DA3529; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New
+  <button class="btn ghost" aria-label="Notifications" style="width: 34px; padding: 0; justify-content: center; position: relative">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"></path></svg>
+    <span style="position: absolute; top: 7px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #DA3529"></span>
   </button>
-  <button aria-label="Help" style="width: 44px; height: 44px; border: 0; border-radius: 2px; background: #F4EDE4; color: #413F3E; display: flex; align-items: center; justify-content: center">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"></path></svg>
-  </button>
-  <button aria-label="Notifications, 3 new" style="position: relative; width: 44px; height: 44px; border: 0; border-radius: 2px; background: #F4EDE4; color: #413F3E; display: flex; align-items: center; justify-content: center">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 004 0"></path></svg>
-    <span style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 4px; background: #DA3529; border: 2px solid #F4EDE4"></span>
+  <button class="btn pri">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New
   </button>
 </header>
 </script>
@@ -132,71 +176,43 @@ class Component extends DCLogic {
 return Component; })());</script>
 <script type="text/zk-template" id="t-Clients">
 
-<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #0E0E10; background: #F4EDE4">
-  <div class="zk-side" style="flex: 1 1 232px; background: #0E0E10">
-    <dc-import name="Sidebar" current="Clients" hint-size="100%,900px"></dc-import>
-  </div>
-  <div class="zk-page" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
-  <dc-import name="TopBar" hint-size="100%,68px"></dc-import>
-  <main class="zk-main" style="box-sizing: border-box; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 20px">
-    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div class="app">
+  <div class="zk-side"><dc-import name="Sidebar" current="Clients" hint-size="100%,100%"></dc-import></div>
+  <div class="zk-page">
+  <dc-import name="TopBar" hint-size="100%,56px"></dc-import>
+  <main class="zk-main">
+    <header class="ph">
       <div>
-        <p style="margin: 0 0 8px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #B3241D">Work · Clients</p>
-        <h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">Clients</h1>
-        <p style="margin: 4px 0 0; font-size: 13.5px; color: #5E5A56">20 clients · 10 active, 10 leads · imported from the ZAKLINK Drive client folder</p>
+        <h1>Clients</h1>
+        <p class="sub">10 active clients. Leads live in <a class="link" href="sales.html">Sales</a> until they are won.</p>
       </div>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap">
-        <button style="height: 44px; padding: 0 16px; border: 1px solid #D9CFC2; border-radius: 2px; background: #FFFCF7; font: inherit; font-size: 14px; font-weight: 600; color: #0E0E10">Import CSV</button>
-        <button style="height: 44px; padding: 0 18px; border: 0; border-radius: 2px; background: #DA3529; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600">+ Add client</button>
+      <div class="row-g">
+        <button class="btn">Import CSV</button>
+        <button class="btn pri">+ Add client</button>
       </div>
     </header>
 
-    <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #FFFCF7; border: 1px dashed #C9BFB2; font-size: 13px; color: #413F3E">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3241D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>
-      <span>You are an admin, so you see all 20 clients. Staff see only the clients assigned to them.</span>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-      <label style="display: flex; align-items: center; gap: 8px; height: 40px; box-sizing: border-box; padding: 0 12px; background: #FFFCF7; border: 1px solid #D9CFC2; border-radius: 2px; flex: 1 1 280px; max-width: 380px; color: #64615E">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-        <input aria-label="Search clients" placeholder="Company, person, code or Emirates ID" style="border: 0; outline: 0; font: inherit; font-size: 14px; flex: 1; background: transparent">
-      </label>
-      <div role="tablist" aria-label="Status" style="display: flex; gap: 4px; background: #E9E1D5; padding: 3px; border-radius: 2px">
-        <sc-for list="{{tabs}}" as="t"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="border: 0; font: inherit; font-size: 13px; font-weight: {{t.weight}}; padding: 7px 12px; border-radius: 2px; background: {{t.bg}}; color: {{t.color}}">{{t.label}}</button></sc-for>
+    <div class="row-g" style="justify-content: space-between">
+      <div class="seg" role="tablist" aria-label="Type">
+        <sc-for list="{{tabs}}" as="t"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
       </div>
-      <button style="height: 40px; padding: 0 12px; border: 1px solid #D9CFC2; border-radius: 2px; background: #FFFCF7; font: inherit; font-size: 13px; color: #0E0E10">Type: Any ▾</button>
-      <button style="height: 40px; padding: 0 12px; border: 1px solid #D9CFC2; border-radius: 2px; background: #FFFCF7; font: inherit; font-size: 13px; color: #0E0E10">Authority: Any ▾</button>
-      <button style="height: 40px; padding: 0 12px; border: 1px solid #D9CFC2; border-radius: 2px; background: #FFFCF7; font: inherit; font-size: 13px; color: #0E0E10">Group: Any ▾</button>
-      <button style="height: 40px; padding: 0 12px; border: 1px solid #D9CFC2; border-radius: 2px; background: #FFFCF7; font: inherit; font-size: 13px; color: #0E0E10">Account manager ▾</button>
+      <input class="input" aria-label="Search clients" placeholder="Name, code or Emirates ID" style="width: 260px">
     </div>
 
-    <section style="background: #FFFCF7; border: 1px solid #E2D8CB; border-radius: 2px; overflow-x: auto">
-      <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 980px">
-        <thead><tr style="text-align: left; color: #64615E; font-size: 12px; background: #F8F3EC">
-          <th style="padding: 12px 10px 12px 20px; font-weight: 500">Code</th>
-          <th style="padding: 12px 10px; font-weight: 500">Client</th>
-          <th style="padding: 12px 10px; font-weight: 500">Type · authority</th>
-          <th style="padding: 12px 10px; font-weight: 500">Status</th>
-          <th style="padding: 12px 10px; font-weight: 500">Current work</th>
-          <th style="padding: 12px 20px 12px 10px; font-weight: 500">Next renewal</th>
-        </tr></thead>
-        <tbody>
-          <sc-for list="{{rows}}" as="c" hint-placeholder-count="20">
-            <tr style="border-top: 1px solid #EAE2D6">
-              <td style="padding: 12px 10px 12px 20px; color: #64615E; font-variant-numeric: tabular-nums; white-space: nowrap">{{c.code}}</td>
-              <td style="padding: 12px 10px">
-                <span style="display: flex; align-items: center; gap: 12px"><span style="width: 34px; height: 34px; border-radius: 2px; background: {{c.av}}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">{{c.ini}}</span>
-                <span><a href="client.html" style="font-weight: 600; text-decoration: none">{{c.name}}</a>
-                <span style="display: block; font-size: 12.5px; color: #64615E; margin-top: 2px">{{c.sub}}</span></span></span>
-              </td>
-              <td style="padding: 12px 10px; color: #413F3E">{{c.type}}</td>
-              <td style="padding: 12px 10px"><span style="font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 2px; display: inline-flex; align-items: center; gap: 6px; {{c.pill}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: currentColor"></span>{{c.status}}</span></td>
-              <td style="padding: 12px 10px; color: #413F3E; max-width: 360px">{{c.work}}</td>
-              <td style="padding: 12px 20px 12px 10px; color: #413F3E; white-space: nowrap">{{c.renewal}}</td>
-            </tr>
-          </sc-for>
-        </tbody>
-      </table>
-    </section>
+    <table class="t">
+      <thead><tr><th>Client</th><th>Authority</th><th>Current work</th><th>Next renewal</th><th class="r">Unpaid, AED</th></tr></thead>
+      <tbody>
+        <sc-for list="{{rows}}" as="c" hint-placeholder-count="10">
+          <tr>
+            <td><a class="name" href="client.html">{{c.name}}</a><div class="xs faint">{{c.code}}{{c.sub}}</div></td>
+            <td class="sm mute">{{c.auth}}</td>
+            <td class="sm">{{c.work}}</td>
+            <td><span class="st {{c.tone}}">{{c.renewal}}</span></td>
+            <td class="r num sm">{{c.unpaid}}</td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
   </main>
   </div>
 </div>
@@ -205,34 +221,25 @@ return Component; })());</script>
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { f: 'All' }; }
   renderVals() {
-    const A = 'background:#DCE8DA;color:#2E5A2B', L = 'background:#DDE3E5;color:#46575F';
-    const AV = (n) => { const c = ['#DA3529', '#0E0E10', '#46575F', '#2E5A2B', '#8A5300', '#5B3A8E']; let h = 0; for (const ch of n) h = (h * 31 + ch.charCodeAt(0)) % 997; const w = n.replace(/[^A-Za-z ]/g, ' ').trim().split(/\s+/); return { ini: (w[0][0] + (w[1] ? w[1][0] : '')).toUpperCase(), av: c[h % c.length] }; };
-    const r = (code, name, sub, type, active, work, renewal) => Object.assign({ code, name, sub, type, status: active ? 'Active' : 'Lead', pill: active ? A : L, work, renewal }, AV(name));
+    const r = (code, name, sub, type, auth, work, renewal, tone, unpaid) => ({ code, name, sub: sub ? ' · ' + sub : '', type, auth, work, renewal, tone, unpaid: unpaid || '—' });
     const all = [
-      r('ZL-0001', 'NORTHGATE HR CONSULTANCY L.L.C', 'Northgate Group', 'Mainland · Dubai DET', 1, 'Licence renewal + change of activity and name; de-registration also quoted', 'Establishment card · 29 Dec 2026'),
-      r('ZL-0002', 'MERIDIAN MANAGEMENT SERVICES - FZCO', 'Northgate Group', 'Free Zone · IFZA', 1, 'Employee visas (Thornton) waiting on client; upgrade to 4 visas quoted', 'Trade licence · 5 May 2027'),
-      r('ZL-0003', 'NG HOLDINGS SPV LTD', 'Northgate Group', 'Free Zone · ADGM', 1, 'Holding SPV, no open work', 'Trade licence · 9 Feb 2027'),
-      r('ZL-0004', 'HARBOUR LANE 2 SPV LTD', 'Northgate Group', 'Free Zone · ADGM', 1, 'Holding SPV, no open work', 'Trade licence · 16 Feb 2027'),
-      r('ZL-0005', 'NG LIFTWORKS HOLDINGS LTD', 'Northgate Group', 'Free Zone · ADGM', 1, 'Holding SPV, no open work', 'Trade licence · 21 Jun 2027'),
-      r('ZL-0006', 'Brightline Marketing L.L.C S.O.C', 'Nikos (investor)', 'Mainland · Dubai DET', 1, 'Establishment card and investor visa (fast-track) in progress', 'Trade licence · 6 Oct 2027'),
-      r('ZL-0007', 'SANDCREST FZ L.L.C', 'James Porter', 'Free Zone · Expo City Dubai', 1, 'Investor visa for James Porter waiting on client', 'Trade licence · 4 Nov 2027'),
-      r('ZL-0008', 'ORBITAL TECH FZ L.L.C', 'Internal', 'Free Zone · Expo City Dubai', 1, 'Formation, Wio bank account and CT registration done', 'Trade licence · 3 Nov 2027'),
-      r('ZL-0009', 'Haddad Family', 'Golden Visa', 'Individual', 1, 'Dependant Golden Visas for Lina, Maya and Zara', 'Not set · visa dates missing'),
-      r('ZL-0010', 'Karim Nassar', 'Golden Visa (property)', 'Individual', 1, 'Golden Visa issued Oct 2026, complete', 'Visa + EID · 14 Oct 2036'),
-      r('ZL-0011', 'Oliver Grant', '', 'Free Zone · Expo City Dubai', 0, 'Company and visa route comparison prepared, not sent', '—'),
-      r('ZL-0012', 'Marcus Webb Family', '', '—', 0, 'Dependant Golden Visas quoted', '—'),
-      r('ZL-0013', 'Tom & Sarah', '', '—', 0, 'Golden Visa (property) + 2 dependants quoted', '—'),
-      r('ZL-0014', 'Leena', '', '—', 0, 'Investor visa (property based) quoted', '—'),
-      r('ZL-0015', 'Omar', '', 'Mainland · Dubai DET', 0, 'Tiles trading company formation quoted', '—'),
-      r('ZL-0016', 'Sami Rahal', '', '—', 0, 'Hydration drinks company, 1 visa + family, quoted', '—'),
-      r('ZL-0017', 'Faisal', 'Possible duplicate of Sami Rahal', 'Mainland · Dubai DET', 0, 'Juice and soft drinks formation quoted', '—'),
-      r('ZL-0018', 'Kestrel Consulting', 'Luca Moretti', 'Free Zone · RAKEZ', 0, '3 companies + visas + bookkeeping quoted', '—'),
-      r('ZL-0019', 'Daniel', '', '—', 0, 'Mainland business services quote, Aug 2026', '—'),
-      r('ZL-0020', 'Hana', '', '—', 0, 'Business services quote, Aug 2026', '—')
+      r('ZL-0001', 'NORTHGATE HR CONSULTANCY L.L.C', 'Northgate Group', 'Mainland', 'Dubai DET', 'Licence renewal + change of name', 'Overdue 19d', 'red', '7,555'),
+      r('ZL-0002', 'MERIDIAN MANAGEMENT SERVICES - FZCO', 'Northgate Group', 'Free zone', 'IFZA', 'Employee visas, waiting on client', '5 May 2027', 'grey'),
+      r('ZL-0003', 'NG HOLDINGS SPV LTD', 'Northgate Group', 'Free zone', 'ADGM', 'No open work', '9 Feb 2027', 'grey'),
+      r('ZL-0004', 'HARBOUR LANE 2 SPV LTD', 'Northgate Group', 'Free zone', 'ADGM', 'No open work', '16 Feb 2027', 'grey'),
+      r('ZL-0005', 'NG LIFTWORKS HOLDINGS LTD', 'Northgate Group', 'Free zone', 'ADGM', 'No open work', '21 Jun 2027', 'grey'),
+      r('ZL-0006', 'Brightline Marketing L.L.C S.O.C', '', 'Mainland', 'Dubai DET', 'Establishment card + investor visa', '6 Oct 2027', 'grey', '4,895'),
+      r('ZL-0007', 'SANDCREST FZ L.L.C', '', 'Free zone', 'Expo City Dubai', 'Investor visa, waiting on client', '4 Nov 2027', 'grey'),
+      r('ZL-0008', 'ORBITAL TECH FZ L.L.C', 'Internal', 'Free zone', 'Expo City Dubai', 'No open work', '3 Nov 2027', 'grey'),
+      r('ZL-0009', 'Haddad Family', '', 'Individual', 'ICP', 'Dependant Golden Visas', 'Dates missing', 'amber'),
+      r('ZL-0010', 'Karim Nassar', '', 'Individual', 'ICP', 'Golden Visa issued', '14 Oct 2036', 'grey')
     ];
     const f = this.state.f;
-    const tabs = [['All', all.length], ['Active', all.filter((c) => c.status === 'Active').length], ['Leads', all.filter((c) => c.status === 'Lead').length]].map(([k, n]) => ({ label: k + ' · ' + n, on: k === f ? 'true' : 'false', pick: () => this.setState({ f: k }), weight: k === f ? '600' : '400', bg: k === f ? '#FFFCF7' : 'transparent', color: k === f ? '#0E0E10' : '#413F3E' }));
-    return { tabs, rows: all.filter((c) => f === 'All' || (f === 'Active' ? c.status === 'Active' : c.status === 'Lead')) };
+    const keys = ['All', 'Mainland', 'Free zone', 'Individual'];
+    return {
+      tabs: keys.map((k) => ({ label: k, on: k === f ? 'true' : 'false', pick: () => this.setState({ f: k }) })),
+      rows: all.filter((c) => f === 'All' || c.type === f)
+    };
   }
 }
 

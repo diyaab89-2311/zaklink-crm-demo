@@ -3,89 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E0E10">
+<meta name="theme-color" content="#FAF9F7">
 <meta name="robots" content="noindex, nofollow">
-<title>ZAKLINK CRM · Process templates</title>
+<title>ZAKLINK CRM · Processes</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-h1,h2,h3{font-family:"Instrument Sans",Inter,system-ui,sans-serif}
-body{margin:0;background:#F4EDE4}
-a{color:#B3241D}a:hover{color:#5C100B}
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style data-ui>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F7;color:#0E0E10;font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Instrument Sans",Inter,system-ui,sans-serif;margin:0;letter-spacing:-0.01em;font-weight:600}
+h1{font-size:22px;line-height:1.2}h2{font-size:14.5px}h3{font-size:13.5px}
+p{margin:0}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:flex;min-height:100vh}
+.zk-side{flex:0 0 216px;position:sticky;top:0;height:100vh;align-self:flex-start}
+.zk-page{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.zk-main{width:100%;max-width:1180px;padding:32px 40px 64px;display:flex;flex-direction:column;gap:32px}
+.zk-main.wide{max-width:none}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sub{margin-top:4px;font-size:13px;color:#6B6863}
+.mute{color:#6B6863}.faint{color:#9A968F}
+.sm{font-size:12.5px}.xs{font-size:12px}
+.num{font-variant-numeric:tabular-nums}
+.row-g{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{height:34px;padding:0 13px;border-radius:6px;border:1px solid #E6E3DE;background:#FFFFFF;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#CFCAC2}
+.btn.pri{background:#0E0E10;border-color:#0E0E10;color:#FFFFFF}
+.btn.pri:hover{background:#2A2A2D}
+.btn.ghost{border-color:transparent;background:transparent;color:#4A4744}
+.btn.ghost:hover{background:#F1EFEB}
+.btn.s{height:28px;padding:0 10px;font-size:12.5px}
+.link{color:#B3241D;font-weight:500;font-size:13px}
+.link:hover{text-decoration:underline}
+.seg{display:inline-flex;gap:2px;padding:2px;background:#F0EEEA;border-radius:7px}
+.seg button{border:0;background:transparent;height:28px;padding:0 11px;border-radius:5px;font-size:12.5px;font-weight:500;color:#6B6863}
+.seg button[aria-selected="true"]{background:#FFFFFF;color:#0E0E10;box-shadow:0 1px 2px rgba(14,14,16,.08)}
+.card{background:#FFFFFF;border:1px solid #ECE9E4;border-radius:10px}
+.pad{padding:18px 20px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sec-h h2 .n{font-weight:400;color:#9A968F;margin-left:6px}
+.list{list-style:none;margin:0;padding:0}
+.li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid #F0EDE8}
+.li:first-child{border-top:0}
+.li .grow{flex:1;min-width:0}
+.li .t{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.li .m{font-size:12.5px;color:#6B6863;margin-top:1px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap;color:#6B6863}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.red{color:#B3241D}.amber{color:#97650A}.green{color:#2F6A3A}.blue{color:#3F5E6E}.grey{color:#9A968F}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;background:#F3F1ED;font-size:12px;color:#4A4744;white-space:nowrap}
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#DA3529;color:#FFFFFF;font-size:11px;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px}
+.stat .v{font-family:"Instrument Sans",Inter,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:#6B6863}
+.stat .v.red{color:#B3241D}
+table.t{width:100%;border-collapse:collapse}
+.t th{text-align:left;font-size:12px;font-weight:500;color:#9A968F;padding:0 12px 8px;border-bottom:1px solid #ECE9E4;white-space:nowrap}
+.t td{padding:11px 12px;border-bottom:1px solid #F0EDE8;vertical-align:middle}
+.t th:first-child,.t td:first-child{padding-left:0}.t th:last-child,.t td:last-child{padding-right:0}
+.t tr:last-child td{border-bottom:0}
+.t a.name{font-weight:500}.t a.name:hover{color:#B3241D}
+.t .r{text-align:right}
+.bar{height:4px;border-radius:2px;background:#EFECE7;overflow:hidden;display:block}
+.bar > span{display:block;height:4px;background:#0E0E10}
+.cols{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.cols > *{min-width:0}
+.input{height:34px;border:1px solid #E6E3DE;border-radius:6px;background:#FFFFFF;padding:0 11px;font:inherit;font-size:13px;color:#0E0E10;outline:0}
+.input:focus{border-color:#0E0E10}
+.check{width:16px;height:16px;margin:0;accent-color:#0E0E10;flex:none}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;background:#FBF3F1;color:#5C100B;font-size:13px}
+.dl{display:grid;grid-template-columns:120px 1fr;row-gap:9px;margin:0;font-size:13px}
+.dl dt{color:#9A968F}.dl dd{margin:0}
+.kanban{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.kcol{flex:1 0 190px;min-width:190px}
+.kcol h3{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#4A4744;padding:0 2px 10px}
+.kcol h3 .n{color:#9A968F;font-weight:400}
+.kcol h3 .v{margin-left:auto;color:#9A968F;font-weight:400;font-family:Inter,sans-serif}
+.kcard{display:block;background:#FFFFFF;border:1px solid #ECE9E4;border-radius:8px;padding:11px 12px;margin-bottom:8px}
+.kcard:hover{border-color:#CFCAC2}
+.kcard .t{font-size:13px;font-weight:500;line-height:1.35}
+.kcard .m{font-size:12px;color:#6B6863;margin-top:3px}
+.kcard .f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px;color:#6B6863}
+.kcard .f{flex-wrap:wrap;row-gap:4px}.kcard .f .st{font-size:12px;white-space:normal}
+.kempty{border:1px dashed #E1DDD6;border-radius:8px;padding:14px;text-align:center;font-size:12px;color:#9A968F}
+.tabs{display:flex;gap:20px;border-bottom:1px solid #ECE9E4;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:0 0 10px;font-size:13px;font-weight:500;color:#6B6863;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:#0E0E10;border-bottom-color:#0E0E10}
+.sr{position:absolute;left:-9999px}
+/* sidebar */
+.sb{width:100%;height:100%;min-height:100vh;background:#F5F3EF;border-right:1px solid #ECE9E4;padding:20px 12px 14px;display:flex;flex-direction:column;gap:22px}
+.sb-logo{display:flex;flex-direction:column;align-items:flex-start;padding:0 10px}
+.sb-logo b{font:500 17px/1 "Instrument Sans",Inter,sans-serif;letter-spacing:.14em}
+.sb-logo i{display:block;width:22px;height:2px;background:#E03A2F;margin-top:6px}
+.sb-g{display:flex;flex-direction:column;gap:1px}
+.sb-l{font-size:11px;color:#9A968F;padding:0 10px 6px;letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;font-size:13.5px;font-weight:500;color:#4A4744}
+.nav svg{flex:none;color:#8A867F}
+.nav:hover{background:#ECE9E4}
+.nav.on{background:#FFFFFF;color:#0E0E10;box-shadow:0 1px 2px rgba(14,14,16,.07)}
+.nav.on svg{color:#DA3529}
+.nav .k{margin-left:auto;font-size:12px;color:#9A968F;font-weight:400}
+.sb-me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px}
+.sb-me .av{width:28px;height:28px;border-radius:50%;background:#0E0E10;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxg2m7b1">
+<style>.pl{display:flex;flex-direction:column;gap:1px}.pl button{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;background:transparent;text-align:left;height:34px;padding:0 10px;border-radius:6px;font-size:13px;color:#4A4744}.pl button:hover{background:#F0EEEA}.pl button.on{background:#FFFFFF;color:#0E0E10;font-weight:500;box-shadow:0 1px 2px rgba(14,14,16,.07)}.pl button span{font-size:12px;color:#9A968F;font-weight:400}</style>
+<link rel="stylesheet" href="zk.css?v=mxis00yw">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxg2m7b1"></script>
+<script src="zk.js?v=mxis00yw"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
-<nav aria-label="Main menu" style="box-sizing: border-box; width: 100%; min-height: 900px; background: #0E0E10; color: #F4EDE4; font-family: Inter, system-ui, sans-serif; padding: 26px 14px 22px; display: flex; flex-direction: column; gap: 26px">
-  <a href="dashboard.html" aria-label="ZAKLINK home" style="display: flex; flex-direction: column; align-items: center; gap: 0; padding: 4px 10px 6px; text-decoration: none; color: #F4EDE4">
-    <span style="font-family: 'Instrument Sans', Inter, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: 0.12em; line-height: 1">ZAKLINK</span>
-    <span style="width: 34px; height: 2px; background: #E03A2F; margin-top: 8px"></span>
-    <span style="font-family: 'Instrument Sans', Inter, sans-serif; font-size: 8.5px; font-weight: 400; letter-spacing: 0.3em; color: #A9A49E; margin-top: 8px">CORPORATE SERVICES DUBAI</span>
-  </a>
+<nav class="sb" aria-label="Main menu">
+  <a class="sb-logo" href="dashboard.html" aria-label="ZAKLINK home"><b>ZAKLINK</b><i></i></a>
 
-  <div style="display: flex; flex-direction: column; gap: 20px; flex: 1">
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <a href="dashboard.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Dashboard.color}}; background: {{n.Dashboard.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Dashboard.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
-        <span style="flex: 1">Dashboard</span>
-      </a>
-    </div>
-
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8A857F; padding: 0 12px 6px">WORK</div>
-      <a href="clients.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Clients.color}}; background: {{n.Clients.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Clients.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16"></path><path d="M16 9h2a2 2 0 012 2v10"></path><path d="M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>
-        <span style="flex: 1">Clients</span><span style="font-size: 12px; color: #8A857F">20</span>
-      </a>
-      <a href="projects.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Projects.color}}; background: {{n.Projects.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Projects.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>
-        <span style="flex: 1">Projects</span><span style="font-size: 12px; color: #8A857F">17</span>
-      </a>
-      <a href="tasks.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Tasks.color}}; background: {{n.Tasks.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Tasks.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>
-        <span style="flex: 1">Tasks</span><span style="font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 2px; background: #DA3529; color: #FFFFFF">2</span>
-      </a>
-      <a href="renewals.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Renewals.color}}; background: {{n.Renewals.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Renewals.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
-        <span style="flex: 1">Renewals</span><span style="font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 2px; background: #DA3529; color: #FFFFFF">2</span>
-      </a>
-    </div>
-
-
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8A857F; padding: 0 12px 6px">SETUP</div>
-      <a href="processes.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Processes.color}}; background: {{n.Processes.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Processes.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"></path><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"></path></svg>
-        <span style="flex: 1">Processes</span><span style="font-size: 12px; color: #8A857F">12</span>
-      </a>
-      </div>
-
-    <div style="display: flex; flex-direction: column; gap: 2px">
-      <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: #8A857F; padding: 0 12px 6px; display: flex; align-items: center; gap: 6px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>ADMIN ONLY</div>
-      <a href="analytics.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Analytics.color}}; background: {{n.Analytics.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Analytics.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"></path></svg>
-        <span style="flex: 1">Analytics</span>
-      </a>
-      <a href="settings.html" style="display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 500; color: {{n.Settings.color}}; background: {{n.Settings.bg}}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{n.Settings.icon}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>
-        <span style="flex: 1">Settings</span>
-      </a>
-    </div>
+  <div class="sb-g">
+    <a class="nav {{n.Dashboard}}" href="dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"></path></svg>Today</a>
+    <a class="nav {{n.Sales}}" href="sales.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales<span class="k">12</span></a>
+    <a class="nav {{n.Clients}}" href="clients.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>Clients<span class="k">10</span></a>
+    <a class="nav {{n.Projects}}" href="projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>Projects<span class="k">5</span></a>
+    <a class="nav {{n.Tasks}}" href="tasks.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>Tasks<span class="k"><span class="count">2</span></span></a>
+    <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><span class="count">2</span></span></a>
   </div>
 
-  <div style="background: #18171A; border-radius: 2px; padding: 12px; display: flex; align-items: center; gap: 10px">
-    <span style="width: 36px; height: 36px; border-radius: 2px; background: #F4EDE4; color: #0E0E10; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none">FZ</span>
-    <span style="flex: 1; min-width: 0">
-      <span style="display: block; font-size: 13.5px; font-weight: 600">Firas Zakout</span>
-      <span style="display: block; font-size: 12px; color: #A9A49E">Admin</span>
-    </span>
-    <a href="index.html" aria-label="Sign out" style="width: 32px; height: 32px; border-radius: 2px; display: flex; align-items: center; justify-content: center; color: #B6B0AA">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3"></path><path d="M10 16l-4-4 4-4M6 12h10"></path></svg>
-    </a>
+  <div class="sb-g">
+    <div class="sb-l">Admin</div>
+    <a class="nav {{n.Processes}}" href="processes.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 6h.01M4 12h.01M4 18h.01"></path></svg>Processes</a>
+    <a class="nav {{n.Analytics}}" href="analytics.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"></path></svg>Analytics</a>
+    <a class="nav {{n.Settings}}" href="settings.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>Settings</a>
+  </div>
+
+  <div class="sb-me">
+    <span class="av">FZ</span>
+    <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500">Firas Zakout<span style="display: block; font-size: 12px; color: #9A968F; font-weight: 400">Admin</span></span>
+    <a href="index.html" aria-label="Sign out" style="color: #9A968F; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
   </div>
 </nav>
 </script>
@@ -94,10 +145,7 @@ class Component extends DCLogic {
   renderVals() {
     const cur = this.props.current ?? 'Dashboard';
     const n = {};
-    ['Dashboard', 'Clients', 'Projects', 'Tasks', 'Renewals', 'Processes', 'Analytics', 'Settings'].forEach((k) => {
-      const on = k === cur;
-      n[k] = { bg: on ? '#1D1C1E' : 'transparent', color: on ? '#F4EDE4' : '#B3B0AD', icon: on ? '#E03A2F' : '#87837F' };
-    });
+    ['Dashboard', 'Sales', 'Clients', 'Projects', 'Tasks', 'Renewals', 'Processes', 'Analytics', 'Settings'].forEach((k) => { n[k] = k === cur ? 'on' : ''; });
     return { n };
   }
 }
@@ -105,22 +153,19 @@ class Component extends DCLogic {
 return Component; })());</script>
 <script type="text/zk-template" id="t-TopBar">
 
-<header class="zk-top" style="box-sizing: border-box; width: 100%; min-height: 68px; padding: 12px 32px; background: #FFFCF7; border-bottom: 1px solid #E2D8CB; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: Inter, system-ui, sans-serif; color: #0E0E10">
-  <label style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 14px; background: #F4EDE4; border-radius: 2px; flex: 1 1 280px; max-width: 520px; color: #64615E">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-    <input aria-label="Search everything" placeholder="Search clients, projects, Emirates IDs…" style="border: 0; outline: 0; font: inherit; font-size: 14px; flex: 1; min-width: 0; background: transparent; color: #0E0E10">
-    <span style="font-size: 11.5px; font-weight: 600; color: #5E5A56; background: #FFFCF7; border-radius: 2px; padding: 2px 7px">⌘K</span>
+<header class="zk-top" style="height: 56px; padding: 0 40px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #ECE9E4; background: #FAF9F7">
+  <label style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 6px; background: #F0EEEA; flex: 0 1 380px; color: #9A968F">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input aria-label="Search everything" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; flex: 1; min-width: 0; color: #0E0E10">
+    <span style="font-size: 11px; color: #9A968F">⌘K</span>
   </label>
   <div style="flex: 1"></div>
-  <button style="height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: #DA3529; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New
+  <button class="btn ghost" aria-label="Notifications" style="width: 34px; padding: 0; justify-content: center; position: relative">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"></path></svg>
+    <span style="position: absolute; top: 7px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #DA3529"></span>
   </button>
-  <button aria-label="Help" style="width: 44px; height: 44px; border: 0; border-radius: 2px; background: #F4EDE4; color: #413F3E; display: flex; align-items: center; justify-content: center">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"></path></svg>
-  </button>
-  <button aria-label="Notifications, 3 new" style="position: relative; width: 44px; height: 44px; border: 0; border-radius: 2px; background: #F4EDE4; color: #413F3E; display: flex; align-items: center; justify-content: center">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 004 0"></path></svg>
-    <span style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 4px; background: #DA3529; border: 2px solid #F4EDE4"></span>
+  <button class="btn pri">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New
   </button>
 </header>
 </script>
@@ -132,67 +177,44 @@ class Component extends DCLogic {
 return Component; })());</script>
 <script type="text/zk-template" id="t-Processes">
 
-<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #0E0E10; background: #F4EDE4">
-  <div class="zk-side" style="flex: 1 1 232px; background: #0E0E10">
-    <dc-import name="Sidebar" current="Processes" hint-size="100%,900px"></dc-import>
-  </div>
-  <div class="zk-page" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
-  <dc-import name="TopBar" hint-size="100%,68px"></dc-import>
-  <main class="zk-main" style="box-sizing: border-box; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 18px">
-    <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div class="app">
+  <div class="zk-side"><dc-import name="Sidebar" current="Processes" hint-size="100%,100%"></dc-import></div>
+  <div class="zk-page">
+  <dc-import name="TopBar" hint-size="100%,56px"></dc-import>
+  <main class="zk-main">
+    <header class="ph">
       <div>
-        <p style="margin: 0 0 8px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #B3241D">Setup · Processes</p>
-        <h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">Processes</h1>
-        <p style="margin: 4px 0 0; font-size: 13.5px; color: #5E5A56">Reusable checklists. Applying one turns each step into a task for the person in that role, due N days after the start date.</p>
+        <h1>Processes</h1>
+        <p class="sub">Reusable checklists. Each step becomes a task for that role, due N days after the project starts.</p>
       </div>
-      <button style="height: 44px; padding: 0 18px; border: 0; border-radius: 2px; background: #DA3529; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600">+ New process</button>
+      <button class="btn pri">+ New process</button>
     </header>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start">
-      <nav aria-label="Process templates" style="flex: 1 1 280px; min-width: 0; background: #FFFCF7; border: 1px solid #E2D8CB; border-radius: 2px; padding: 8px">
+    <div class="cols">
+      <nav class="pl zk-setnav" aria-label="Process templates" style="flex: 0 1 230px">
         <sc-for list="{{list}}" as="p" hint-placeholder-count="12">
-          <button onClick="{{p.pick}}" style="width: 100%; text-align: left; border: 0; font: inherit; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; border-radius: 2px; background: {{p.bg}}; color: {{p.color}}">
-            <span><span style="display: block; font-size: 14px; font-weight: 600">{{p.name}}</span><span style="display: block; font-size: 12px; margin-top: 2px; color: {{p.sub}}">{{p.roles}}</span></span>
-            <span style="font-size: 12px; font-weight: 600; color: {{p.sub}}">{{p.n}} steps</span>
-          </button>
+          <button class="{{p.cls}}" onClick="{{p.pick}}">{{p.name}}<span>{{p.n}}</span></button>
         </sc-for>
       </nav>
-
-      <section style="flex: 3 1 560px; min-width: 0; background: #FFFCF7; border: 1px solid #E2D8CB; border-radius: 2px; padding: 20px 22px">
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start">
-          <div>
-            <h2 style="margin: 0; font-size: 20px; font-weight: 700">{{cur.name}}</h2>
-            <p style="margin: 6px 0 0; font-size: 13px; color: #5E5A56">Default for the {{cur.name}} service · added to new projects automatically</p>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap">
-            <button style="height: 40px; padding: 0 14px; border: 1px solid #D9CFC2; border-radius: 2px; background: #FFFCF7; font: inherit; font-size: 13.5px; font-weight: 600; color: #0E0E10">Duplicate</button>
-            <button style="height: 40px; padding: 0 16px; border: 0; border-radius: 2px; background: #0E0E10; color: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 600">Apply to projects…</button>
-          </div>
+      <section style="flex: 1 1 480px">
+        <div class="sec-h" style="margin-bottom: 14px">
+          <div><h2>{{cur.name}}</h2><p class="xs mute" style="margin-top: 2px">Default for this service · added to new projects automatically</p></div>
+          <div class="row-g"><button class="btn s">Duplicate</button><button class="btn s">Apply to projects…</button></div>
         </div>
-        <div style="overflow-x: auto; margin-top: 16px">
-          <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px">
-            <thead><tr style="text-align: left; color: #64615E; font-size: 12px">
-              <th style="padding: 8px 6px; font-weight: 500; width: 36px">#</th><th style="padding: 8px; font-weight: 500">Step</th><th style="padding: 8px; font-weight: 500; width: 190px">Role</th><th style="padding: 8px; font-weight: 500; width: 110px">Day offset</th>
-            </tr></thead>
-            <tbody>
-              <sc-for list="{{cur.steps}}" as="s" hint-placeholder-count="9">
-                <tr style="border-top: 1px solid #EAE2D6">
-                  <td style="padding: 8px 6px; color: #64615E; font-variant-numeric: tabular-nums">{{s.i}}</td>
-                  <td style="padding: 8px"><input aria-label="Step name" value="{{s.step}}" style="box-sizing: border-box; width: 100%; height: 38px; border: 1px solid transparent; border-radius: 2px; padding: 0 10px; font: inherit; font-size: 13.5px; background: #F8F3EC"></td>
-                  <td style="padding: 8px"><span style="display: flex; align-items: center; justify-content: space-between; height: 38px; padding: 0 10px; border: 1px solid #D9CFC2; border-radius: 2px; font-size: 13px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 4px; background: {{s.dot}}"></span>{{s.role}}</span>▾</span></td>
-                  <td style="padding: 8px"><span style="display: flex; align-items: center; height: 38px; padding: 0 10px; border: 1px solid #D9CFC2; border-radius: 2px; font-size: 13px; font-variant-numeric: tabular-nums">Day {{s.day}}</span></td>
-                </tr>
-              </sc-for>
-            </tbody>
-          </table>
-        </div>
-        <button style="margin-top: 12px; height: 40px; padding: 0 14px; border: 1.5px dashed #C9BFB2; border-radius: 2px; background: transparent; font: inherit; font-size: 13.5px; font-weight: 600; color: #413F3E">+ Add step</button>
-        <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid #EAE2D6; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: #5E5A56">
-          <span style="display: flex; gap: 6px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 4px; background: #DA3529"></span>Account Manager</span>
-          <span style="display: flex; gap: 6px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 4px; background: #0E0E10"></span>PRO</span>
-          <span style="display: flex; gap: 6px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 4px; background: #46575F"></span>Bookkeeper</span>
-          <span style="display: flex; gap: 6px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 4px; background: #8A857F"></span>Admin</span>
-        </div>
+        <table class="t">
+          <thead><tr><th style="width: 36px">#</th><th>Step</th><th>Role</th><th class="r">Due</th></tr></thead>
+          <tbody>
+            <sc-for list="{{cur.steps}}" as="s" hint-placeholder-count="9">
+              <tr>
+                <td class="faint num sm">{{s.i}}</td>
+                <td class="sm">{{s.step}}</td>
+                <td><span class="chip">{{s.role}}</span></td>
+                <td class="r xs mute num">Day {{s.day}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+        <button class="btn ghost s" style="margin-top: 10px">+ Add step</button>
       </section>
     </div>
   </main>
@@ -218,12 +240,10 @@ class Component extends DCLogic {
       ['Licence Amendment', [['Confirm changes (activity / name / visa quota)', AM], ['Name reservation if needed', PRO], ['Amend MOA', PRO], ['Pay authority fees', PRO], ['Amended licence issued, send to client', AM]]],
       ['Visa Cancellation', [['Collect original EID and NOC', AM], ['Submit cancellation', PRO], ['Cancellation paper issued, send to client', AM], ['Close renewal records', PRO]]]
     ];
-    const dot = { 'Account Manager': '#DA3529', PRO: '#0E0E10', Bookkeeper: '#46575F' };
     const k = this.state.pick;
     return {
-      list: T.map((t, i) => { const on = i === k; const roles = [...new Set(t[1].map((s) => s[1]))].join(', ');
-        return { name: t[0], n: t[1].length, roles, pick: () => this.setState({ pick: i }), bg: on ? '#0E0E10' : 'transparent', color: on ? '#FFFFFF' : '#0E0E10', sub: on ? '#C9C2BA' : '#64615E' }; }),
-      cur: { name: T[k][0], steps: T[k][1].map((s, i) => ({ i: i + 1, step: s[0], role: s[1], day: i * 2, dot: dot[s[1]] })) }
+      list: T.map((t, i) => ({ name: t[0], n: t[1].length, cls: i === k ? 'on' : '', pick: () => this.setState({ pick: i }) })),
+      cur: { name: T[k][0], steps: T[k][1].map((s, i) => ({ i: i + 1, step: s[0], role: s[1], day: i * 2 })) }
     };
   }
 }

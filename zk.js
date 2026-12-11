@@ -112,6 +112,10 @@ const CLIENTS = ['Northgate HR Consultancy L.L.C', 'Meridian Management Services
 const SERVICES = ['Company formation', 'Licence renewal', 'Investor visa', 'Employee visa', 'Golden Visa', 'Establishment card', 'VAT registration', 'Corporate tax registration', 'Bookkeeping', 'De-registration'];
 const TEAM = ['Firas Zakout', '[Account manager]', '[PRO]', '[Bookkeeper]'];
 const FORMS = {
+  lead: () => UI.form('New lead', [
+    ['Name', 'text', 'Person or company'], ['Interested in', 'select', SERVICES], ['Source', 'select', ['WhatsApp', 'Website', 'Referral', 'GoHighLevel', 'Walk-in', 'Other']],
+    ['Phone', 'tel', '+971'], ['Email', 'email', 'name@company.com'], ['Owner', 'select', TEAM], ['Next step', 'text', 'e.g. First call'], ['Next step date', 'date']
+  ], 'Add lead', 'Lead added to Sales as a new lead.', 'When the deal is won it becomes a client, the project starts from its process, and the invoice is created in Zoho Books.'),
   client: () => UI.form('New client', [
     ['Company or person name', 'text', 'e.g. Northgate HR Consultancy L.L.C'], ['Status', 'select', ['Lead', 'Active']],
     ['Type', 'select', ['Mainland', 'Free Zone', 'Offshore', 'Individual']], ['Authority', 'select', ['Dubai DET', 'IFZA', 'ADGM', 'Expo City Dubai', 'RAKEZ', 'DMCC', 'Other']],
@@ -145,22 +149,23 @@ const FORMS = {
   forgot: () => UI.form('Reset your password', [['Work email', 'email', 'name@zaklink.co']], 'Send reset link', 'If that email is on the team, a reset link is on its way.'),
   apply: () => UI.form('Apply a process', [['Process', 'select', SERVICES], ['Start date', 'date']], 'Apply', 'Process applied. Its tasks were added to the project.'),
   newMenu: () => {
-    const items = [['client', 'Client', 'A new company or person'], ['project', 'Project', 'Work for a client, from a process'], ['task', 'Task', 'A one-off to-do'], ['renewal', 'Renewal', 'A licence, visa or card with an expiry'], ['log', 'Work log entry', 'Record what was done today']];
+    const items = [['lead', 'Lead', 'A new sales enquiry'], ['client', 'Client', 'A new company or person'], ['project', 'Project', 'Work for a client, from a process'], ['task', 'Task', 'A one-off to-do'], ['renewal', 'Renewal', 'A licence, visa or card with an expiry'], ['log', 'Work log entry', 'Record what was done today']];
     const m = UI.modal('Create new', '<div class="zk-choices">' + items.map((x) => '<button class="zk-choice" data-f="' + x[0] + '"><strong>' + x[1] + '</strong><span>' + x[2] + '</span></button>').join('') + '</div>');
     m.querySelectorAll('[data-f]').forEach((b) => { b.onclick = () => FORMS[b.dataset.f](); });
   },
-  notes: () => UI.modal('Notifications', '<ul class="zk-list"><li><strong>2 renewals overdue</strong><span>Northgate HR Consultancy: trade licence and Ejari</span><a href="renewals.html">Open renewals →</a></li><li><strong>2 tasks are late</strong><span>Notify Northgate HR about the renewal; collect James Porter\'s visa documents</span><a href="tasks.html">Open tasks →</a></li><li><strong>Reminders are not switched on</strong><span>Finish setup to start the daily reminder run</span><a href="settings.html">Open settings →</a></li></ul>'),
-  help: () => UI.modal('Help', '<ul class="zk-list"><li><strong>Search</strong><span>Press ⌘K (Ctrl K) to find any client, project or Emirates ID.</span></li><li><strong>New</strong><span>The red New button creates a client, project, task, renewal or work log entry.</span></li><li><strong>Reminders</strong><span>Sent automatically 90, 60, 30, 15 and 5 days before an expiry, and on the day.</span></li></ul>')
+  notes: () => UI.modal('Notifications', '<ul class="zk-list"><li><strong>2 renewals overdue</strong><span>Northgate HR Consultancy: trade licence and Ejari</span><a href="renewals.html">Open renewals →</a></li><li><strong>2 tasks are late</strong><span>Notify Northgate HR about the renewal; collect James Porter\'s visa documents</span><a href="tasks.html">Open tasks →</a></li><li><strong>Invoice INV-000142 is unpaid</strong><span>Brightline Marketing, AED 4,895, from Zoho Books</span><a href="client.html">Open client →</a></li><li><strong>Reminders are not switched on</strong><span>Finish setup to start the daily reminder run</span><a href="settings.html">Open settings →</a></li></ul>'),
+  help: () => UI.modal('Help', '<ul class="zk-list"><li><strong>Search</strong><span>Press ⌘K (Ctrl K) to find any client, project or Emirates ID.</span></li><li><strong>New</strong><span>The New button creates a lead, client, project, task, renewal or work log entry.</span></li><li><strong>Reminders</strong><span>Sent automatically 90, 60, 30, 15 and 5 days before an expiry, and on the day.</span></li></ul>')
 };
 
 const ACTIONS = [
   [/^(New|\+ ?New)$/i, FORMS.newMenu],
-  [/add client/i, FORMS.client], [/new project/i, FORMS.project], [/add renewal/i, FORMS.renewal],
+  [/add lead/i, FORMS.lead], [/new task|add task/i, FORMS.task], [/add client/i, FORMS.client], [/new project/i, FORMS.project], [/add renewal/i, FORMS.renewal],
   [/^(log work|add to log)$/i, FORMS.log], [/add team member/i, FORMS.member], [/new process/i, FORMS.process],
   [/add step/i, FORMS.step], [/forgot password/i, FORMS.forgot], [/apply a process/i, FORMS.apply],
   [/notifications/i, FORMS.notes], [/^help$/i, FORMS.help],
   [/mark renewed/i, () => UI.toast('Marked as renewed. The next expiry date and its reminders are set.')],
-  [/zoho books|create quote|create invoice|view invoice|^connect$/i, () => UI.toast('This opens Zoho Books. Fees and paid status come back into the CRM.')],
+  [/^connect$/i, () => UI.toast('Connects with a GoHighLevel API key. New leads then arrive in Sales on their own.')],
+  [/zoho books|create quote|create invoice|view invoice|^manage$/i, () => UI.toast('This opens Zoho Books. Fees and paid status come back into the CRM.')],
   [/import csv/i, () => UI.toast('Choose a CSV file to bring clients in.')],
   [/import into the crm/i, () => UI.toast('Import started. You will get a report when it finishes.')],
   [/download report|^export$/i, () => UI.toast('Downloading as a spreadsheet.')],
@@ -199,6 +204,7 @@ const Shell = {
   icon: {
     home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     clients: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .8 3.2 2.5 3.5 5.2"/>',
+    sales: '<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',
     projects: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M9 4v16M15 4v16"/>',
     tasks: '<rect x="3.5" y="3.5" width="17" height="17" rx="1"/><path d="M8 12l3 3 5-6"/>',
     renewals: '<rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
@@ -210,12 +216,12 @@ const Shell = {
   svg(n, s) { return '<svg width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + this.icon[n] + '</svg>'; },
   build(page) {
     document.body.classList.add('zk-app');
-    const on = { Main: 'home', Clients: 'clients', Client: 'clients', Projects: 'projects', Tasks: 'tasks', Renewals: 'renewals' }[page];
+    const on = { Main: 'home', Sales: 'sales', Clients: 'clients', Client: 'clients', Tasks: 'tasks', Renewals: 'renewals' }[page];
     const h = document.createElement('header'); h.className = 'zk-mh';
-    h.innerHTML = '<a class="zk-logo" href="dashboard.html" aria-label="ZAKLINK home"><b>ZAKLINK</b><i></i><small>CORPORATE SERVICES DUBAI</small></a>' +
-      '<div class="zk-acts"><button data-m="search" aria-label="Search">' + this.svg('search', 20) + '</button><button data-m="notes" aria-label="Notifications">' + this.svg('bell', 20) + '<span class="dot"></span></button><button data-m="new" class="red" aria-label="Create new">' + this.svg('plus', 20) + '</button><button data-m="menu" aria-label="Menu">' + this.svg('menu', 20) + '</button></div>';
+    h.innerHTML = '<a class="zk-logo" href="dashboard.html" aria-label="ZAKLINK home"><b>ZAKLINK</b><i></i></a>' +
+      '<div class="zk-acts"><button data-m="search" aria-label="Search">' + this.svg('search', 19) + '</button><button data-m="notes" aria-label="Notifications">' + this.svg('bell', 19) + '<span class="dot"></span></button><button data-m="menu" aria-label="Menu">' + this.svg('menu', 19) + '</button><button data-m="new" class="pri" aria-label="Create new">' + this.svg('plus', 17) + '</button></div>';
     document.body.insertBefore(h, this.rootEl());
-    const items = [['home', 'Home', 'dashboard.html'], ['clients', 'Clients', 'clients.html'], ['projects', 'Projects', 'projects.html'], ['tasks', 'Tasks', 'tasks.html', 2], ['renewals', 'Renewals', 'renewals.html', 2]];
+    const items = [['home', 'Today', 'dashboard.html'], ['sales', 'Sales', 'sales.html'], ['clients', 'Clients', 'clients.html'], ['tasks', 'Tasks', 'tasks.html', 2], ['renewals', 'Renewals', 'renewals.html', 2]];
     const n = document.createElement('nav'); n.className = 'zk-mnav'; n.setAttribute('aria-label', 'Main menu');
     n.innerHTML = items.map(([k, l, href, b]) => '<a href="' + href + '"' + (k === on ? ' class="on" aria-current="page"' : '') + '>' + this.svg(k) + (b ? '<span class="badge">' + b + '</span>' : '') + l + '</a>').join('');
     document.body.appendChild(n);
@@ -231,8 +237,8 @@ const Shell = {
   },
   menu() {
     const a = (href, label, extra) => '<a href="' + href + '">' + label + '<span>' + (extra || '›') + '</span></a>';
-    UI.modal('Menu', '<div class="zk-menu"><small>Work</small>' + a('dashboard.html', 'Dashboard') + a('clients.html', 'Clients', '20') + a('projects.html', 'Projects', '17') + a('tasks.html', 'Tasks', '2 late') + a('renewals.html', 'Renewals', '2 overdue') +
-      '<small>Setup</small>' + a('processes.html', 'Processes', '12') + '<small>Admin only</small>' + a('analytics.html', 'Analytics') + a('settings.html', 'Settings') + a('import.html', 'Import from Zoho Practice') +
-      '<small>Firas Zakout · Admin</small>' + a('index.html', 'Sign out') + '</div>');
+    UI.modal('Menu', '<div class="zk-menu"><small>Work</small>' + a('dashboard.html', 'Today') + a('sales.html', 'Sales', '12 open') + a('clients.html', 'Clients', '10') + a('projects.html', 'Projects', '5') + a('tasks.html', 'Tasks', '2 late') + a('renewals.html', 'Renewals', '2 overdue') +
+      '<small>Admin</small>' + a('processes.html', 'Processes', '12') + a('analytics.html', 'Analytics') + a('settings.html', 'Settings') + a('import.html', 'Import from Zoho Practice') +
+      '<small>Firas Zakout</small>' + a('index.html', 'Sign out') + '</div>');
   }
 };

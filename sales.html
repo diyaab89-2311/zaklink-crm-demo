@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F7">
+<meta name="robots" content="noindex, nofollow">
+<title>ZAKLINK CRM · Sales</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style data-ui>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F7;color:#0E0E10;font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Instrument Sans",Inter,system-ui,sans-serif;margin:0;letter-spacing:-0.01em;font-weight:600}
+h1{font-size:22px;line-height:1.2}h2{font-size:14.5px}h3{font-size:13.5px}
+p{margin:0}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:flex;min-height:100vh}
+.zk-side{flex:0 0 216px;position:sticky;top:0;height:100vh;align-self:flex-start}
+.zk-page{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.zk-main{width:100%;max-width:1180px;padding:32px 40px 64px;display:flex;flex-direction:column;gap:32px}
+.zk-main.wide{max-width:none}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sub{margin-top:4px;font-size:13px;color:#6B6863}
+.mute{color:#6B6863}.faint{color:#9A968F}
+.sm{font-size:12.5px}.xs{font-size:12px}
+.num{font-variant-numeric:tabular-nums}
+.row-g{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{height:34px;padding:0 13px;border-radius:6px;border:1px solid #E6E3DE;background:#FFFFFF;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#CFCAC2}
+.btn.pri{background:#0E0E10;border-color:#0E0E10;color:#FFFFFF}
+.btn.pri:hover{background:#2A2A2D}
+.btn.ghost{border-color:transparent;background:transparent;color:#4A4744}
+.btn.ghost:hover{background:#F1EFEB}
+.btn.s{height:28px;padding:0 10px;font-size:12.5px}
+.link{color:#B3241D;font-weight:500;font-size:13px}
+.link:hover{text-decoration:underline}
+.seg{display:inline-flex;gap:2px;padding:2px;background:#F0EEEA;border-radius:7px}
+.seg button{border:0;background:transparent;height:28px;padding:0 11px;border-radius:5px;font-size:12.5px;font-weight:500;color:#6B6863}
+.seg button[aria-selected="true"]{background:#FFFFFF;color:#0E0E10;box-shadow:0 1px 2px rgba(14,14,16,.08)}
+.card{background:#FFFFFF;border:1px solid #ECE9E4;border-radius:10px}
+.pad{padding:18px 20px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sec-h h2 .n{font-weight:400;color:#9A968F;margin-left:6px}
+.list{list-style:none;margin:0;padding:0}
+.li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid #F0EDE8}
+.li:first-child{border-top:0}
+.li .grow{flex:1;min-width:0}
+.li .t{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.li .m{font-size:12.5px;color:#6B6863;margin-top:1px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap;color:#6B6863}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.red{color:#B3241D}.amber{color:#97650A}.green{color:#2F6A3A}.blue{color:#3F5E6E}.grey{color:#9A968F}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;background:#F3F1ED;font-size:12px;color:#4A4744;white-space:nowrap}
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#DA3529;color:#FFFFFF;font-size:11px;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px}
+.stat .v{font-family:"Instrument Sans",Inter,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:#6B6863}
+.stat .v.red{color:#B3241D}
+table.t{width:100%;border-collapse:collapse}
+.t th{text-align:left;font-size:12px;font-weight:500;color:#9A968F;padding:0 12px 8px;border-bottom:1px solid #ECE9E4;white-space:nowrap}
+.t td{padding:11px 12px;border-bottom:1px solid #F0EDE8;vertical-align:middle}
+.t th:first-child,.t td:first-child{padding-left:0}.t th:last-child,.t td:last-child{padding-right:0}
+.t tr:last-child td{border-bottom:0}
+.t a.name{font-weight:500}.t a.name:hover{color:#B3241D}
+.t .r{text-align:right}
+.bar{height:4px;border-radius:2px;background:#EFECE7;overflow:hidden;display:block}
+.bar > span{display:block;height:4px;background:#0E0E10}
+.cols{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.cols > *{min-width:0}
+.input{height:34px;border:1px solid #E6E3DE;border-radius:6px;background:#FFFFFF;padding:0 11px;font:inherit;font-size:13px;color:#0E0E10;outline:0}
+.input:focus{border-color:#0E0E10}
+.check{width:16px;height:16px;margin:0;accent-color:#0E0E10;flex:none}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;background:#FBF3F1;color:#5C100B;font-size:13px}
+.dl{display:grid;grid-template-columns:120px 1fr;row-gap:9px;margin:0;font-size:13px}
+.dl dt{color:#9A968F}.dl dd{margin:0}
+.kanban{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.kcol{flex:1 0 190px;min-width:190px}
+.kcol h3{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#4A4744;padding:0 2px 10px}
+.kcol h3 .n{color:#9A968F;font-weight:400}
+.kcol h3 .v{margin-left:auto;color:#9A968F;font-weight:400;font-family:Inter,sans-serif}
+.kcard{display:block;background:#FFFFFF;border:1px solid #ECE9E4;border-radius:8px;padding:11px 12px;margin-bottom:8px}
+.kcard:hover{border-color:#CFCAC2}
+.kcard .t{font-size:13px;font-weight:500;line-height:1.35}
+.kcard .m{font-size:12px;color:#6B6863;margin-top:3px}
+.kcard .f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px;color:#6B6863}
+.kcard .f{flex-wrap:wrap;row-gap:4px}.kcard .f .st{font-size:12px;white-space:normal}
+.kempty{border:1px dashed #E1DDD6;border-radius:8px;padding:14px;text-align:center;font-size:12px;color:#9A968F}
+.tabs{display:flex;gap:20px;border-bottom:1px solid #ECE9E4;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:0 0 10px;font-size:13px;font-weight:500;color:#6B6863;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:#0E0E10;border-bottom-color:#0E0E10}
+.sr{position:absolute;left:-9999px}
+/* sidebar */
+.sb{width:100%;height:100%;min-height:100vh;background:#F5F3EF;border-right:1px solid #ECE9E4;padding:20px 12px 14px;display:flex;flex-direction:column;gap:22px}
+.sb-logo{display:flex;flex-direction:column;align-items:flex-start;padding:0 10px}
+.sb-logo b{font:500 17px/1 "Instrument Sans",Inter,sans-serif;letter-spacing:.14em}
+.sb-logo i{display:block;width:22px;height:2px;background:#E03A2F;margin-top:6px}
+.sb-g{display:flex;flex-direction:column;gap:1px}
+.sb-l{font-size:11px;color:#9A968F;padding:0 10px 6px;letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;font-size:13.5px;font-weight:500;color:#4A4744}
+.nav svg{flex:none;color:#8A867F}
+.nav:hover{background:#ECE9E4}
+.nav.on{background:#FFFFFF;color:#0E0E10;box-shadow:0 1px 2px rgba(14,14,16,.07)}
+.nav.on svg{color:#DA3529}
+.nav .k{margin-left:auto;font-size:12px;color:#9A968F;font-weight:400}
+.sb-me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px}
+.sb-me .av{width:28px;height:28px;border-radius:50%;background:#0E0E10;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none}
+</style>
+<link rel="stylesheet" href="zk.css?v=mxis00yw">
+</head>
+<body>
+<div id="app"></div>
+<script src="zk.js?v=mxis00yw"></script>
+<script type="text/zk-template" id="t-Sidebar">
+
+<nav class="sb" aria-label="Main menu">
+  <a class="sb-logo" href="dashboard.html" aria-label="ZAKLINK home"><b>ZAKLINK</b><i></i></a>
+
+  <div class="sb-g">
+    <a class="nav {{n.Dashboard}}" href="dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"></path></svg>Today</a>
+    <a class="nav {{n.Sales}}" href="sales.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales<span class="k">12</span></a>
+    <a class="nav {{n.Clients}}" href="clients.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>Clients<span class="k">10</span></a>
+    <a class="nav {{n.Projects}}" href="projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>Projects<span class="k">5</span></a>
+    <a class="nav {{n.Tasks}}" href="tasks.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>Tasks<span class="k"><span class="count">2</span></span></a>
+    <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><span class="count">2</span></span></a>
+  </div>
+
+  <div class="sb-g">
+    <div class="sb-l">Admin</div>
+    <a class="nav {{n.Processes}}" href="processes.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 6h.01M4 12h.01M4 18h.01"></path></svg>Processes</a>
+    <a class="nav {{n.Analytics}}" href="analytics.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"></path></svg>Analytics</a>
+    <a class="nav {{n.Settings}}" href="settings.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>Settings</a>
+  </div>
+
+  <div class="sb-me">
+    <span class="av">FZ</span>
+    <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500">Firas Zakout<span style="display: block; font-size: 12px; color: #9A968F; font-weight: 400">Admin</span></span>
+    <a href="index.html" aria-label="Sign out" style="color: #9A968F; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
+  </div>
+</nav>
+</script>
+<script>ZK.def("Sidebar", (function () {
+class Component extends DCLogic {
+  renderVals() {
+    const cur = this.props.current ?? 'Dashboard';
+    const n = {};
+    ['Dashboard', 'Sales', 'Clients', 'Projects', 'Tasks', 'Renewals', 'Processes', 'Analytics', 'Settings'].forEach((k) => { n[k] = k === cur ? 'on' : ''; });
+    return { n };
+  }
+}
+
+return Component; })());</script>
+<script type="text/zk-template" id="t-TopBar">
+
+<header class="zk-top" style="height: 56px; padding: 0 40px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #ECE9E4; background: #FAF9F7">
+  <label style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 6px; background: #F0EEEA; flex: 0 1 380px; color: #9A968F">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input aria-label="Search everything" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; flex: 1; min-width: 0; color: #0E0E10">
+    <span style="font-size: 11px; color: #9A968F">⌘K</span>
+  </label>
+  <div style="flex: 1"></div>
+  <button class="btn ghost" aria-label="Notifications" style="width: 34px; padding: 0; justify-content: center; position: relative">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"></path></svg>
+    <span style="position: absolute; top: 7px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #DA3529"></span>
+  </button>
+  <button class="btn pri">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New
+  </button>
+</header>
+</script>
+<script>ZK.def("TopBar", (function () {
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+return Component; })());</script>
+<script type="text/zk-template" id="t-Sales">
+
+<div class="app">
+  <div class="zk-side"><dc-import name="Sidebar" current="Sales" hint-size="100%,100%"></dc-import></div>
+  <div class="zk-page">
+  <dc-import name="TopBar" hint-size="100%,56px"></dc-import>
+  <main class="zk-main wide">
+    <header class="ph">
+      <div>
+        <h1>Sales</h1>
+        <p class="sub">12 open deals · AED 106,884 quoted · leads from GoHighLevel, WhatsApp and referrals land here</p>
+      </div>
+      <div class="row-g">
+        <div class="seg" role="tablist" aria-label="View">
+          <sc-for list="{{views}}" as="v"><button role="tab" aria-selected="{{v.on}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for>
+        </div>
+        <button class="btn pri">+ Add lead</button>
+      </div>
+    </header>
+
+    <sc-if value="{{board}}" hint-placeholder-val="{{true}}">
+      <div class="kanban zk-kanban">
+        <sc-for list="{{cols}}" as="col" hint-placeholder-count="5">
+          <section class="kcol">
+            <h3><span class="st {{col.tone}}"></span>{{col.name}}<span class="n">{{col.n}}</span><span class="v num">{{col.sum}}</span></h3>
+            <sc-for list="{{col.cards}}" as="c" hint-placeholder-count="3">
+              <a class="kcard" href="client.html">
+                <div class="t">{{c.name}}</div>
+                <div class="m">{{c.service}}</div>
+                <div class="f"><span class="num" style="color: #0E0E10; flex: none">{{c.value}}</span><span class="st {{c.tone}}">{{c.next}}</span></div>
+              </a>
+            </sc-for>
+            <sc-if value="{{col.empty}}" hint-placeholder-val="{{false}}"><div class="kempty">Nothing here</div></sc-if>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{list}}" hint-placeholder-val="{{false}}">
+      <table class="t">
+        <thead><tr><th>Deal</th><th>Stage</th><th>Source</th><th>Next step</th><th class="r">Quote, AED</th></tr></thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="c" hint-placeholder-count="12">
+            <tr>
+              <td><a class="name" href="client.html">{{c.name}}</a><div class="xs mute">{{c.service}}</div></td>
+              <td><span class="st {{c.stageTone}}">{{c.stage}}</span></td>
+              <td><span class="chip">{{c.source}}</span></td>
+              <td class="sm">{{c.step}} <span class="st {{c.tone}}" style="margin-left: 6px">{{c.next}}</span></td>
+              <td class="r num">{{c.value}}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </sc-if>
+
+    <p class="xs faint">Moving a deal to Won turns the lead into a client, starts the project from its process, and creates the quote as an invoice in Zoho Books.</p>
+  </main>
+  </div>
+</div>
+</script>
+<script>ZK.def("Sales", (function () {
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { view: 'Board' }; }
+  renderVals() {
+    const S = [['New lead', 'blue'], ['Contacted', 'blue'], ['Quote sent', 'amber'], ['Decision', 'amber'], ['Won', 'green']];
+    const D = [
+      ['Daniel', 'Mainland business services', 0, '', 'Website', 'First call', 'Today', 'amber'],
+      ['Hana', 'Business services', 0, '', 'WhatsApp', 'First call', 'Tomorrow', 'grey'],
+      ['Oliver Grant', 'Free zone company + visa routes', 1, '', 'Referral', 'Send comparison', 'Today', 'amber'],
+      ['Sami Rahal', 'Hydration drinks company + family visa', 1, '', 'GoHighLevel', 'Confirm activities', '10 Dec', 'grey'],
+      ['Omar', 'Mainland formation: tiles trading', 2, '20,550', 'GoHighLevel', 'Follow up', 'Tomorrow', 'grey'],
+      ['Tom & Sarah', 'Golden Visa (property) + 2 dependants', 2, '22,785', 'Referral', 'Follow up', '11 Dec', 'grey'],
+      ['Faisal', 'Mainland formation: juice and soft drinks', 2, '17,080', 'GoHighLevel', 'Follow up', '12 Dec', 'grey'],
+      ['Marcus Webb Family', 'Dependant Golden Visas', 2, '14,305', 'Referral', 'Follow up', '14 Dec', 'grey'],
+      ['Leena', 'Investor visa (property based)', 2, '13,950', 'WhatsApp', 'Follow up', '15 Dec', 'grey'],
+      ['Kestrel Consulting', '3 companies + visas + bookkeeping', 2, '', 'Referral', 'Price the quote', '9 Dec', 'grey'],
+      ['Northgate HR Consultancy', 'De-registration', 3, '9,869', 'Existing client', 'Renew or close?', '9 Dec', 'grey'],
+      ['Meridian Management', 'Licence upgrade to 4 visas', 3, '8,345', 'Existing client', 'Awaiting go-ahead', '16 Dec', 'grey'],
+      ['Brightline Marketing', 'Establishment card + investor visa', 4, '4,895', 'Existing client', 'Won 2 Dec', '', 'green'],
+      ['Haddad Family', 'Dependant Golden Visas', 4, '14,305', 'Referral', 'Won 28 Nov', '', 'green']
+    ].map((d) => ({ name: d[0], service: d[1], stageI: d[2], stage: S[d[2]][0], stageTone: S[d[2]][1], value: d[3] || 'Not quoted', source: d[4], step: d[5], next: d[6] ? d[5] + ' · ' + d[6] : d[5], tone: d[7] }));
+    const v = this.state.view;
+    const sum = (list) => { const t = list.reduce((a, d) => a + (parseFloat(String(d.value).replace(/,/g, '')) || 0), 0); return t ? t.toLocaleString('en-US') : ''; };
+    return {
+      views: ['Board', 'List'].map((k) => ({ label: k, on: k === v ? 'true' : 'false', pick: () => this.setState({ view: k }) })),
+      board: v === 'Board', list: v === 'List',
+      cols: S.map((s, i) => { const cards = D.filter((d) => d.stageI === i); return { name: s[0], tone: s[1], cards, n: cards.length, sum: sum(cards), empty: cards.length === 0 }; }),
+      rows: D.filter((d) => d.stageI < 4).map((d) => Object.assign({}, d, { next: d.next.split(' · ')[1] || '' }))
+    };
+  }
+}
+
+return Component; })());</script>
+<script>ZK.mount("Sales");</script>
+</body>
+</html>

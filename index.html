@@ -3,56 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E0E10">
+<meta name="theme-color" content="#FAF9F7">
 <meta name="robots" content="noindex, nofollow">
 <title>ZAKLINK CRM · Sign in</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-h1,h2,h3{font-family:"Instrument Sans",Inter,system-ui,sans-serif}
-body{margin:0}
-a{color:#0E0E10}a:hover{color:#B3241D}
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style data-ui>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F7;color:#0E0E10;font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Instrument Sans",Inter,system-ui,sans-serif;margin:0;letter-spacing:-0.01em;font-weight:600}
+h1{font-size:22px;line-height:1.2}h2{font-size:14.5px}h3{font-size:13.5px}
+p{margin:0}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:flex;min-height:100vh}
+.zk-side{flex:0 0 216px;position:sticky;top:0;height:100vh;align-self:flex-start}
+.zk-page{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.zk-main{width:100%;max-width:1180px;padding:32px 40px 64px;display:flex;flex-direction:column;gap:32px}
+.zk-main.wide{max-width:none}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sub{margin-top:4px;font-size:13px;color:#6B6863}
+.mute{color:#6B6863}.faint{color:#9A968F}
+.sm{font-size:12.5px}.xs{font-size:12px}
+.num{font-variant-numeric:tabular-nums}
+.row-g{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{height:34px;padding:0 13px;border-radius:6px;border:1px solid #E6E3DE;background:#FFFFFF;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#CFCAC2}
+.btn.pri{background:#0E0E10;border-color:#0E0E10;color:#FFFFFF}
+.btn.pri:hover{background:#2A2A2D}
+.btn.ghost{border-color:transparent;background:transparent;color:#4A4744}
+.btn.ghost:hover{background:#F1EFEB}
+.btn.s{height:28px;padding:0 10px;font-size:12.5px}
+.link{color:#B3241D;font-weight:500;font-size:13px}
+.link:hover{text-decoration:underline}
+.seg{display:inline-flex;gap:2px;padding:2px;background:#F0EEEA;border-radius:7px}
+.seg button{border:0;background:transparent;height:28px;padding:0 11px;border-radius:5px;font-size:12.5px;font-weight:500;color:#6B6863}
+.seg button[aria-selected="true"]{background:#FFFFFF;color:#0E0E10;box-shadow:0 1px 2px rgba(14,14,16,.08)}
+.card{background:#FFFFFF;border:1px solid #ECE9E4;border-radius:10px}
+.pad{padding:18px 20px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sec-h h2 .n{font-weight:400;color:#9A968F;margin-left:6px}
+.list{list-style:none;margin:0;padding:0}
+.li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid #F0EDE8}
+.li:first-child{border-top:0}
+.li .grow{flex:1;min-width:0}
+.li .t{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.li .m{font-size:12.5px;color:#6B6863;margin-top:1px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap;color:#6B6863}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.red{color:#B3241D}.amber{color:#97650A}.green{color:#2F6A3A}.blue{color:#3F5E6E}.grey{color:#9A968F}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;background:#F3F1ED;font-size:12px;color:#4A4744;white-space:nowrap}
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#DA3529;color:#FFFFFF;font-size:11px;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px}
+.stat .v{font-family:"Instrument Sans",Inter,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:#6B6863}
+.stat .v.red{color:#B3241D}
+table.t{width:100%;border-collapse:collapse}
+.t th{text-align:left;font-size:12px;font-weight:500;color:#9A968F;padding:0 12px 8px;border-bottom:1px solid #ECE9E4;white-space:nowrap}
+.t td{padding:11px 12px;border-bottom:1px solid #F0EDE8;vertical-align:middle}
+.t th:first-child,.t td:first-child{padding-left:0}.t th:last-child,.t td:last-child{padding-right:0}
+.t tr:last-child td{border-bottom:0}
+.t a.name{font-weight:500}.t a.name:hover{color:#B3241D}
+.t .r{text-align:right}
+.bar{height:4px;border-radius:2px;background:#EFECE7;overflow:hidden;display:block}
+.bar > span{display:block;height:4px;background:#0E0E10}
+.cols{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.cols > *{min-width:0}
+.input{height:34px;border:1px solid #E6E3DE;border-radius:6px;background:#FFFFFF;padding:0 11px;font:inherit;font-size:13px;color:#0E0E10;outline:0}
+.input:focus{border-color:#0E0E10}
+.check{width:16px;height:16px;margin:0;accent-color:#0E0E10;flex:none}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;background:#FBF3F1;color:#5C100B;font-size:13px}
+.dl{display:grid;grid-template-columns:120px 1fr;row-gap:9px;margin:0;font-size:13px}
+.dl dt{color:#9A968F}.dl dd{margin:0}
+.kanban{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.kcol{flex:1 0 190px;min-width:190px}
+.kcol h3{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#4A4744;padding:0 2px 10px}
+.kcol h3 .n{color:#9A968F;font-weight:400}
+.kcol h3 .v{margin-left:auto;color:#9A968F;font-weight:400;font-family:Inter,sans-serif}
+.kcard{display:block;background:#FFFFFF;border:1px solid #ECE9E4;border-radius:8px;padding:11px 12px;margin-bottom:8px}
+.kcard:hover{border-color:#CFCAC2}
+.kcard .t{font-size:13px;font-weight:500;line-height:1.35}
+.kcard .m{font-size:12px;color:#6B6863;margin-top:3px}
+.kcard .f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px;color:#6B6863}
+.kcard .f{flex-wrap:wrap;row-gap:4px}.kcard .f .st{font-size:12px;white-space:normal}
+.kempty{border:1px dashed #E1DDD6;border-radius:8px;padding:14px;text-align:center;font-size:12px;color:#9A968F}
+.tabs{display:flex;gap:20px;border-bottom:1px solid #ECE9E4;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:0 0 10px;font-size:13px;font-weight:500;color:#6B6863;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:#0E0E10;border-bottom-color:#0E0E10}
+.sr{position:absolute;left:-9999px}
+/* sidebar */
+.sb{width:100%;height:100%;min-height:100vh;background:#F5F3EF;border-right:1px solid #ECE9E4;padding:20px 12px 14px;display:flex;flex-direction:column;gap:22px}
+.sb-logo{display:flex;flex-direction:column;align-items:flex-start;padding:0 10px}
+.sb-logo b{font:500 17px/1 "Instrument Sans",Inter,sans-serif;letter-spacing:.14em}
+.sb-logo i{display:block;width:22px;height:2px;background:#E03A2F;margin-top:6px}
+.sb-g{display:flex;flex-direction:column;gap:1px}
+.sb-l{font-size:11px;color:#9A968F;padding:0 10px 6px;letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;font-size:13.5px;font-weight:500;color:#4A4744}
+.nav svg{flex:none;color:#8A867F}
+.nav:hover{background:#ECE9E4}
+.nav.on{background:#FFFFFF;color:#0E0E10;box-shadow:0 1px 2px rgba(14,14,16,.07)}
+.nav.on svg{color:#DA3529}
+.nav .k{margin-left:auto;font-size:12px;color:#9A968F;font-weight:400}
+.sb-me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px}
+.sb-me .av{width:28px;height:28px;border-radius:50%;background:#0E0E10;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxg2m7b1">
+<style>.lf{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#6B6863}.lf .input{height:40px;font-size:14px}</style>
+<link rel="stylesheet" href="zk.css?v=mxis00yw">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxg2m7b1"></script>
+<script src="zk.js?v=mxis00yw"></script>
 
 <script type="text/zk-template" id="t-Login">
 
-<div style="display: flex; flex-wrap: wrap; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #0E0E10; background: #FFFCF7">
-  <section class="zk-login-brand" style="flex: 1 1 420px; background: #0E0E10; color: #F4EDE4; box-sizing: border-box; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 360px">
-    <div style="display: inline-flex; flex-direction: column; align-items: center; align-self: flex-start">
-      <div style="font-family: 'Instrument Sans', Inter, sans-serif; font-size: 28px; font-weight: 500; letter-spacing: 0.12em; line-height: 1">ZAKLINK</div>
-      <div style="width: 40px; height: 2px; background: #E03A2F; margin-top: 10px"></div>
-      <div style="font-family: 'Instrument Sans', Inter, sans-serif; font-size: 9.5px; letter-spacing: 0.3em; color: #A9A49E; margin-top: 10px">CORPORATE SERVICES DUBAI</div>
+<div class="zk-login" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; background: #FAF9F7">
+  <form style="width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 18px">
+      <span style="font: 500 22px/1 'Instrument Sans', Inter, sans-serif; letter-spacing: 0.14em">ZAKLINK</span>
+      <span style="width: 28px; height: 2px; background: #E03A2F; margin-top: 8px"></span>
     </div>
-    <div style="max-width: 460px">
-      <p style="margin: 0 0 16px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #E03A2F">Team CRM · Expo City Dubai, UAE</p>
-      <p style="margin: 0; font-family: 'Instrument Sans', Inter, sans-serif; font-size: 46px; font-weight: 700; line-height: 1.08; letter-spacing: -0.01em">Every client, visa and renewal, in one place.</p>
-      <p style="margin: 16px 0 0; font-size: 15px; color: #B3B0AD; line-height: 1.5">The ZAKLINK back office for the team in Dubai.</p>
-    </div>
-    <p style="margin: 0; font-size: 12.5px; color: #A9A49E">zaklink.co</p>
-  </section>
-  <section class="zk-login-form" style="flex: 1 1 420px; box-sizing: border-box; padding: 56px 32px; display: flex; align-items: center; justify-content: center">
-    <form style="width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
-      <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Sign in</h1>
-      <p style="margin: -8px 0 4px; font-size: 14px; color: #5E5A56">Team access only. Your admin approves your email first.</p>
-      <a href="dashboard.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; border: 1px solid #D9CFC2; border-radius: 2px; text-decoration: none; font-size: 14.5px; font-weight: 600; color: #0E0E10">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 01-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"></path><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A11.5 11.5 0 0012 24z"></path><path fill="#FBBC05" d="M5.6 14.7a6.9 6.9 0 010-4.4v-3H1.8a11.5 11.5 0 000 10.4l3.8-3z"></path><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11.5 11.5 0 001.8 7.3l3.8 3C6.5 6.8 9 4.8 12 4.8z"></path></svg>
-        Continue with Google
-      </a>
-      <div style="display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: #64615E"><span style="flex: 1; height: 1px; background: #E2D8CB"></span>or<span style="flex: 1; height: 1px; background: #E2D8CB"></span></div>
-      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Email<input type="email" placeholder="you@zaklink.co" style="height: 46px; box-sizing: border-box; border: 1px solid #D9CFC2; border-radius: 2px; padding: 0 14px; font: inherit; font-size: 14.5px; font-weight: 400"></label>
-      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Password<input type="password" style="height: 46px; box-sizing: border-box; border: 1px solid #D9CFC2; border-radius: 2px; padding: 0 14px; font: inherit; font-size: 14.5px"></label>
-      <a href="dashboard.html" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 2px; background: #DA3529; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Sign in</a>
-      <div style="display: flex; justify-content: space-between; font-size: 13px">
-        <a href="#">Forgot password?</a>
-        <span style="color: #64615E">Team access only</span>
-      </div>
-    </form>
-  </section>
+    <h1 style="text-align: center; font-size: 20px">Sign in</h1>
+    <p class="sm mute" style="text-align: center; margin-top: -6px">Team access only.</p>
+    <a class="btn" href="dashboard.html" style="height: 40px; justify-content: center; font-size: 13.5px; margin-top: 8px">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.2a5.3 5.3 0 01-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.5z"></path><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3C3.7 21.4 7.6 24 12 24z"></path><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 010-4.6v-3H1.8a12 12 0 000 10.6z"></path><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3A12 12 0 001.8 7.1l3.8 3C6.5 7.3 9 4.8 12 4.8z"></path></svg>
+      Continue with Google
+    </a>
+    <div class="xs faint" style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; height: 1px; background: #ECE9E4"></span>or<span style="flex: 1; height: 1px; background: #ECE9E4"></span></div>
+    <label class="lf">Email<input class="input" type="email" placeholder="you@zaklink.co"></label>
+    <label class="lf">Password<input class="input" type="password"></label>
+    <a class="btn pri" href="dashboard.html" style="height: 40px; justify-content: center; font-size: 13.5px">Sign in</a>
+    <a href="#" class="xs mute" style="text-align: center">Forgot password?</a>
+  </form>
 </div>
 </script>
 <script>ZK.def("Login", (function () {
