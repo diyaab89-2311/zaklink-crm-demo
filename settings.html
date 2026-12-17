@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.sn{display:flex;flex-direction:column;gap:1px;position:sticky;top:20px}.sn a{display:flex;align-items:center;height:32px;padding:0 10px;border-radius:6px;font-size:13px;color:#5C5955}.sn a:hover{background:#F6F5F3}.mail{white-space:pre-line;font-size:13px;line-height:1.6;color:#5C5955;margin-top:10px}.conn{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #F5F3F0}.conn:first-child{border-top:0}.conn .lg{width:32px;height:32px;border-radius:8px;background:#F7F6F4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#5C5955;flex:none}</style>
-<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
+<link rel="stylesheet" href="zk.css?v=mxru8wls">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrqkkzd"></script>
+<script src="zk.js?v=mxru8wls"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -233,7 +233,7 @@ return Component; })());</script>
           </div>
           <ul class="list">
             <sc-for list="{{team}}" as="m" hint-placeholder-count="4">
-              <li class="li">
+              <li class="li"><span class="av" style="background: {{m.o.bg}}">{{m.o.ini}}</span>
                 <div class="grow"><div class="t">{{m.name}}</div><div class="m">{{m.role}} · {{m.signin}}</div></div>
                 <span class="st {{m.tone}}">{{m.status}}</span>
               </li>
@@ -342,8 +342,8 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script src="store.js?v=mxrqkkzd"></script>
-<script src="live.js?v=mxrqkkzd"></script>
+<script src="store.js?v=mxru8wls"></script>
+<script src="live.js?v=mxru8wls"></script>
 <script>start("Settings");</script>
 </body>
 </html>

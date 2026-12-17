@@ -138,11 +138,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .kcard .f .num:empty{display:none}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
+<link rel="stylesheet" href="zk.css?v=mxru8wls">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrqkkzd"></script>
+<script src="zk.js?v=mxru8wls"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -207,86 +207,40 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script type="text/zk-template" id="t-Main">
-
-<div class="app">
-  <div class="zk-side"><dc-import name="Sidebar" current="Dashboard" hint-size="100%,100%"></dc-import></div>
-  <div class="zk-page">
-  <dc-import name="TopBar" hint-size="100%,56px"></dc-import>
+<script type="text/zk-template" id="t-Main"><div class="app">
+  <div class="zk-side"><dc-import name="Sidebar" current="Dashboard"></dc-import></div>
+  <div class="zk-page"><dc-import name="TopBar"></dc-import>
   <main class="zk-main">
-    <header class="ph">
-      <div>
-        <p class="xs faint">{{date}}</p>
-        <h1 style="margin-top: 4px">{{hello}}</h1>
-      </div>
-      <a href="settings.html" class="sm mute" style="display: flex; align-items: center; gap: 8px">Setup 2 of 6 <span class="bar" style="width: 48px"><span style="width: 33%; background: #D98A81"></span></span></a>
-    </header>
-
-    <section aria-label="Key numbers" class="stats">
-      <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
-        <a class="stat" href="{{k.href}}"><div class="v {{k.tone}}">{{k.value}}</div><div class="l">{{k.label}}</div></a>
-      </sc-for>
-    </section>
-
-    <div class="cols">
-      <section style="flex: 3 1 440px">
-        <div class="sec-h"><h2>My tasks<span class="n">{{left}} left</span></h2><a class="link" href="tasks.html">All tasks</a></div>
-        <ul class="list">
-          <sc-for list="{{tasks}}" as="t" hint-placeholder-count="5">
-            <li class="li">
-              <input class="check" type="checkbox" checked="{{t.done}}" onChange="{{t.toggle}}" aria-label="Done: {{t.title}}">
-              <div class="grow">
-                <div class="t" style="text-decoration: {{t.strike}}; color: {{t.ink}}">{{t.title}}</div>
-                <div class="m"><a href="{{t.href}}">{{t.where}}</a></div>
-              </div>
-              <span class="st {{t.tone}}">{{t.due}}</span>
-            </li>
-          </sc-for>
-        </ul>
-      </section>
-
-      <section style="flex: 2 1 320px">
-        <div class="sec-h"><h2>Renewals</h2><a class="link" href="renewals.html">All</a></div>
-        <ul class="list">
-          <sc-for list="{{renewals}}" as="r" hint-placeholder-count="4">
-            <li class="li">
-              <div class="grow"><div class="t">{{r.item}}</div><div class="m"><a href="{{r.href}}">{{r.client}}</a></div></div>
-              <span class="st {{r.tone}}">{{r.due}}</span>
-            </li>
-          </sc-for>
-        </ul>
-        <div class="sec-h" style="margin-top: 28px"><h2>Sales follow-ups</h2><a class="link" href="sales.html">Pipeline</a></div>
-        <ul class="list">
-          <sc-for list="{{follow}}" as="f" hint-placeholder-count="3">
-            <li class="li">
-              <button class="grow zk-open" onClick="{{f.show}}"><span class="t">{{f.who}}</span><span class="m">{{f.what}}</span></button>
-              <span class="st {{f.tone}}">{{f.when}}</span>
-            </li>
-          </sc-for>
-        </ul>
-      </section>
+    <header class="ph"><div><p class="xs mute">{{date}}</p><h1 style="margin-top: 2px">{{hello}}</h1></div>
+      <a href="settings.html" class="sm mute setup">Setup 2 of 6 <span class="bar" style="width: 64px"><span style="width: 33%"></span></span></a></header>
+    <section aria-label="Key numbers" class="stats"><sc-for list="{{kpis}}" as="k"><a class="stat c-{{k.c}}" href="{{k.href}}"><div class="v">{{k.value}}</div><div class="l">{{k.label}}</div></a></sc-for></section>
+    <div class="wg">
+      <section class="w w2"><div class="sec-h"><h2>My tasks<span class="n">{{left}} left</span></h2><a class="link" href="tasks.html">All tasks</a></div>
+        <table class="b"><thead><tr><th>Task</th><th style="width: 130px">Project status</th><th style="width: 96px">Due</th></tr></thead><tbody><sc-for list="{{tasks}}" as="r"><tr>
+          <td class="main ck"><input class="check" type="checkbox" checked="{{r.done}}" onChange="{{r.toggle}}" aria-label="Done: {{r.title}}, {{r.where}}"><div><span class="name">{{r.title}}</span><a class="u" href="{{r.href}}">{{r.where}}</a></div></td>
+          <td class="fill"><span class="sc c-{{r.c}}">{{r.status}}</span></td><td class="mid"><span class="pill {{r.pc}}">{{r.due}}</span></td></tr></sc-for></tbody></table></section>
+      <section class="w"><div class="sec-h"><h2>Renewals<span class="n">next 120 days</span></h2><a class="link" href="renewals.html">All</a></div>
+        <table class="b"><thead><tr><th>Item</th><th style="width: 116px">Status</th></tr></thead><tbody><sc-for list="{{renewals}}" as="r"><tr><td class="main"><span class="name">{{r.item}}</span><a class="u" href="{{r.href}}">{{r.client}}</a></td><td class="fill"><span class="sc c-{{r.c}}">{{r.due}}</span></td></tr></sc-for></tbody></table>
+        <sc-if value="{{noR}}"><p class="empty">Nothing due in the next 120 days.</p></sc-if></section>
+      <section class="w w2"><div class="sec-h"><h2>Open projects<span class="n">{{nP}}</span></h2><a class="link" href="projects.html">All projects</a></div>
+        <table class="b"><thead><tr><th>Project</th><th style="width: 92px">Owner</th><th style="width: 142px">Status</th><th style="width: 130px">Progress</th></tr></thead><tbody><sc-for list="{{projects}}" as="r"><tr>
+          <td class="main"><a class="name" href="#" onClick="{{r.show}}">{{r.title}}</a><span class="u">{{r.client}}</span></td><td><span class="who"><span class="av" style="background: {{r.o.bg}}">{{r.o.ini}}</span>{{r.o.first}}</span></td><td class="fill"><span class="sc c-{{r.c}}">{{r.stage}}</span></td><td><div class="prog"><span class="bar"><span style="width: {{r.pct}}"></span></span><span class="num">{{r.tasks}}</span></div></td></tr></sc-for></tbody></table></section>
+      <section class="w"><div class="sec-h"><h2>Sales pipeline<span class="n">{{nD}} open</span></h2><a class="link" href="sales.html">Open</a></div>
+        <span class="bat big" role="img" aria-label="{{pipeL}}"><sc-for list="{{pipe}}" as="s"><i class="c-{{s.c}}" style="width: {{s.w}}"></i></sc-for></span>
+        <ul class="leg"><sc-for list="{{pipe}}" as="s"><li><i class="c-{{s.c}}"></i>{{s.label}} <b>{{s.n}}</b></li></sc-for></ul>
+        <h3 class="hh">Follow up next</h3>
+        <ul class="list"><sc-for list="{{follow}}" as="f"><li class="li"><button class="grow zk-open" onClick="{{f.show}}"><span class="t">{{f.who}}</span><span class="m">{{f.what}}</span></button><span class="pill {{f.pc}}">{{f.when}}</span></li></sc-for></ul></section>
+      <section class="w w3"><div class="sec-h"><h2>Next 7 days, done for you</h2><button class="btn s" onClick="{{next}}">See the next day</button></div>
+        <ul class="list"><sc-for list="{{auto}}" as="a"><li class="li auto"><span class="pill sky">{{a.when}}</span><span class="tag {{a.k}}">{{a.kind}}</span><div class="grow"><div class="t">{{a.what}}</div></div></li></sc-for></ul>
+        <sc-if value="{{more}}"><button class="zk-mini" onClick="{{showAll}}" style="margin-top: 8px">{{all}}</button></sc-if></section>
     </div>
-
-    <section>
-      <div class="sec-h"><h2>Next 7 days, done for you</h2><button class="zk-mini" onClick="{{next}}">See the next day</button></div>
-      <ul class="list">
-        <sc-for list="{{auto}}" as="a" hint-placeholder-count="5">
-          <li class="li">
-            <span class="xs faint num" style="width: 64px; flex: none">{{a.when}}</span>
-            <span class="chip" style="width: 92px; flex: none">{{a.kind}}</span>
-            <div class="grow"><div class="t" style="font-weight: 400">{{a.what}}</div></div>
-          </li>
-        </sc-for>
-      </ul><sc-if value="{{more}}"><button class="zk-mini" onClick="{{showAll}}" style="margin-top: 8px">{{all}}</button></sc-if>
-    </section>
-  </main>
-  </div>
+  </main></div>
 </div>
 </script>
 <script>ZK.def("Main", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrqkkzd"></script>
-<script src="live.js?v=mxrqkkzd"></script>
+<script src="store.js?v=mxru8wls"></script>
+<script src="live.js?v=mxru8wls"></script>
 <script>start("Main");</script>
 </body>
 </html>

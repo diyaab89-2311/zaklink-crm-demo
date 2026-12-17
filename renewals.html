@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.lad{display:inline-flex;gap:4px;align-items:center}.lad i{width:7px;height:7px;border-radius:50%;background:#EEEBE7}.lad i.p{background:#A9A49C}.lad i.n{background:#E0988F}</style>
-<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
+<link rel="stylesheet" href="zk.css?v=mxru8wls">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrqkkzd"></script>
+<script src="zk.js?v=mxru8wls"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -208,51 +208,43 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script type="text/zk-template" id="t-Renewals">
-
-<div class="app">
-  <div class="zk-side"><dc-import name="Sidebar" current="Renewals" hint-size="100%,100%"></dc-import></div>
-  <div class="zk-page">
-  <dc-import name="TopBar" hint-size="100%,56px"></dc-import>
+<script type="text/zk-template" id="t-Renewals"><div class="app">
+  <div class="zk-side"><dc-import name="Sidebar" current="Renewals"></dc-import></div>
+  <div class="zk-page"><dc-import name="TopBar"></dc-import>
   <main class="zk-main">
-    <header class="ph">
-      <div>
-        <h1>Renewals</h1>
-        <p class="sub">Licences, visas, Emirates IDs, Ejari and tax deadlines. Reminders go out on their own.</p>
-      </div>
-      <button class="btn pri">+ Add renewal</button>
-    </header>
-
+    <header class="ph"><div><h1>Renewals</h1><p class="sub">Licences, visas, Emirates IDs, Ejari and tax deadlines. Reminders go out on their own.</p></div></header>
     <section aria-label="Summary" class="stats">
-      <div class="stat"><div class="v red">{{s.over}}</div><div class="l">Overdue</div></div>
-      <div class="stat"><div class="v">{{s.m1}}</div><div class="l">Next 30 days</div></div>
-      <div class="stat"><div class="v">{{s.m3}}</div><div class="l">31 – 90 days</div></div>
-      <div class="stat"><div class="v">{{s.later}}</div><div class="l">Later</div></div>
+      <div class="stat c-red"><div class="v">{{s.over}}</div><div class="l">Overdue</div></div>
+      <div class="stat c-amber"><div class="v">{{s.m1}}</div><div class="l">Next 30 days</div></div>
+      <div class="stat c-blue"><div class="v">{{s.m3}}</div><div class="l">31 to 90 days</div></div>
+      <div class="stat c-green"><div class="v">{{s.later}}</div><div class="l">Later</div></div>
     </section>
-
-    <table class="t">
-      <thead><tr><th>Item</th><th>Expires</th><th>Due</th><th>Reminders sent</th><th class="r"><span class="sr">Action</span></th></tr></thead>
-      <tbody>
-        <sc-for list="{{rows}}" as="r" hint-placeholder-count="11">
-          <tr>
-            <td><span>{{r.item}}</span><div class="xs mute"><a href="{{r.href}}">{{r.client}}</a></div></td>
-            <td class="sm num">{{r.date}}</td>
-            <td><span class="st {{r.tone}}">{{r.due}}</span></td>
-            <td><span class="lad" aria-label="{{r.ladderLabel}}"><sc-for list="{{r.ladder}}" as="s" hint-placeholder-count="6"><i class="{{s}}"></i></sc-for></span><span class="xs faint" style="margin-left: 8px">{{r.alerts}}</span></td>
-            <td class="r"><button class="btn s ghost" onClick="{{r.renew}}">Mark renewed</button></td>
-          </tr>
-        </sc-for>
-      </tbody>
-    </table>
-    <p class="xs faint">Dots: 90, 60, 30, 15 and 5 days before, and on the day. Grey = sent, coral = next. Marking renewed sets the next expiry and its reminders.</p>
-  </main>
-  </div>
+    <div class="tb"><button class="btn pri">+ Add renewal</button>
+      <label class="tb-s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" aria-label="Search renewals" placeholder="Search renewals" value="{{q}}" onInput="{{type}}"></label>
+      <div class="tb-p" role="group" aria-label="Filter by team member"><span>Person</span><sc-for list="{{people}}" as="m"><button class="av {{m.on}}" style="background: {{m.bg}}" aria-pressed="{{m.pressed}}" aria-label="Show only {{m.name}}" title="{{m.name}}" onClick="{{m.pick}}">{{m.ini}}</button></sc-for></div></div>
+    <sc-for list="{{groups}}" as="g"><section class="bg c-{{g.c}}">
+      <h2 class="bg-h"><button onClick="{{g.toggle}}" aria-label="{{g.label}}: show or hide" aria-expanded="{{g.exp}}"><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>{{g.label}}</button><span>{{g.n}}</span></h2>
+      <sc-if value="{{g.open}}"><div class="bx"><table class="b">
+        <thead><tr><th style="width: 29%">Item</th><th style="width: 12%">Owner</th><th style="width: 14%">Status</th><th style="width: 13%">Expires</th><th style="width: 18%">Reminders sent</th><th style="width: 14%"><span class="sr">Action</span></th></tr></thead>
+        <tbody><sc-for list="{{g.rows}}" as="r"><tr>
+          <td class="main"><span class="name">{{r.title}}</span><a class="u" href="{{r.href}}">{{r.client}}</a></td>
+          <td><span class="who"><span class="av" style="background: {{r.o.bg}}">{{r.o.ini}}</span>{{r.o.first}}</span></td>
+          <td class="fill"><span class="sc c-{{r.c}}">{{r.due}}</span></td>
+          <td class="mid num">{{r.date}}</td>
+          <td class="mid hide-s"><span class="lad" role="img" aria-label="{{r.ladderLabel}}"><sc-for list="{{r.ladder}}" as="s"><i class="{{s}}"></i></sc-for></span><span class="xs mute">{{r.alerts}}</span></td>
+          <td class="mid"><button class="btn s" onClick="{{r.renew}}" aria-label="Mark renewed: {{r.title}}, {{r.client}}">Mark renewed</button></td>
+        </tr></sc-for></tbody>
+      </table></div></sc-if>
+    </section></sc-for>
+    <sc-if value="{{none}}"><p class="empty">Nothing matches. Clear the search or the person filter.</p></sc-if>
+    <p class="xs faint">Reminder steps: 90, 60, 30, 15 and 5 days before, and on the day. Dark = sent, coral = next. Marking renewed sets the next expiry and its reminders.</p>
+  </main></div>
 </div>
 </script>
 <script>ZK.def("Renewals", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrqkkzd"></script>
-<script src="live.js?v=mxrqkkzd"></script>
+<script src="store.js?v=mxru8wls"></script>
+<script src="live.js?v=mxru8wls"></script>
 <script>start("Renewals");</script>
 </body>
 </html>

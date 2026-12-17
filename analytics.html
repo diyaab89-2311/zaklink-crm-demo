@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}.chart > div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}.chart b{display:block;width:100%;max-width:28px;border-radius:3px 3px 0 0;background:#E4DFD8}.chart b.cur{background:#E0988F}.chart span{font-size:11px;color:#77736C}.hb{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:12px;font-size:13px;padding:6px 0}</style>
-<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
+<link rel="stylesheet" href="zk.css?v=mxru8wls">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrqkkzd"></script>
+<script src="zk.js?v=mxru8wls"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -224,10 +224,10 @@ return Component; })());</script>
     </header>
 
     <section aria-label="Totals" class="stats">
-      <div class="stat"><div class="v">{{t.fees}}</div><div class="l">Fees invoiced</div></div>
-      <div class="stat"><div class="v">{{t.unpaid}}</div><div class="l">Unpaid invoices</div></div>
-      <div class="stat"><div class="v">{{t.quotes}}</div><div class="l">Open quotes</div></div>
-      <div class="stat"><div class="v">{{t.won}}</div><div class="l">Quotes won</div></div>
+      <div class="stat c-green"><div class="v">{{t.fees}}</div><div class="l">Fees invoiced</div></div>
+      <div class="stat c-amber"><div class="v">{{t.unpaid}}</div><div class="l">Unpaid invoices</div></div>
+      <div class="stat c-purple"><div class="v">{{t.quotes}}</div><div class="l">Open quotes</div></div>
+      <div class="stat c-blue"><div class="v">{{t.won}}</div><div class="l">Quotes won</div></div>
     </section>
 
     <div class="cols" style="gap: 20px">
@@ -240,7 +240,7 @@ return Component; })());</script>
       <section class="card pad" style="flex: 2 1 320px">
         <div class="sec-h"><h2>Sales pipeline</h2><a class="link" href="sales.html">Open</a></div>
         <sc-for list="{{pipe}}" as="p" hint-placeholder-count="5">
-          <div class="hb" style="grid-template-columns: 100px 1fr 60px"><span class="mute">{{p.label}}</span><span class="bar"><span style="width: {{p.pct}}"></span></span><span class="num r sm">{{p.n}}</span></div>
+          <div class="hb c-{{p.c}}" style="grid-template-columns: 100px 1fr 60px"><span class="mute">{{p.label}}</span><span class="bar"><span style="width: {{p.pct}}"></span></span><span class="num r sm">{{p.n}}</span></div>
         </sc-for>
       </section>
     </div>
@@ -257,8 +257,8 @@ return Component; })());</script>
 </script>
 <script>ZK.def("Analytics", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrqkkzd"></script>
-<script src="live.js?v=mxrqkkzd"></script>
+<script src="store.js?v=mxru8wls"></script>
+<script src="live.js?v=mxru8wls"></script>
 <script>start("Analytics");</script>
 </body>
 </html>

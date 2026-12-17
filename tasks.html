@@ -138,11 +138,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .kcard .f .num:empty{display:none}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
+<link rel="stylesheet" href="zk.css?v=mxru8wls">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrqkkzd"></script>
+<script src="zk.js?v=mxru8wls"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -207,60 +207,40 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script type="text/zk-template" id="t-Tasks">
-
-<div class="app">
-  <div class="zk-side"><dc-import name="Sidebar" current="Tasks" hint-size="100%,100%"></dc-import></div>
-  <div class="zk-page">
-  <dc-import name="TopBar" hint-size="100%,56px"></dc-import>
+<script type="text/zk-template" id="t-Tasks"><div class="app">
+  <div class="zk-side"><dc-import name="Sidebar" current="Tasks"></dc-import></div>
+  <div class="zk-page"><dc-import name="TopBar"></dc-import>
   <main class="zk-main">
-    <header class="ph">
-      <div>
-        <h1>Tasks</h1>
-        <p class="sub">The next step of every project, plus one-off tasks. Tick several to act on them together.</p>
-      </div>
-      <div class="row-g">
-        <div class="seg" role="tablist" aria-label="Whose tasks">
-          <sc-for list="{{whose}}" as="w"><button role="tab" aria-selected="{{w.on}}" onClick="{{w.pick}}">{{w.label}}</button></sc-for>
-        </div>
-        <button class="btn pri">+ New task</button>
-      </div>
-    </header>
-
-    <sc-if value="{{hasSel}}" hint-placeholder-val="{{true}}">
-      <div role="region" aria-label="Bulk actions" class="row-g" style="padding: 8px 8px 8px 16px; background: #F8F6F4; border-radius: 8px">
-        <span class="sm" style="flex: 1; font-weight: 500">{{selCount}} selected</span>
-        <button class="btn s" onClick="{{assign}}">Assign to…</button>
-        <button class="btn s" onClick="{{setDue}}">Set due date</button>
-        <button class="btn s" onClick="{{markDone}}">Mark done</button>
-        <button class="btn s ghost" onClick="{{clear}}" aria-label="Clear selection" style="color: #77736C">×</button>
-      </div>
-    </sc-if>
-
-    <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
-      <section>
-        <div class="sec-h"><h2 class="{{g.tone}}">{{g.label}}<span class="n">{{g.n}}</span></h2></div>
-        <ul class="list">
-          <sc-for list="{{g.rows}}" as="t" hint-placeholder-count="3">
-            <li class="li">
-              <input class="check" type="checkbox" checked="{{t.sel}}" onChange="{{t.toggle}}" aria-label="Select: {{t.title}}">
-              <div class="grow"><div class="t">{{t.title}}</div><div class="m"><a href="{{t.href}}">{{t.where}}</a></div></div>
-              <span class="xs mute" style="width: 110px">{{t.who}}</span>
-              <span class="st {{t.tone}}" style="width: 70px">{{t.due}}</span>
-            </li>
-          </sc-for>
-        </ul>
-      </section>
-    </sc-for>
-    <sc-if value="{{none}}"><p class="sm mute">Nothing to do. Well done.</p></sc-if>
-  </main>
-  </div>
+    <header class="ph"><div><h1>Tasks</h1><p class="sub">The next step of every project, plus one-off tasks. Tick several to act on them together.</p></div></header>
+    <div class="tabs" role="tablist" aria-label="Whose tasks"><sc-for list="{{whose}}" as="w"><button role="tab" aria-selected="{{w.on}}" onClick="{{w.pick}}">{{w.label}}</button></sc-for></div>
+    <div class="tb"><button class="btn pri">+ New task</button>
+      <label class="tb-s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" aria-label="Search tasks" placeholder="Search tasks" value="{{q}}" onInput="{{type}}"></label>
+      <div class="tb-p" role="group" aria-label="Filter by team member"><span>Person</span><sc-for list="{{people}}" as="m"><button class="av {{m.on}}" style="background: {{m.bg}}" aria-pressed="{{m.pressed}}" aria-label="Show only {{m.name}}" title="{{m.name}}" onClick="{{m.pick}}">{{m.ini}}</button></sc-for></div></div>
+    <sc-for list="{{groups}}" as="g"><section class="bg c-{{g.c}}">
+      <h2 class="bg-h"><button onClick="{{g.toggle}}" aria-label="{{g.label}}: show or hide" aria-expanded="{{g.exp}}"><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>{{g.label}}</button><span>{{g.n}}</span></h2>
+      <sc-if value="{{g.open}}"><div class="bx"><table class="b">
+        <thead><tr><th style="width: 36%">Task</th><th style="width: 12%">Owner</th><th style="width: 12%">Role</th><th style="width: 11%">Due date</th><th style="width: 15%">Project status</th><th style="width: 14%">Process</th></tr></thead>
+        <tbody><sc-for list="{{g.rows}}" as="r"><tr>
+          <td class="main ck"><input class="check" type="checkbox" checked="{{r.sel}}" onChange="{{r.toggle}}" aria-label="Select: {{r.title}}, {{r.where}}"><div><span class="name">{{r.title}}</span><a class="u" href="{{r.href}}">{{r.where}}</a></div></td>
+          <td><button class="who" onClick="{{r.setWho}}" aria-label="Change owner: {{r.title}}"><span class="av" style="background: {{r.o.bg}}">{{r.o.ini}}</span>{{r.o.first}}</button></td>
+          <td class="mid hide-s"><span class="tag {{r.rc}}">{{r.role}}</span></td>
+          <td class="mid"><button class="pill {{r.pc}}" onClick="{{r.setDue}}" aria-label="Change due date: {{r.title}}">{{r.due}}</button></td>
+          <td class="fill"><span class="sc c-{{r.c}}">{{r.status}}</span></td>
+          <td class="hide-s mute">{{r.process}}</td>
+        </tr></sc-for></tbody>
+        <tfoot><tr><td><button class="add">+ Add task</button></td><td></td><td></td><td></td><td class="mid"><span class="bat" role="img" aria-label="{{g.batL}}"><sc-for list="{{g.bat}}" as="s"><i class="c-{{s.c}}" style="width: {{s.w}}" title="{{s.t}}"></i></sc-for></span></td><td></td></tr></tfoot>
+      </table></div></sc-if>
+    </section></sc-for>
+    <sc-if value="{{none}}"><p class="empty">No tasks here.</p></sc-if>
+    <sc-if value="{{hasSel}}"><div role="region" aria-label="Bulk actions" class="bulk"><b>{{selCount}}</b><span>selected</span>
+      <button class="btn s" onClick="{{assign}}">Assign to…</button><button class="btn s" onClick="{{setDue}}">Set due date</button><button class="btn s" onClick="{{markDone}}">Mark done</button><button class="btn s ghost" onClick="{{clear}}" aria-label="Clear selection">×</button></div></sc-if>
+  </main></div>
 </div>
 </script>
 <script>ZK.def("Tasks", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrqkkzd"></script>
-<script src="live.js?v=mxrqkkzd"></script>
+<script src="store.js?v=mxru8wls"></script>
+<script src="live.js?v=mxru8wls"></script>
 <script>start("Tasks");</script>
 </body>
 </html>

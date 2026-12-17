@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.pl{display:flex;flex-direction:column;gap:1px}.pl button{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;background:transparent;text-align:left;height:34px;padding:0 10px;border-radius:6px;font-size:13px;color:#5C5955}.pl button:hover{background:#F6F5F3}.pl button.on{background:#F6F4F1;color:#3A3A40;font-weight:500;box-shadow:none}.pl button span{font-size:12px;color:#77736C;font-weight:400}</style>
-<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
+<link rel="stylesheet" href="zk.css?v=mxru8wls">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrqkkzd"></script>
+<script src="zk.js?v=mxru8wls"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -241,7 +241,7 @@ return Component; })());</script>
               <tr>
                 <td class="faint num sm">{{s.i}}</td>
                 <td class="sm">{{s.step}}</td>
-                <td><span class="chip">{{s.role}}</span></td>
+                <td><span class="chip {{s.rc}}">{{s.role}}</span></td>
                 <td class="r xs mute num">Day {{s.day}}</td>
               </tr>
             </sc-for>
@@ -256,8 +256,8 @@ return Component; })());</script>
 </script>
 <script>ZK.def("Processes", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrqkkzd"></script>
-<script src="live.js?v=mxrqkkzd"></script>
+<script src="store.js?v=mxru8wls"></script>
+<script src="live.js?v=mxru8wls"></script>
 <script>start("Processes");</script>
 </body>
 </html>

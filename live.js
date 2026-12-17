@@ -109,13 +109,13 @@ const FORMS = {
 };
 
 /* ---------- Panels ---------- */
-const stageBtns = (names, cur, label) => '<div class="zk-stages" role="group" aria-label="' + label + '">' + names.map((n, i) => '<button data-stage="' + i + '"' + (i === cur ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + n + '</button>').join('') + '</div>';
+const stageBtns = (names, cur, label, C) => '<div class="zk-stages" role="group" aria-label="' + label + '">' + names.map((n, i) => '<button data-stage="' + i + '"' + (i === cur ? ' class="on c-' + C[i] + '" aria-pressed="true"' : ' aria-pressed="false"') + '>' + n + '</button>').join('') + '</div>';
 const PANEL = {
   deal(id, keep) {
     const d = S.deal(id); if (!d) { UI.close(); return; }
     const open = d.stage < 4, contact = [d.phone, d.email].filter(Boolean).join(' · ');
     const m = UI.modal(d.name, '<p class="zk-p">' + E(d.service) + '<br><span>' + E('From ' + d.source + ', looked after by ' + d.owner + (contact ? ' · ' + contact : '')) + '</span></p>' +
-      stageBtns(DEAL_STAGES.slice(0, 5), d.stage, 'Stage') +
+      stageBtns(DEAL_STAGES.slice(0, 5), d.stage, 'Stage', DEAL_C) +
       (open ? '<form id="zk-form" class="zk-grid">' + [{ k: 'step', label: 'Next step', val: d.step, req: true }, dayField('due', 'When', d.due), { k: 'value', label: 'Quote (AED)', type: 'number', val: d.value || '', ph: 'Not quoted yet' }, { k: 'owner', label: 'Owner', type: 'select', opts: team(), val: d.owner }].map((f) => UI.field(f)).join('') + '</form>'
         : '<p class="zk-note">' + (d.stage === 4 ? 'Won' + (d.wonOn ? ' on ' + Day.fmt(d.wonOn) : '') + (d.value ? ', AED ' + money(d.value) : '') + '.' : 'This deal was lost. Pick a stage to reopen it.') + '</p>') +
       '<h3 class="zk-h">History</h3><ul class="zk-list">' + d.log.slice().reverse().slice(0, 8).map((l) => row(l.text, '', Day.rel(l.day, S.today))).join('') + '</ul>',
@@ -142,7 +142,7 @@ const PANEL = {
     const p = S.project(id); if (!p) { UI.close(); return; }
     const steps = S.steps(id), done = steps.filter((t) => t.done).length, next = steps.find((t) => !t.done);
     const m = UI.modal(p.title, '<p class="zk-p"><a href="' + clientHref(p.clientId) + '">' + E(S.cname(p.clientId)) + '</a><br><span>' + E(p.process + (p.cost ? ' · AED ' + money(p.cost) : '') + ' · ' + done + ' of ' + steps.length + ' steps done') + '</span></p>' +
-      stageBtns(PROJECT_STAGES, p.stage, 'Stage') +
+      stageBtns(PROJECT_STAGES, p.stage, 'Stage', PROJECT_C) +
       '<h3 class="zk-h">Steps</h3><ul class="zk-list">' + steps.map((t) => '<li class="zk-row"><label><input type="checkbox" class="check" data-t="' + t.id + '"' + (t.done ? ' checked' : '') + '><span class="' + (t.done ? 'was' : t === next ? 'next' : '') + '">' + E(t.title) + '<small>' + E(t.who) + '</small></span></label><em class="' + (t.done ? '' : t === next ? tone(t.due) : '') + '">' + E(t.done ? 'Done' : t === next ? dueText(t.due) : Day.fmt(t.due)) + '</em></li>').join('') + '</ul>',
       '<a class="zk-btn ghost" href="' + clientHref(p.clientId) + '">Open client</a>', keep);
     UI.redraw = () => PANEL.project(id, true);
@@ -188,45 +188,101 @@ const demo = {
 
 /* ---------- Pages ---------- */
 const tabsOf = (self, key, names) => names.map((label) => ({ label, on: self.state[key] === label ? 'true' : 'false', pick: () => self.setState({ [key]: label }) }));
+/* Colours carry one meaning each: green done, amber waiting, red late, blue moving. */
+const DEAL_C = ['blue', 'purple', 'amber', 'pink', 'green', 'grey'], PROJECT_C = ['grey', 'blue', 'amber', 'purple', 'green'];
+const ROLE_C = { [AM]: 'k-blue', [PRO]: 'k-purple', [BK]: 'k-green', Admin: 'k-amber' };
+const PEOPLE_C = ['#3A3A40', '#2563B8', '#6C43B5', '#1B7A41', '#A8326F', '#94590A', '#0E6F78'];
+const initials = (n) => String(n || '?').split(/[^\p{L}\p{N}]+/u).filter(Boolean).slice(0, 2).map((x) => x[0].toUpperCase()).join('');
+const person = (name) => { const i = S.db.team.findIndex((m) => m.name === name); return { name, first: String(name).split(' ')[0], ini: initials(name), bg: i < 0 ? '#66636A' : PEOPLE_C[i % PEOPLE_C.length] }; };
+const pc = (due) => ({ grey: 'sky' }[tone(due)] || tone(due));
+const renewC = (n) => (n < 0 ? 'red' : n <= 30 ? 'amber' : n <= 90 ? 'blue' : 'green');
 const projectRow = (p) => {
-  const st = S.steps(p.id), done = st.filter((t) => t.done).length, bills = S.db.invoices.filter((i) => i.projectId === p.id), inv = bills.some((i) => !i.paid);
-  return { id: p.id, title: p.title, client: S.cname(p.clientId), stage: PROJECT_STAGES[p.stage], tone: p.stage === 2 || p.stage === 3 ? 'amber' : 'grey', tasks: done + ' / ' + st.length, pct: Math.round(done / (st.length || 1) * 100) + '%', cost: money(p.cost) || '—', open: p.stage < 4, unpaid: inv, bill: inv ? 'Invoice unpaid' : bills.length || (p.cost && !p.fresh) ? 'Paid' : 'No invoice yet', billTone: inv ? 'amber' : 'grey', show: () => PANEL.project(p.id) };
+  const st = S.steps(p.id), done = st.filter((t) => t.done).length, nx = st.find((t) => !t.done), bills = S.db.invoices.filter((i) => i.projectId === p.id), inv = bills.some((i) => !i.paid), paid = bills.length || (p.cost && !p.fresh), open = p.stage < 4;
+  return { id: p.id, i: p.stage, title: p.title, process: p.process, client: S.cname(p.clientId), o: person((S.client(p.clientId) || {}).manager || ME), stage: PROJECT_STAGES[p.stage], c: PROJECT_C[p.stage], tasks: done + '/' + st.length, pct: Math.round(done / (st.length || 1) * 100) + '%', num: p.cost || 0, cost: money(p.cost) || '–', open,
+    next: nx ? nx.title : 'All steps done', due: open && nx ? dueText(nx.due) : '', pc: nx ? pc(nx.due) : '', unpaid: inv, bill: inv ? 'Unpaid' : paid ? 'Paid' : 'No invoice', bc: inv ? 'amber' : paid ? 'green' : '', show: () => PANEL.project(p.id) };
 };
-class P_ extends DCLogic {}
+const taskRow = (x) => { const p = x.projectId && S.project(x.projectId); return { title: x.title, where: S.cname(x.clientId), href: clientHref(x.clientId), o: person(x.who), role: x.role, rc: ROLE_C[x.role] || '', due: dueText(x.due), pc: pc(x.due), status: p ? PROJECT_STAGES[p.stage] : 'One-off', c: p ? PROJECT_C[p.stage] : 'grey', process: p ? p.process : '' }; };
+const workOf = (cid) => { const l = S.db.projects.filter((p) => p.clientId === cid && p.stage < 4); return l.length ? { id: l[0].id, title: l.map((p) => p.title).join(', '), status: PROJECT_STAGES[l[0].stage], c: PROJECT_C[l[0].stage] } : { title: 'Start a project', status: 'No open work', c: 'grey' }; };
+/* Remember Table or Board while the browser tab is open */
+const seen = (k, d) => { try { return sessionStorage.getItem('zk-view-' + k) || d; } catch (e) { return d; } };
+
+/* Small list that opens under a status or owner cell */
+const POP = {
+  close() { const p = document.getElementById('zk-pop'); if (p) p.remove(); },
+  open(e, title, opts, pick) {
+    const el = e.currentTarget, b = el.getBoundingClientRect(), key = el.getAttribute('aria-label'); this.close();
+    const p = document.createElement('div'); p.id = 'zk-pop'; p.setAttribute('role', 'menu'); p.setAttribute('aria-label', title);
+    p.innerHTML = opts.map((o) => '<button role="menuitemradio" aria-checked="' + !!o.on + '" class="' + (o.c ? 'c-' + o.c : 'p') + '">' + (o.o ? '<span class="av" style="background:' + o.o.bg + '">' + E(o.o.ini) + '</span>' : '') + E(o.label) + '</button>').join('');
+    document.body.appendChild(p);
+    const w = Math.max(b.width, p.offsetWidth), h = p.offsetHeight; p.style.width = w + 'px';
+    p.style.left = Math.max(8, Math.min(b.left + b.width / 2 - w / 2, innerWidth - w - 8)) + 'px'; p.style.top = Math.max(8, b.bottom + 4 + h > innerHeight ? b.top - h - 4 : b.bottom + 4) + 'px';
+    const L = [...p.children]; (L.find((x) => x.getAttribute('aria-checked') === 'true') || L[0]).focus({ preventScroll: true });
+    const back = () => { const x = [...document.querySelectorAll('#app [aria-label]')].find((y) => y.getAttribute('aria-label') === key); if (x && !document.getElementById('zk-modal')) x.focus({ preventScroll: true }); };
+    L.forEach((x, i) => { x.onclick = () => { this.close(); if (!opts[i].on) pick(i); back(); }; });
+    p.onkeydown = (k) => { const i = L.indexOf(document.activeElement); if (k.key === 'ArrowDown' || k.key === 'ArrowUp') { k.preventDefault(); L[(i + (k.key === 'ArrowDown' ? 1 : L.length - 1)) % L.length].focus(); } if (k.key === 'Escape' || k.key === 'Tab') { k.preventDefault(); k.stopPropagation(); this.close(); back(); } };
+  },
+  who(e, cur, pick) { const t = S.db.team; this.open(e, 'Owner', t.map((m) => ({ label: m.name, o: person(m.name), on: m.name === cur })), (i) => pick(t[i].name)); }
+};
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#zk-pop')) POP.close(); });
+window.addEventListener('resize', () => POP.close()); document.addEventListener('scroll', (e) => { if (!(e.target.closest && e.target.closest('#zk-pop'))) POP.close(); }, true);
+
+/* Shared by every board page: search, person filter, views, collapsible groups with a colour summary */
+class P_ extends DCLogic {
+  match(who, ...text) { const q = (this.state.q || '').trim().toLowerCase(); return (!this.state.who || who === this.state.who) && (!q || text.some((x) => String(x || '').toLowerCase().includes(q))); }
+  bar() { return { q: this.state.q, type: (e) => this.setState({ q: e.target.value }), people: S.db.team.map((m) => { const on = this.state.who === m.name; return Object.assign(person(m.name), { on: on ? 'on' : '', pressed: String(on), pick: () => this.setState({ who: on ? '' : m.name }) }); }) }; }
+  views(page, names) { return tabsOf(this, 'view', names).map((t) => Object.assign(t, { pick: () => { try { sessionStorage.setItem('zk-view-' + page, t.label); } catch (e) { /* not remembered */ } this.setState({ view: t.label }); } })); }
+  group(key, label, c, rows, one, many, extra) {
+    const shut = this.state.shut || {}, open = !shut[key], by = {}; rows.forEach((r) => { const k = r.stage || r.status || r.due; (by[k] = by[k] || { c: r.c, n: 0 }).n++; });
+    const parts = Object.entries(by);
+    return Object.assign({ label, c, rows, n: rows.length + ' ' + (rows.length === 1 ? one : many), open, exp: String(open), toggle: () => this.setState({ shut: Object.assign({}, shut, { [key]: open }) }), bat: parts.map(([k, v]) => ({ c: v.c, w: v.n / rows.length * 100 + '%', t: k + ': ' + v.n })), batL: parts.map(([k, v]) => k + ' ' + v.n).join(', ') }, extra);
+  }
+}
 const PAGES = {
   Main: class extends P_ {
     renderVals() {
-      const t = S.today, h = new Date().getHours(), mine = S.openTasks().filter((x) => x.who === ME), up = S.upcoming(7);
+      const t = S.today, h = new Date().getHours(), mine = S.openTasks().filter((x) => x.who === ME), up = S.upcoming(7), open = S.openDeals(), late = S.overdue().length;
+      const projects = S.db.projects.filter((p) => p.stage < 4).map(projectRow), pipe = DEAL_STAGES.slice(0, 4).map((label, i) => ({ label, c: DEAL_C[i], n: open.filter((d) => d.stage === i).length })).filter((s) => s.n);
+      const soon = S.db.renewals.filter((r) => r.expires - t <= 120).sort((a, b) => a.expires - b.expires);
       return {
         date: Day.long(t), hello: 'Good ' + (h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening') + ', Firas', left: mine.length,
-        kpis: [{ value: S.overdue().length, label: 'Renewals overdue', tone: S.overdue().length ? 'red' : '', href: 'renewals.html' }, { value: money(S.quoted()), label: 'Open quotes, AED', tone: '', href: 'sales.html' }, { value: money(S.unpaid()), label: 'Unpaid invoices, AED', tone: '', href: 'analytics.html' }],
-        tasks: mine.slice(0, 5).map((x) => ({ title: x.title, where: S.cname(x.clientId), href: clientHref(x.clientId), due: dueText(x.due), tone: tone(x.due), done: false, strike: 'none', ink: '#3A3A40', toggle: () => act(() => S.finish(x.id), (m) => m) })),
-        renewals: S.db.renewals.slice().sort((a, b) => a.expires - b.expires).slice(0, 3).map((r) => ({ item: r.item, client: S.cname(r.clientId), href: clientHref(r.clientId), due: left(r).text, tone: left(r).tone })),
-        follow: S.openDeals().sort((a, b) => a.due - b.due).slice(0, 3).map((d) => ({ who: d.name, what: d.step, when: dueText(d.due), tone: tone(d.due), show: () => PANEL.deal(d.id) })),
-        auto: up.slice(0, 4).map((j) => ({ when: Day.rel(j.day, t), kind: j.kind, what: j.what })), more: up.length > 4, all: 'See all ' + up.length, showAll: () => PANEL.upcoming(), next: () => demo.next()
+        kpis: [{ value: late, label: 'Renewals overdue', c: late ? 'red' : 'green', href: 'renewals.html' }, { value: projects.length, label: 'Open projects', c: 'blue', href: 'projects.html' }, { value: money(S.quoted()), label: 'Open quotes, AED', c: 'purple', href: 'sales.html' }, { value: money(S.unpaid()), label: 'Unpaid invoices, AED', c: 'amber', href: 'analytics.html' }],
+        tasks: mine.slice(0, 6).map((x) => Object.assign(taskRow(x), { done: false, toggle: () => act(() => S.finish(x.id), (m) => m) })),
+        renewals: soon.slice(0, 6).map((r) => ({ item: r.item, client: S.cname(r.clientId), href: clientHref(r.clientId), due: left(r).text, c: renewC(left(r).n) })), noR: !soon.length,
+        projects: projects.slice(0, 6), nP: projects.length, nD: open.length,
+        pipe: pipe.map((s) => Object.assign(s, { w: s.n / open.length * 100 + '%' })), pipeL: pipe.map((s) => s.label + ' ' + s.n).join(', '),
+        follow: open.sort((a, b) => a.due - b.due).slice(0, 3).map((d) => ({ who: d.name, what: d.step, when: dueText(d.due), pc: pc(d.due), show: () => PANEL.deal(d.id) })),
+        auto: up.slice(0, 4).map((j) => ({ when: Day.rel(j.day, t), kind: j.kind, k: { Reminder: 'k-purple', Email: 'k-blue', 'Zoho Books': 'k-green' }[j.kind] || '', what: j.what })), more: up.length > 4, all: 'See all ' + up.length, showAll: () => PANEL.upcoming(), next: () => demo.next()
       };
     }
   },
   Sales: class extends P_ {
-    constructor(p) { super(p); this.state = { view: 'Board' }; }
+    constructor(p) { super(p); this.state = { view: seen('Sales', 'Table'), q: '', who: '' }; }
     renderVals() {
-      const D = S.db.deals.map((d) => ({ id: d.id, name: d.name, service: d.service, stageI: d.stage, stage: DEAL_STAGES[d.stage], stageTone: 'grey', num: d.value, value: money(d.value || ''), source: d.source, due: d.due,
-        step: d.stage === 4 ? 'Won ' + Day.fmt(d.wonOn) : d.step, next: d.stage < 4 ? d.step + ' · ' + dueText(d.due) : 'Won ' + Day.fmt(d.wonOn), when: d.stage < 4 ? dueText(d.due) : '', tone: d.stage < 4 ? tone(d.due) : 'grey', show: () => PANEL.deal(d.id) })).sort((a, b) => a.due - b.due);
-      const v = this.state.view;
-      return { views: tabsOf(this, 'view', ['Board', 'List']), board: v === 'Board', list: v === 'List', summary: S.openDeals().length + ' open deals · AED ' + (money(S.quoted()) || 0) + ' quoted',
-        cols: DEAL_STAGES.slice(0, 5).map((name, i) => { const cards = D.filter((d) => d.stageI === i); return { i, name, tone: '', cards, n: cards.length, sum: money(cards.reduce((a, c) => a + c.num, 0) || ''), empty: !cards.length }; }),
-        rows: D.filter((d) => d.stageI < 4).concat(D.filter((d) => d.stageI > 3)).map((d) => Object.assign({}, d, { next: d.when })) };
+      const D = S.db.deals.slice().sort((a, b) => a.due - b.due).map((d) => { const open = d.stage < 4; return {
+        id: d.id, title: d.name, service: d.service, i: d.stage, stage: DEAL_STAGES[d.stage], c: DEAL_C[d.stage], num: d.value, value: money(d.value || ''), source: d.source, o: person(d.owner),
+        step: open ? d.step : d.stage === 4 ? 'Won' : 'Lost', when: open ? dueText(d.due) : d.wonOn ? Day.fmt(d.wonOn) : '', pc: open ? pc(d.due) : d.stage === 4 ? 'green' : '', show: () => PANEL.deal(d.id),
+        setWho: (e) => POP.who(e, d.owner, (n) => act(() => { S.deal(d.id).owner = n; }, d.name + ' is now with ' + n + '.')),
+        setStage: (e) => POP.open(e, 'Stage', DEAL_STAGES.map((label, i) => ({ label, c: DEAL_C[i], on: i === d.stage })), (i) => (i === 5 && d.stage < 4 ? act(() => S.moveDeal(d.id, 5), d.name + ' marked as lost.') : moveDeal(d.id, i)))
+      }; }).filter((r) => this.match(r.o.name, r.title, r.service, r.stage, r.source));
+      const sum = (l) => money(l.reduce((a, r) => a + r.num, 0)), v = this.state.view, f = this.state.q || this.state.who;
+      const g = (key, label, c, l, add) => this.group(key, label, c, l.sort((a, b) => (key === 'open' ? b.i - a.i : 0)), 'deal', 'deals', { sum: sum(l), add });
+      return Object.assign(this.bar(), { views: this.views('Sales', ['Table', 'Board']), table: v === 'Table', board: v === 'Board', summary: S.openDeals().length + ' open deals · AED ' + (money(S.quoted()) || 0) + ' quoted',
+        groups: [g('open', 'Open deals', 'blue', D.filter((r) => r.i < 4), true), g('won', 'Won', 'green', D.filter((r) => r.i === 4)), g('lost', 'Lost', 'grey', D.filter((r) => r.i === 5))].filter((x) => x.rows.length), none: f && !D.length,
+        cols: DEAL_STAGES.slice(0, 5).map((name, i) => { const cards = D.filter((r) => r.i === i); return { i, name, c: DEAL_C[i], cards, n: cards.length, sum: cards.some((r) => r.num) ? sum(cards) : '', empty: !cards.length }; }) });
     }
   },
   Clients: class extends P_ {
-    constructor(p) { super(p); this.state = { f: 'All', q: '' }; }
+    constructor(p) { super(p); this.state = { f: 'All', q: '', who: '' }; }
     renderVals() {
-      const f = this.state.f, q = this.state.q.trim().toLowerCase();
-      const rows = S.db.clients.filter((c) => (f === 'All' || c.type === f) && (!q || [c.name, c.short, c.id, c.group, c.contact, c.licence].some((x) => String(x || '').toLowerCase().includes(q)))).map((c) => {
-        const r = S.db.renewals.filter((x) => x.clientId === c.id).sort((a, b) => a.expires - b.expires)[0], p = S.db.projects.filter((x) => x.clientId === c.id && x.stage < 4);
-        return { name: c.name, code: c.id, sub: c.group ? ' · ' + c.group : '', auth: c.auth || '—', href: clientHref(c.id), work: p.length ? p[0].title + (p.length > 1 ? ' +' + (p.length - 1) : '') : 'No open work', renewal: r ? (r.expires < S.today ? left(r).text : Day.fmt(r.expires, true)) : 'No dates yet', tone: r ? left(r).tone : 'amber', unpaid: money(S.unpaid(c.id) || '') || '—' };
+      const f = this.state.f;
+      const rows = S.db.clients.filter((c) => (f === 'All' || c.type === f) && this.match(c.manager, c.name, c.short, c.id, c.group, c.contact, c.licence)).map((c) => {
+        const r = S.db.renewals.filter((x) => x.clientId === c.id).sort((a, b) => a.expires - b.expires)[0], w = workOf(c.id);
+        return { title: c.name, code: c.id, type: c.type, sub: c.group ? ' · ' + c.group : '', auth: c.auth || 'Not set', href: clientHref(c.id), o: person(c.manager), contact: c.contact || '', status: w.status, c: w.c, work: w.title, num: S.unpaid(c.id),
+          openWork: () => (w.id ? PANEL.project(w.id) : FORMS.project({ client: c.id })), renewal: r ? (r.expires < S.today ? left(r).text : Day.fmt(r.expires, true)) : 'No dates yet', pc: r ? ({ grey: 'sky' }[left(r).tone] || left(r).tone) : '', unpaid: money(S.unpaid(c.id) || '') || '–',
+          setWho: (e) => POP.who(e, c.manager, (n) => act(() => { S.client(c.id).manager = n; }, c.short + ' is now with ' + n + '.')) };
       });
-      return { total: S.db.clients.length, tabs: tabsOf(this, 'f', ['All'].concat(CLIENT_TYPES)), q: this.state.q, type: (e) => this.setState({ q: e.target.value }), rows, none: !rows.length };
+      const groups = CLIENT_TYPES.map((t, i) => { const l = rows.filter((r) => r.type === t); return this.group(t, t, ['blue', 'purple', 'green'][i], l, 'client', 'clients', { sum: money(l.reduce((a, r) => a + r.num, 0)) }); }).filter((g) => g.rows.length);
+      return Object.assign(this.bar(), { total: S.db.clients.length, tabs: tabsOf(this, 'f', ['All'].concat(CLIENT_TYPES)), groups, none: !rows.length });
     }
   },
   Client: class extends P_ {
@@ -235,16 +291,17 @@ const PAGES = {
       const c = S.client(Q.get('id')) || S.db.clients[0], cur = this.state.tab, all = cur === 'Overview', mineOf = (l) => l.filter((x) => x.clientId === c.id);
       document.title = 'ZAKLINK CRM · ' + c.short;
       const deals = mineOf(S.db.deals).filter((d) => d.stage < 4);
-      const projects = mineOf(S.db.projects).sort((a, b) => (a.stage === 4) - (b.stage === 4) || b.started - a.started).map((p) => { const r = projectRow(p); return { name: r.title, meta: p.process + (p.cost ? ' · AED ' + money(p.cost) : ''), tasks: r.tasks, status: r.stage, tone: r.tone, show: r.show }; });
-      deals.forEach((d) => projects.splice(projects.filter((p) => p.status !== 'Completed').length, 0, { name: d.service, meta: 'In Sales' + (d.value ? ' · AED ' + money(d.value) : ''), tasks: '', status: DEAL_STAGES[d.stage], tone: 'amber', show: () => PANEL.deal(d.id) }));
-      const dates = mineOf(S.db.renewals).sort((a, b) => a.expires - b.expires).map((r) => ({ item: r.item, date: Day.fmt(r.expires, true), left: left(r).text, tone: left(r).tone, renew: () => renew(r.id) }));
-      const invoices = mineOf(S.db.invoices).slice().reverse().map((i) => ({ no: i.id, what: i.what, amount: money(i.amount), status: i.paid ? 'Paid' : 'Unpaid', tone: i.paid ? 'grey' : 'amber', open: !i.paid, pay: () => act(() => { const x = S.db.invoices.find((y) => y.id === i.id); x.paid = true; S.log(x.clientId, x.id + ' paid, AED ' + money(x.amount)); }, i.id + ' marked as paid. In the real CRM this comes from Zoho Books.') }));
-      const log = mineOf(S.db.log).map((l, i) => Object.assign({ i }, l)).sort((a, b) => b.day - a.day || b.i - a.i).slice(0, all ? 5 : 50).map((l) => ({ text: l.text, who: l.who + ' · ' + Day.rel(l.day, S.today) }));
-      const v = (x, none) => x || none;
+      const projects = mineOf(S.db.projects).sort((a, b) => (a.stage === 4) - (b.stage === 4) || b.started - a.started).map((p) => { const r = projectRow(p); return { name: r.title, meta: p.process + (p.cost ? ' · AED ' + money(p.cost) : ''), tasks: r.tasks, pct: r.pct, status: r.stage, c: r.c, show: r.show }; });
+      deals.forEach((d) => projects.splice(projects.filter((p) => p.status !== 'Completed').length, 0, { name: d.service, meta: 'In Sales' + (d.value ? ' · AED ' + money(d.value) : ''), tasks: '', pct: '', status: DEAL_STAGES[d.stage], c: DEAL_C[d.stage], show: () => PANEL.deal(d.id) }));
+      const dates = mineOf(S.db.renewals).sort((a, b) => a.expires - b.expires).map((r) => ({ item: r.item, date: Day.fmt(r.expires, true), left: left(r).text, c: renewC(left(r).n), renew: () => renew(r.id) }));
+      const invoices = mineOf(S.db.invoices).slice().reverse().map((i) => ({ no: i.id, what: i.what, amount: money(i.amount), status: i.paid ? 'Paid' : 'Unpaid', tone: i.paid ? 'green' : 'amber', open: !i.paid, pay: () => act(() => { const x = S.db.invoices.find((y) => y.id === i.id); x.paid = true; S.log(x.clientId, x.id + ' paid, AED ' + money(x.amount)); }, i.id + ' marked as paid. In the real CRM this comes from Zoho Books.') }));
+      const log = mineOf(S.db.log).map((l, i) => Object.assign({ i }, l)).sort((a, b) => b.day - a.day || b.i - a.i).slice(0, all ? 5 : 50).map((l) => ({ text: l.text, o: person(l.who), who: l.who + ' · ' + Day.rel(l.day, S.today) }));
+      const v = (x, none) => x || none, w = workOf(c.id);
       return {
         tabs: tabsOf(this, 'tab', ['Overview', 'Projects', 'Renewals', 'Invoices', 'Work log']),
         show: { overview: all, projects: all || cur === 'Projects', renewals: all || cur === 'Renewals', invoices: all || cur === 'Invoices', log: all || cur === 'Work log' },
-        c: { id: c.id, name: c.name, sub: [c.type, c.auth, c.group].filter(Boolean).join(' · '), contact: v(c.contact, 'No contact yet'), reach: [c.email, c.phone].filter(Boolean).join(' · ') || 'No email or phone yet', licence: v(c.licence, 'Not added'), activity: v(c.activity, 'Not added'), manager: c.manager, tax: v(c.tax, 'Not confirmed'), vat: v(c.vat, 'Not confirmed') },
+        c: { id: c.id, name: c.name, ini: initials(c.short), c: { Mainland: 'blue', 'Free zone': 'purple' }[c.type] || 'green', tags: [c.type, c.auth, c.group].filter(Boolean), o: person(c.manager), contact: v(c.contact, 'No contact yet'), reach: [c.email, c.phone].filter(Boolean).join(' · ') || 'No email or phone yet', licence: v(c.licence, 'Not added'), activity: v(c.activity, 'Not added'), manager: c.manager, tax: v(c.tax, 'Not confirmed'), vat: v(c.vat, 'Not confirmed') },
+        f: { status: w.status, c: w.c, renewal: dates.length ? dates[0].left : 'No dates yet', rc: dates.length ? dates[0].c : 'grey', unpaid: money(S.unpaid(c.id)) },
         decide: all && c.id === 'ZL-0001' && deals.some((d) => d.id === 'D11') && mineOf(S.db.projects).some((p) => p.id === 'P1' && p.stage < 4), seeDeal: () => PANEL.deal('D11'),
         projects, nP: projects.length, noP: !projects.length, dates, nR: dates.length, noR: !dates.length, invoices, noI: !invoices.length, owed: S.unpaid(c.id) ? 'Outstanding AED ' + money(S.unpaid(c.id)) : 'Nothing outstanding', log, noL: !log.length,
         edit: () => FORMS.editClient(c.id),
@@ -253,41 +310,50 @@ const PAGES = {
     }
   },
   Projects: class extends P_ {
-    constructor(p) { super(p); this.state = { view: 'Board' }; }
+    constructor(p) { super(p); this.state = { view: seen('Projects', 'Board'), q: '', who: '' }; }
     renderVals() {
-      const rows = S.db.projects.slice().sort((a, b) => a.stage - b.stage).map((p) => Object.assign(projectRow(p), { i: p.stage })), v = this.state.view;
-      return { views: tabsOf(this, 'view', ['Board', 'List']), board: v === 'Board', list: v === 'List', rows,
-        cols: PROJECT_STAGES.map((name, i) => { const cards = rows.filter((r) => r.i === i); return { i, name, tone: '', cards, n: cards.length, empty: !cards.length }; }) };
+      const rows = S.db.projects.slice().sort((a, b) => a.stage - b.stage).filter((p) => !this.state.who || projectRow(p).o.name === this.state.who || S.steps(p.id).some((t) => !t.done && t.who === this.state.who)).map(projectRow)
+        .filter((r) => this.match(this.state.who, r.title, r.client, r.process, r.stage)).map((r) => Object.assign(r, { setStage: (e) => POP.open(e, 'Status', PROJECT_STAGES.map((label, i) => ({ label, c: PROJECT_C[i], on: i === r.i })), (i) => moveProject(r.id, i)) }));
+      const v = this.state.view, g = (key, label, c, l, add) => this.group(key, label, c, l, 'project', 'projects', { add, sum: money(l.reduce((a, r) => a + r.num, 0)) });
+      return Object.assign(this.bar(), { views: this.views('Projects', ['Board', 'Table']), board: v === 'Board', table: v === 'Table', none: !rows.length,
+        groups: [g('open', 'In delivery', 'blue', rows.filter((r) => r.i < 4), true), g('done', 'Completed', 'green', rows.filter((r) => r.i === 4))].filter((x) => x.rows.length),
+        cols: PROJECT_STAGES.map((name, i) => { const cards = rows.filter((r) => r.i === i); return { i, name, c: PROJECT_C[i], cards, n: cards.length, empty: !cards.length }; }) });
     }
   },
   Tasks: class extends P_ {
-    constructor(p) { super(p); this.state = { sel: {}, whose: 'Everyone' }; }
+    constructor(p) { super(p); this.state = { sel: {}, whose: 'Everyone', q: '', who: '' }; }
     renderVals() {
-      const t = S.today, all = S.openTasks().filter((x) => this.state.whose === 'Everyone' || x.who === ME), sel = this.state.sel, ids = all.filter((x) => sel[x.id]).map((x) => x.id), clear = () => this.setState({ sel: {} });
-      const g = (label, tn, f) => { const rows = all.filter(f).map((x) => ({ title: x.title, where: S.cname(x.clientId) + (x.projectId ? ' · ' + S.project(x.projectId).process : ''), href: clientHref(x.clientId), who: x.who, due: dueText(x.due), tone: tone(x.due), sel: !!sel[x.id], toggle: () => this.setState({ sel: Object.assign({}, sel, { [x.id]: !sel[x.id] }) }) })); return { label, tone: tn, rows, n: rows.length }; };
-      const n = ids.length, many = n + (n === 1 ? ' task' : ' tasks'), each = (fn) => { this.state.sel = {}; act((db) => db.tasks.filter((x) => ids.includes(x.id)).forEach(fn), null); };
-      return {
-        whose: tabsOf(this, 'whose', ['Mine', 'Everyone']), groups: [g('Late', 'red', (x) => x.due < t), g('This week', '', (x) => x.due >= t && x.due <= t + 6), g('Later', '', (x) => x.due > t + 6)].filter((x) => x.n), none: !all.length, hasSel: n > 0, selCount: n, clear,
+      const t = S.today, sel = this.state.sel, all = S.openTasks().filter((x) => (this.state.whose === 'Everyone' || x.who === ME) && this.match(x.who, x.title, S.cname(x.clientId), x.role)), ids = all.filter((x) => sel[x.id]).map((x) => x.id), clear = () => this.setState({ sel: {} });
+      const g = (label, c, f) => this.group(label, label, c, all.filter(f).map((x) => Object.assign(taskRow(x), { sel: !!sel[x.id], toggle: () => this.setState({ sel: Object.assign({}, sel, { [x.id]: !sel[x.id] }) }),
+        setWho: (e) => POP.who(e, x.who, (n) => act((db) => { db.tasks.find((y) => y.id === x.id).who = n; }, 'Assigned to ' + n + '.')),
+        setDue: () => UI.form('Change due date', [dayField('due', x.title, x.due)], 'Save', (v) => act((db) => { db.tasks.find((y) => y.id === x.id).due = dayOf(v.due); }, 'Now due ' + Day.fmt(dayOf(v.due)) + '.')) })), 'task', 'tasks');
+      const n = ids.length, many = n + (n === 1 ? ' task' : ' tasks');
+      return Object.assign(this.bar(), {
+        whose: tabsOf(this, 'whose', ['Everyone', 'Mine']), groups: [g('Late', 'red', (x) => x.due < t), g('This week', 'blue', (x) => x.due >= t && x.due <= t + 6), g('Later', 'purple', (x) => x.due > t + 6)].filter((x) => x.rows.length), none: !all.length, hasSel: n > 0, selCount: n, clear,
         markDone: () => { this.state.sel = {}; act(() => ids.map((i) => S.finish(i)), (r) => (n === 1 ? r[0] : many + ' done. The next steps are now in the list.')); },
         assign: () => UI.form('Assign ' + many, [{ k: 'who', label: 'Assign to', type: 'select', opts: team() }], 'Assign', (v) => { this.state.sel = {}; act((db) => db.tasks.filter((x) => ids.includes(x.id)).forEach((x) => { x.who = v.who; }), many + ' assigned to ' + v.who + '.'); }),
         setDue: () => UI.form('Set due date for ' + many, [dayField('due', 'Due date', t + 1)], 'Set date', (v) => { this.state.sel = {}; act((db) => db.tasks.filter((x) => ids.includes(x.id)).forEach((x) => { x.due = dayOf(v.due); }), many + ' now due ' + Day.fmt(dayOf(v.due)) + '.'); })
-      };
+      });
     }
   },
   Renewals: class extends P_ {
+    constructor(p) { super(p); this.state = { q: '', who: '' }; }
     renderVals() {
-      const L = S.db.renewals.slice().sort((a, b) => a.expires - b.expires).map((r) => ({ r, n: r.expires - S.today })), cnt = (f) => L.filter((x) => f(x.n)).length;
-      return { s: { over: cnt((n) => n < 0), m1: cnt((n) => n >= 0 && n <= 30), m3: cnt((n) => n > 30 && n <= 90), later: cnt((n) => n > 90) }, rows: L.map(({ r, n }) => {
+      const all = S.db.renewals.slice().sort((a, b) => a.expires - b.expires).map((r) => ({ r, n: r.expires - S.today })), cnt = (f) => all.filter((x) => f(x.n)).length;
+      const is = { over: (n) => n < 0, m1: (n) => n >= 0 && n <= 30, m3: (n) => n > 30 && n <= 90, later: (n) => n > 90 };
+      const rows = all.map(({ r, n }) => {
         const next = REMIND.find((s) => s < n), c = S.client(r.clientId), sent = REMIND.filter((s) => s >= n && n <= 90).length;
-        return { item: r.item, client: c.short, href: clientHref(c.id), date: Day.fmt(r.expires, true), due: left(r).text, tone: left(r).tone, alerts: c.alerts ? '' : 'Team only', ladder: REMIND.map((s) => (s === next ? 'n' : s >= n ? 'p' : '')), ladderLabel: sent + ' of 6 reminders sent', renew: () => renew(r.id) };
-      }) };
+        return { n, title: r.item, client: c.short, href: clientHref(c.id), o: person(c.manager), date: Day.fmt(r.expires, true), due: left(r).text, c: renewC(n), alerts: c.alerts ? '' : 'Team only', ladder: REMIND.map((s) => (s === next ? 'n' : s >= n ? 'p' : '')), ladderLabel: sent + ' of 6 reminders sent', renew: () => renew(r.id) };
+      }).filter((r) => this.match(r.o.name, r.title, r.client));
+      const g = (k, label, c) => this.group(k, label, c, rows.filter((r) => is[k](r.n)), 'renewal', 'renewals');
+      return Object.assign(this.bar(), { s: { over: cnt(is.over), m1: cnt(is.m1), m3: cnt(is.m3), later: cnt(is.later) }, none: !rows.length, groups: [g('over', 'Overdue', 'red'), g('m1', 'Next 30 days', 'amber'), g('m3', '31 to 90 days', 'blue'), g('later', 'Later', 'green')].filter((x) => x.rows.length) });
     }
   },
   Processes: class extends P_ {
     constructor(p) { super(p); this.state = { pick: 0 }; }
     renderVals() {
       const L = S.db.processes, k = Math.min(this.state.pick, L.length - 1), p = L[k];
-      return { list: L.map((x, i) => ({ name: x.name, n: x.steps.length, cls: i === k ? 'on' : '', pick: () => this.setState({ pick: i }) })), cur: { name: p.name, steps: p.steps.map((s, i) => ({ i: i + 1, step: s.title, role: s.role, day: s.day })) }, copy: () => FORMS.process(p.name), apply: () => FORMS.project({ process: p.name }) };
+      return { list: L.map((x, i) => ({ name: x.name, n: x.steps.length, cls: i === k ? 'on' : '', pick: () => this.setState({ pick: i }) })), cur: { name: p.name, steps: p.steps.map((s, i) => ({ i: i + 1, step: s.title, role: s.role, rc: ROLE_C[s.role] || '', day: s.day })) }, copy: () => FORMS.process(p.name), apply: () => FORMS.project({ process: p.name }) };
     }
   },
   Analytics: class extends P_ {
@@ -300,7 +366,7 @@ const PAGES = {
       const sl = Object.entries(sv).sort((a, b) => b[1] - a[1]), sm = sl[0][1];
       return { t: { fees: money(184250 + fresh), unpaid: money(S.unpaid()), quotes: money(S.quoted()), won: Math.round((5 + won) / (15 + won + lost) * 100) + '%' },
         months: v.map((x, i) => ({ m: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 11 + i, 1)).toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }), h: Math.round(x / top * 120) + 'px', cls: i === 11 ? 'cur' : '' })),
-        pipe: count.map((n, i) => ({ label: DEAL_STAGES[i], n, pct: Math.round(n / most * 100) + '%' })), services: sl.map((s) => ({ label: s[0], n: s[1], pct: s[1] / sm * 100 + '%' })),
+        pipe: count.map((n, i) => ({ label: DEAL_STAGES[i], n, c: DEAL_C[i], pct: Math.round(n / most * 100) + '%' })), services: sl.map((s) => ({ label: s[0], n: s[1], pct: s[1] / sm * 100 + '%' })),
         csv: () => { const q = (x) => '"' + String(x).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"'; const rows = [['Invoice', 'Client', 'For', 'Amount AED', 'Date', 'Status']].concat(S.db.invoices.map((i) => [i.id, S.cname(i.clientId), i.what, i.amount, Day.iso(i.day), i.paid ? 'Paid' : 'Unpaid'])); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = 'zaklink-demo-invoices.csv'; a.click(); UI.toast('Invoice list downloaded.'); } };
     }
   }
@@ -319,7 +385,7 @@ function wire() {
   const more = (k, fn) => { const B = ZK.defs[k]; if (B) ZK.def(k, class extends B { renderVals() { return fn(super.renderVals(), this); } }); };
   more('Sidebar', (v) => { const l = S.late().length, o = S.overdue().length; return Object.assign(v, { k: { sales: S.openDeals().length, clients: S.db.clients.length, projects: S.db.projects.filter((p) => p.stage < 4).length, late: l, over: o }, day: Day.short(S.today) }); });
   more('TopBar', () => ({ any: NOTES().length > 0, find: () => FORMS.search() }));
-  more('Settings', (v) => Object.assign(v, { team: S.db.team.map((m) => Object.assign({ tone: m.status === 'Active' ? 'grey' : 'amber' }, m)), set: S.db.settings,
+  more('Settings', (v) => Object.assign(v, { team: S.db.team.map((m) => Object.assign({ tone: m.status === 'Active' ? 'green' : 'amber', o: person(m.name) }, m)), set: S.db.settings,
     save: (e) => { const t = e.target; act((db) => { db.settings[t.dataset.k] = t.type === 'checkbox' ? t.checked : t.value.trim(); }, 'Saved.'); },
     connections: v.connections.map((c) => Object.assign(c, c.name === 'Zoho Books' ? { status: 'Sample data', tone: 'amber', action: 'How it works' } : c.name === 'WhatsApp Business' ? { action: 'Details' } : {}, { open: () => (c.href !== '#' ? (location.href = c.href) : UI.modal(c.name, '<p class="zk-p">' + E(c.what) + '</p><p class="zk-note">' + E(NEEDS[c.name] || '') + '</p>', '<button class="zk-btn" data-close>OK</button>')) })) }));
   more('Import', (v) => Object.assign(v, { checklist: v.checklist.map((c, i) => { const done = i in S.db.checklist ? S.db.checklist[i] : c.done; return { text: c.text, done, color: done ? '#77736C' : '#3A3A40', toggle: (e) => { const on = e.target.checked; S.act((db) => { db.checklist[i] = on; }); refresh(); } }; }) }));
@@ -327,7 +393,7 @@ function wire() {
 
 /* ---------- Buttons ---------- */
 const ACTIONS = [
-  [/^(New|\+ ?New)$/i, FORMS.newMenu], [/add lead/i, FORMS.lead], [/new task/i, FORMS.task], [/add client/i, FORMS.client], [/new project|apply a process/i, () => FORMS.project()], [/add renewal/i, FORMS.renewal],
+  [/^(New|\+ ?New)$/i, FORMS.newMenu], [/add lead/i, FORMS.lead], [/(new|add) task/i, FORMS.task], [/add client/i, FORMS.client], [/new project|apply a process/i, () => FORMS.project()], [/add renewal/i, FORMS.renewal],
   [/^log work$/i, FORMS.log], [/create invoice/i, () => FORMS.invoice()], [/add team member/i, FORMS.member], [/new process/i, () => FORMS.process()], [/add step/i, FORMS.step], [/forgot password/i, FORMS.forgot], [/notifications/i, FORMS.notes],
   [/import csv/i, () => UI.toast('CSV import comes with the real CRM. Use Add client to try it here.')],
   [/import into the crm|download report/i, () => UI.toast('This runs in the real CRM, with your Zoho Practice export.')],
@@ -368,6 +434,7 @@ window.addEventListener('pageshow', (e) => { if (e.persisted) { S.load(); UI.clo
 window.addEventListener('storage', (e) => { if (e.key === KEY) { S.load(); refresh(); } });
 
 function start(page) {
+  document.body.classList.add('pg-' + page);
   const made = S.load(); wire(); ZK.mount(page);
   if (made.length && page !== 'Login') UI.toast('While you were away the CRM did ' + made.length + (made.length === 1 ? ' thing' : ' things') + '. See Notifications.');
   if (page === 'Client' && Q.get('id') && !S.client(Q.get('id'))) location.replace('clients.html');

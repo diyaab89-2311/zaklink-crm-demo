@@ -138,11 +138,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .kcard .f .num:empty{display:none}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
+<link rel="stylesheet" href="zk.css?v=mxru8wls">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrqkkzd"></script>
+<script src="zk.js?v=mxru8wls"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -210,43 +210,45 @@ return Component; })());</script>
 <script type="text/zk-template" id="t-Client"><div class="app">
   <div class="zk-side"><dc-import name="Sidebar" current="Clients"></dc-import></div>
   <div class="zk-page"><dc-import name="TopBar"></dc-import>
-  <main class="zk-main" style="gap: 24px">
+  <main class="zk-main">
     <div>
       <p class="xs faint"><a href="clients.html">Clients</a> / {{c.id}}</p>
       <header class="ph" style="margin-top: 8px">
-        <div><h1>{{c.name}}</h1><p class="sub">{{c.sub}}</p></div>
+        <div class="cl"><span class="logo c-{{c.c}}">{{c.ini}}</span><div><h1>{{c.name}}</h1><p class="row-g"><sc-for list="{{c.tags}}" as="t"><span class="tag">{{t}}</span></sc-for></p></div></div>
         <div class="row-g"><button class="btn">Log work</button><button class="btn">Create invoice</button><button class="btn pri">+ New project</button></div>
       </header>
     </div>
+    <section class="facts" aria-label="At a glance">
+      <div><span>Account manager</span><span class="who"><span class="av" style="background: {{c.o.bg}}">{{c.o.ini}}</span>{{c.o.name}}</span></div>
+      <div><span>Work status</span><span class="sc c-{{f.c}}">{{f.status}}</span></div>
+      <div><span>Next renewal</span><span class="sc c-{{f.rc}}">{{f.renewal}}</span></div>
+      <div><span>Unpaid, AED</span><b class="num">{{f.unpaid}}</b></div>
+    </section>
     <div class="tabs" role="tablist" aria-label="Client sections">
       <sc-for list="{{tabs}}" as="t"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
     </div>
     <sc-if value="{{decide}}"><div class="note"><span style="flex: 1">Needs a decision: the licence renewal is in progress, and closing the company is also quoted. Which one goes ahead?</span><button class="btn s" onClick="{{seeDeal}}">See the quote</button></div></sc-if>
     <div class="cols">
-      <div style="flex: 3 1 460px; display: flex; flex-direction: column; gap: 32px">
-        <sc-if value="{{show.projects}}"><section>
-          <div class="sec-h"><h2>Projects<span class="n">{{nP}}</span></h2><button class="btn ghost s">Apply a process</button></div>
-          <ul class="list"><sc-for list="{{projects}}" as="p">
-            <li class="li"><button class="grow zk-open" onClick="{{p.show}}"><span class="t">{{p.name}}</span><span class="m">{{p.meta}}</span></button><span class="xs faint num">{{p.tasks}}</span><span class="st {{p.tone}}" style="width: 130px">{{p.status}}</span></li>
-          </sc-for></ul>
+      <div style="flex: 3 1 460px; display: flex; flex-direction: column; gap: 16px">
+        <sc-if value="{{show.projects}}"><section class="w">
+          <div class="sec-h"><h2>Projects<span class="n">{{nP}}</span></h2><button class="btn s">Apply a process</button></div>
+          <table class="b"><thead><tr><th>Project</th><th style="width: 150px">Status</th><th style="width: 130px">Progress</th></tr></thead><tbody><sc-for list="{{projects}}" as="p"><tr><td class="main"><button class="zk-open" onClick="{{p.show}}"><span class="name t">{{p.name}}</span><span class="u">{{p.meta}}</span></button></td><td class="fill"><span class="sc c-{{p.c}}">{{p.status}}</span></td><td><sc-if value="{{p.tasks}}"><div class="prog"><span class="bar"><span style="width: {{p.pct}}"></span></span><span class="num">{{p.tasks}}</span></div></sc-if></td></tr></sc-for></tbody></table>
           <sc-if value="{{noP}}"><p class="sm mute">No projects yet.</p></sc-if>
         </section></sc-if>
-        <sc-if value="{{show.renewals}}"><section>
-          <div class="sec-h"><h2>Renewals<span class="n">{{nR}}</span></h2><button class="btn ghost s">+ Add renewal</button></div>
-          <ul class="list"><sc-for list="{{dates}}" as="d">
-            <li class="li"><div class="grow"><div class="t">{{d.item}}</div><div class="m">Expires {{d.date}}</div></div><span class="st {{d.tone}}">{{d.left}}</span><button class="btn s ghost" onClick="{{d.renew}}" style="margin-right: -10px">Mark renewed</button></li>
-          </sc-for></ul>
+        <sc-if value="{{show.renewals}}"><section class="w">
+          <div class="sec-h"><h2>Renewals<span class="n">{{nR}}</span></h2><button class="btn s">+ Add renewal</button></div>
+          <table class="b"><thead><tr><th>Item</th><th style="width: 150px">Status</th><th style="width: 130px"><span class="sr">Action</span></th></tr></thead><tbody><sc-for list="{{dates}}" as="d"><tr><td class="main"><span class="name">{{d.item}}</span><span class="u">Expires {{d.date}}</span></td><td class="fill"><span class="sc c-{{d.c}}">{{d.left}}</span></td><td class="mid"><button class="btn s" onClick="{{d.renew}}" aria-label="Mark renewed: {{d.item}}">Mark renewed</button></td></tr></sc-for></tbody></table>
           <sc-if value="{{noR}}"><p class="sm mute">No expiry dates yet. Add one and the reminders are scheduled for you.</p></sc-if>
         </section></sc-if>
-        <sc-if value="{{show.log}}"><section>
+        <sc-if value="{{show.log}}"><section class="w">
           <div class="sec-h"><h2>Work log</h2></div>
           <div style="display: flex; gap: 8px; margin: 6px 0 4px"><input class="input" aria-label="Add a note" placeholder="What did you do for this client?" style="flex: 1; min-width: 0"><button class="btn" data-add-note onClick="{{add}}">Add</button></div>
-          <ul class="list"><sc-for list="{{log}}" as="l"><li class="li"><div class="grow"><div class="t" style="white-space: normal">{{l.text}}</div><div class="m">{{l.who}}</div></div></li></sc-for></ul>
+          <ul class="list"><sc-for list="{{log}}" as="l"><li class="li"><span class="av" style="background: {{l.o.bg}}">{{l.o.ini}}</span><div class="grow"><div class="t" style="white-space: normal">{{l.text}}</div><div class="m">{{l.who}}</div></div></li></sc-for></ul>
           <sc-if value="{{noL}}"><p class="sm mute">Nothing logged yet.</p></sc-if>
         </section></sc-if>
       </div>
       <aside style="flex: 2 1 300px; display: flex; flex-direction: column; gap: 16px">
-        <sc-if value="{{show.invoices}}"><section class="card pad">
+        <sc-if value="{{show.invoices}}"><section class="w">
           <div class="sec-h"><h2>Invoices</h2><span class="xs faint">From Zoho Books</span></div>
           <ul class="list"><sc-for list="{{invoices}}" as="i">
             <li class="li" style="padding: 9px 0"><div class="grow"><div class="t sm">{{i.no}}</div><div class="m">{{i.what}}</div><sc-if value="{{i.open}}"><button class="zk-mini" onClick="{{i.pay}}" aria-label="Mark {{i.no}} paid">Mark paid</button></sc-if></div><div style="text-align: right"><div class="sm num">{{i.amount}}</div><span class="st {{i.tone}}">{{i.status}}</span></div></li>
@@ -255,11 +257,11 @@ return Component; })());</script>
           <p class="xs mute" style="margin-top: 8px">{{owed}}</p>
         </section></sc-if>
         <sc-if value="{{show.overview}}">
-          <section class="card pad">
+          <section class="w">
             <div class="sec-h" style="margin-bottom: 12px"><h2>Details</h2><button class="zk-mini" onClick="{{edit}}" aria-label="Edit details">Edit</button></div>
             <dl class="dl"><dt>Licence no.</dt><dd>{{c.licence}}</dd><dt>Activity</dt><dd>{{c.activity}}</dd><dt>Account mgr</dt><dd>{{c.manager}}</dd><dt>Corporate Tax</dt><dd>{{c.tax}}</dd><dt>VAT</dt><dd>{{c.vat}}</dd></dl>
           </section>
-          <section class="card pad">
+          <section class="w">
             <h2 style="margin-bottom: 10px">Main contact</h2>
             <div class="sm">{{c.contact}}</div><div class="xs mute" style="margin-top: 2px; overflow-wrap: anywhere">{{c.reach}}</div>
             <div class="row-g" style="margin-top: 12px"><button class="btn s">Email</button><button class="btn s">WhatsApp</button></div>
@@ -272,8 +274,8 @@ return Component; })());</script>
 </script>
 <script>ZK.def("Client", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrqkkzd"></script>
-<script src="live.js?v=mxrqkkzd"></script>
+<script src="store.js?v=mxru8wls"></script>
+<script src="live.js?v=mxru8wls"></script>
 <script>start("Client");</script>
 </body>
 </html>

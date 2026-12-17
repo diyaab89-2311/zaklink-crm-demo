@@ -92,7 +92,7 @@ const UI = {
     clearTimeout(this._t); this._t = setTimeout(() => t.classList.remove('on'), undo ? 7000 : 4000);
   },
   hush() { const t = document.getElementById('zk-toast'); if (t) t.classList.remove('on'); },
-  close() { this.redraw = null; const m = document.getElementById('zk-modal'); if (m) m.remove(); if (this._back && document.contains(this._back)) this._back.focus({ preventScroll: true }); this._back = null; },
+  close() { if (typeof POP !== 'undefined') POP.close(); this.redraw = null; const m = document.getElementById('zk-modal'); if (m) m.remove(); if (this._back && document.contains(this._back)) this._back.focus({ preventScroll: true }); this._back = null; },
   /* title is plain text; body and foot are HTML built with ZK.esc */
   modal(title, body, foot, keep) {
     const old = document.getElementById('zk-modal'), top = old && keep ? old.querySelector('.zk-body').scrollTop : 0;

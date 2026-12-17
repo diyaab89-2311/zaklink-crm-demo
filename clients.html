@@ -138,11 +138,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .kcard .f .num:empty{display:none}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
+<link rel="stylesheet" href="zk.css?v=mxru8wls">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrqkkzd"></script>
+<script src="zk.js?v=mxru8wls"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -207,54 +207,39 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script type="text/zk-template" id="t-Clients">
-
-<div class="app">
-  <div class="zk-side"><dc-import name="Sidebar" current="Clients" hint-size="100%,100%"></dc-import></div>
-  <div class="zk-page">
-  <dc-import name="TopBar" hint-size="100%,56px"></dc-import>
+<script type="text/zk-template" id="t-Clients"><div class="app">
+  <div class="zk-side"><dc-import name="Sidebar" current="Clients"></dc-import></div>
+  <div class="zk-page"><dc-import name="TopBar"></dc-import>
   <main class="zk-main">
-    <header class="ph">
-      <div>
-        <h1>Clients</h1>
-        <p class="sub">{{total}} clients. Leads live in <a class="link" href="sales.html">Sales</a> until they are won.</p>
-      </div>
-      <div class="row-g">
-        <button class="btn">Import CSV</button>
-        <button class="btn pri">+ Add client</button>
-      </div>
-    </header>
-
-    <div class="row-g" style="justify-content: space-between">
-      <div class="seg" role="tablist" aria-label="Type">
-        <sc-for list="{{tabs}}" as="t"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
-      </div>
-      <input class="input" aria-label="Search clients" type="text" value="{{q}}" onInput="{{type}}" placeholder="Name, code or Emirates ID" style="width: 260px">
-    </div>
-
-    <table class="t">
-      <thead><tr><th>Client</th><th>Authority</th><th>Current work</th><th>Next renewal</th><th class="r">Unpaid, AED</th></tr></thead>
-      <tbody>
-        <sc-for list="{{rows}}" as="c" hint-placeholder-count="10">
-          <tr>
-            <td><a class="name" href="{{c.href}}">{{c.name}}</a><div class="xs faint">{{c.code}}{{c.sub}}</div></td>
-            <td class="sm mute">{{c.auth}}</td>
-            <td class="sm">{{c.work}}</td>
-            <td><span class="st {{c.tone}}">{{c.renewal}}</span></td>
-            <td class="r num sm">{{c.unpaid}}</td>
-          </tr>
-        </sc-for>
-      </tbody>
-    </table>
-    <sc-if value="{{none}}"><p class="sm mute">No clients match.</p></sc-if>
-  </main>
-  </div>
+    <header class="ph"><div><h1>Clients</h1><p class="sub">{{total}} clients. Leads live in <a class="link" href="sales.html">Sales</a> until they are won.</p></div></header>
+    <div class="tabs" role="tablist" aria-label="Type"><sc-for list="{{tabs}}" as="t"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+    <div class="tb"><button class="btn pri">+ Add client</button>
+      <label class="tb-s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" aria-label="Search clients" placeholder="Name, code or contact" value="{{q}}" onInput="{{type}}"></label>
+      <div class="tb-p" role="group" aria-label="Filter by team member"><span>Person</span><sc-for list="{{people}}" as="m"><button class="av {{m.on}}" style="background: {{m.bg}}" aria-pressed="{{m.pressed}}" aria-label="Show only {{m.name}}" title="{{m.name}}" onClick="{{m.pick}}">{{m.ini}}</button></sc-for></div><button class="btn" style="margin-left: auto">Import CSV</button></div>
+    <sc-for list="{{groups}}" as="g"><section class="bg c-{{g.c}}">
+      <h2 class="bg-h"><button onClick="{{g.toggle}}" aria-label="{{g.label}}: show or hide" aria-expanded="{{g.exp}}"><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>{{g.label}}</button><span>{{g.n}}</span></h2>
+      <sc-if value="{{g.open}}"><div class="bx"><table class="b">
+        <thead><tr><th style="width: 28%">Client</th><th style="width: 11%">Owner</th><th style="width: 12%">Authority</th><th style="width: 15%">Work status</th><th style="width: 13%">Next renewal</th><th style="width: 11%">Contact</th><th class="r" style="width: 10%">Unpaid, AED</th></tr></thead>
+        <tbody><sc-for list="{{g.rows}}" as="r"><tr>
+          <td class="main"><a class="name" href="{{r.href}}">{{r.title}}</a><span class="u">{{r.code}}{{r.sub}}</span></td>
+          <td><button class="who" onClick="{{r.setWho}}" aria-label="Change owner: {{r.title}}"><span class="av" style="background: {{r.o.bg}}">{{r.o.ini}}</span>{{r.o.first}}</button></td>
+          <td class="mid"><span class="tag">{{r.auth}}</span></td>
+          <td class="fill"><button class="sc c-{{r.c}}" onClick="{{r.openWork}}" aria-label="Open work: {{r.title}}" title="{{r.work}}">{{r.status}}</button></td>
+          <td class="mid"><span class="pill {{r.pc}}">{{r.renewal}}</span></td>
+          <td class="hide-s mute">{{r.contact}}</td>
+          <td class="r num">{{r.unpaid}}</td>
+        </tr></sc-for></tbody>
+        <tfoot><tr><td><button class="add">+ Add client</button></td><td></td><td></td><td class="mid"><span class="bat" role="img" aria-label="{{g.batL}}"><sc-for list="{{g.bat}}" as="s"><i class="c-{{s.c}}" style="width: {{s.w}}" title="{{s.t}}"></i></sc-for></span></td><td></td><td></td><td class="r num"><b>{{g.sum}}</b><small>unpaid</small></td></tr></tfoot>
+      </table></div></sc-if>
+    </section></sc-for>
+    <sc-if value="{{none}}"><p class="empty">No clients match.</p></sc-if>
+  </main></div>
 </div>
 </script>
 <script>ZK.def("Clients", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrqkkzd"></script>
-<script src="live.js?v=mxrqkkzd"></script>
+<script src="store.js?v=mxru8wls"></script>
+<script src="live.js?v=mxru8wls"></script>
 <script>start("Clients");</script>
 </body>
 </html>
