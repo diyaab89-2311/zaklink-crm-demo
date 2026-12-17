@@ -27,6 +27,42 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .zk-list li{display:flex;flex-direction:column;gap:2px;padding:11px 0;border-top:1px solid #F5F3F0;font-size:13.5px}
 .zk-list li:first-child{border-top:0}.zk-list strong{font-weight:500}.zk-list span{color:#6F6C67;font-size:12.5px}.zk-list a{color:#B5453B;font-weight:500;font-size:12.5px}
 
+/* Live demo parts */
+[hidden]{display:none!important}
+#zk-toast.on{pointer-events:auto}
+#zk-toast button{margin-left:12px;border:0;background:transparent;color:#A63D33;font:inherit;cursor:pointer;padding:4px}
+a.zk-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+.zk-head h2{font-weight:500}
+.zk-p{margin:0 0 14px;font-size:14px;line-height:1.5}.zk-p span{color:#6F6C67;font-size:12.5px}.zk-p a{text-decoration:underline;text-decoration-color:#D9D5CF;text-underline-offset:3px}
+.zk-h{margin:20px 0 4px;font:400 12px Inter,sans-serif;color:#77736C;letter-spacing:0}
+.zk-body > .zk-h:first-child{margin-top:4px}
+.zk-p + .zk-note,.zk-list + .zk-note{margin-top:12px}
+.zk-stages{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.zk-stages button{height:30px;padding:0 11px;border:1px solid #F0EEEB;border-radius:15px;background:#FFFFFF;font:400 12.5px Inter,sans-serif;color:#6F6C67;cursor:pointer}
+.zk-stages button:hover{border-color:#CFCAC2}
+.zk-stages button.on{background:#FBEFEC;border-color:#FBEFEC;color:#A63D33}
+.zk-list li.zk-row{flex-direction:row;align-items:center;justify-content:space-between;gap:14px}
+.zk-row > div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.zk-list .zk-row strong{font-weight:400;line-height:1.4}
+.zk-row em{font-style:normal;font-size:12.5px;color:#77736C;white-space:nowrap;flex:none}
+.zk-row em.red{color:#B5453B}.zk-row em.amber{color:#86682F}
+.zk-row label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;min-width:0}
+.zk-row .check{margin-top:2px}
+.zk-list .zk-row label span{font-size:13.5px;color:#6F6C67}.zk-list .zk-row label span.next{color:#3A3A40}.zk-list .zk-row label span.was{color:#77736C;text-decoration:line-through;text-decoration-color:#CFCAC2}
+.zk-row small{display:block;font-size:12px;color:#77736C;margin-top:1px}
+.zk-hit{display:flex;flex-direction:column;gap:2px;width:100%;border:0;background:transparent;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.zk-open{border:0;background:transparent;padding:0;text-align:left;font:inherit;color:inherit;display:block}
+.zk-open span{display:block}.zk-open:hover .t{color:#B5453B}
+.zk-mini{border:0;background:transparent;padding:3px 0;font:inherit;font-size:12.5px;color:#6F6C67;text-decoration:underline;text-decoration-color:#D9D5CF;text-underline-offset:3px;cursor:pointer}
+.zk-mini:hover{color:#B5453B}
+.zk-demo{margin-top:auto;display:flex;flex-wrap:wrap;gap:2px 14px;padding:0 10px;font-size:12px;color:#77736C}
+.zk-demo span{flex:1 0 100%}
+.zk-demo button{border:0;background:transparent;padding:3px 0;font:inherit;color:#5C5955;text-decoration:underline;text-decoration-color:#D9D5CF;text-underline-offset:3px}
+.zk-demo button:hover{color:#B5453B}
+.kcard{cursor:pointer}.kcard.drag{opacity:.45}
+.kcol{border-radius:10px;min-height:120px}.kcol.over{background:#FCFBFA;box-shadow:0 0 0 6px #FCFBFA}
+.zk-top label,.zk-top input{cursor:pointer}
+
 /* ---------- Phone (hidden on desktop) ---------- */
 .zk-mh,.zk-mnav{display:none}
 @media (max-width: 760px){
@@ -98,4 +134,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .zk-menu a span{color:#77736C;font-size:13px}
   .zk-menu small{display:block;font-size:12px;color:#77736C;margin:16px 0 2px}
   .zk-menu small:first-child{margin-top:0}
+  .zk-menu button{display:flex;align-items:center;width:100%;min-height:46px;border:0;border-top:1px solid #F5F3F0;background:transparent;color:#3A3A40;font:inherit;font-size:15px;text-align:left;padding:0}
+  .zk-stages button{height:36px;border-radius:18px}
+  .zk-mini{min-height:36px}
+  .zk-foot .zk-btn{padding:0 8px}
+  #zk-toast{width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box}
+  #zk-modal ~ #zk-toast,body:has(#zk-modal) #zk-toast{bottom:auto;top:calc(12px + env(safe-area-inset-top))}
 }

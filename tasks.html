@@ -138,11 +138,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .kcard .f .num:empty{display:none}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxrplrd5">
+<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrplrd5"></script>
+<script src="zk.js?v=mxrqkkzd"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -150,11 +150,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 
   <div class="sb-g">
     <a class="nav {{n.Dashboard}}" href="dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"></path></svg>Today</a>
-    <a class="nav {{n.Sales}}" href="sales.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales<span class="k">12</span></a>
-    <a class="nav {{n.Clients}}" href="clients.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>Clients<span class="k">10</span></a>
-    <a class="nav {{n.Projects}}" href="projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>Projects<span class="k">5</span></a>
-    <a class="nav {{n.Tasks}}" href="tasks.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>Tasks<span class="k"><span class="count">2</span></span></a>
-    <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><span class="count">2</span></span></a>
+    <a class="nav {{n.Sales}}" href="sales.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales<span class="k">{{k.sales}}</span></a>
+    <a class="nav {{n.Clients}}" href="clients.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>Clients<span class="k">{{k.clients}}</span></a>
+    <a class="nav {{n.Projects}}" href="projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>Projects<span class="k">{{k.projects}}</span></a>
+    <a class="nav {{n.Tasks}}" href="tasks.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>Tasks<span class="k"><sc-if value="{{k.late}}"><span class="count">{{k.late}}</span></sc-if></span></a>
+    <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><sc-if value="{{k.over}}"><span class="count">{{k.over}}</span></sc-if></span></a>
   </div>
 
   <div class="sb-g">
@@ -164,7 +164,8 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
     <a class="nav {{n.Settings}}" href="settings.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>Settings</a>
   </div>
 
-  <div class="sb-me">
+  <div class="zk-demo"><span>Demo · {{day}}</span><button data-demo="next">Next day</button><button data-demo="reset">Start again</button></div>
+  <div class="sb-me" style="margin-top: 0">
     <span class="av">FZ</span>
     <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500">Firas Zakout<span style="display: block; font-size: 12px; color: #77736C; font-weight: 400">Admin</span></span>
     <a href="index.html" aria-label="Sign out" style="color: #77736C; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
@@ -187,13 +188,13 @@ return Component; })());</script>
 <header class="zk-top" style="height: 56px; padding: 0 40px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #F0EEEB; background: #FFFFFF">
   <label style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 6px; background: #F6F5F3; flex: 0 1 380px; color: #77736C">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-    <input aria-label="Search everything" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; flex: 1; min-width: 0; color: #3A3A40">
+    <input readonly aria-label="Search everything" onClick="{{find}}" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; flex: 1; min-width: 0; color: #3A3A40">
     <span style="font-size: 11px; color: #77736C">⌘K</span>
   </label>
   <div style="flex: 1"></div>
   <button class="btn ghost" aria-label="Notifications" style="width: 34px; padding: 0; justify-content: center; position: relative">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"></path></svg>
-    <span style="position: absolute; top: 7px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #E0988F"></span>
+    <sc-if value="{{any}}"><span style="position: absolute; top: 7px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #E0988F"></span></sc-if>
   </button>
   <button class="btn pri">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New
@@ -216,7 +217,7 @@ return Component; })());</script>
     <header class="ph">
       <div>
         <h1>Tasks</h1>
-        <p class="sub">Created from each project's process. Tick several to act on them together.</p>
+        <p class="sub">The next step of every project, plus one-off tasks. Tick several to act on them together.</p>
       </div>
       <div class="row-g">
         <div class="seg" role="tablist" aria-label="Whose tasks">
@@ -229,8 +230,8 @@ return Component; })());</script>
     <sc-if value="{{hasSel}}" hint-placeholder-val="{{true}}">
       <div role="region" aria-label="Bulk actions" class="row-g" style="padding: 8px 8px 8px 16px; background: #F8F6F4; border-radius: 8px">
         <span class="sm" style="flex: 1; font-weight: 500">{{selCount}} selected</span>
-        <button class="btn s">Assign to…</button>
-        <button class="btn s">Set due date</button>
+        <button class="btn s" onClick="{{assign}}">Assign to…</button>
+        <button class="btn s" onClick="{{setDue}}">Set due date</button>
         <button class="btn s" onClick="{{markDone}}">Mark done</button>
         <button class="btn s ghost" onClick="{{clear}}" aria-label="Clear selection" style="color: #77736C">×</button>
       </div>
@@ -243,7 +244,7 @@ return Component; })());</script>
           <sc-for list="{{g.rows}}" as="t" hint-placeholder-count="3">
             <li class="li">
               <input class="check" type="checkbox" checked="{{t.sel}}" onChange="{{t.toggle}}" aria-label="Select: {{t.title}}">
-              <div class="grow"><div class="t">{{t.title}}</div><div class="m"><a href="client.html">{{t.where}}</a></div></div>
+              <div class="grow"><div class="t">{{t.title}}</div><div class="m"><a href="{{t.href}}">{{t.where}}</a></div></div>
               <span class="xs mute" style="width: 110px">{{t.who}}</span>
               <span class="st {{t.tone}}" style="width: 70px">{{t.due}}</span>
             </li>
@@ -251,43 +252,15 @@ return Component; })());</script>
         </ul>
       </section>
     </sc-for>
+    <sc-if value="{{none}}"><p class="sm mute">Nothing to do. Well done.</p></sc-if>
   </main>
   </div>
 </div>
 </script>
-<script>ZK.def("Tasks", (function () {
-class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { sel: {}, done: {}, whose: 'Everyone' }; }
-  renderVals() {
-    const me = 'Firas Zakout';
-    const all = [
-      [0, 'late', 'Notify client and confirm renewal', 'Northgate HR Consultancy · Licence renewal', 'Account Manager', me, 'Late 3d', 'red'],
-      [1, 'late', 'Collect passport, photo and documents', 'Sandcrest FZ · Investor visa', 'Account Manager', 'Unassigned', 'Late 1d', 'red'],
-      [2, 'week', 'Collect passport, photo and documents', 'Brightline Marketing · Establishment card', 'Account Manager', me, 'Today', 'amber'],
-      [3, 'week', 'Submit application (DLD / ICP)', 'Haddad Family · Golden Visas', 'PRO', '[PRO]', 'Today', 'amber'],
-      [4, 'week', 'Send invoice from Zoho Books', 'Northgate HR Consultancy · Licence renewal', 'Account Manager', me, '9 Dec', 'grey'],
-      [5, 'week', 'Entry permit application', 'Brightline Marketing · Establishment card', 'PRO', '[PRO]', '9 Dec', 'grey'],
-      [6, 'week', 'Collect passport, photo and documents', 'Meridian Management · Employee visas', 'Account Manager', '[Account manager]', '10 Dec', 'grey'],
-      [7, 'later', 'Medical fitness test', 'Haddad Family · Golden Visas', 'PRO', '[PRO]', '15 Dec', 'grey'],
-      [8, 'later', 'Collect updated documents', 'Northgate HR Consultancy · Licence renewal', 'Account Manager', me, '16 Dec', 'grey'],
-      [9, 'later', 'Emirates ID biometrics', 'Brightline Marketing · Investor visa', 'PRO', '[PRO]', '18 Dec', 'grey']
-    ].filter((r) => !this.state.done[r[0]] && (this.state.whose === 'Everyone' || r[5] === me));
-    const sel = this.state.sel;
-    const row = (r) => ({ title: r[2], where: r[3], role: r[4], who: r[5], due: r[6], tone: r[7], sel: !!sel[r[0]],
-      toggle: () => this.setState({ sel: Object.assign({}, sel, { [r[0]]: !sel[r[0]] }) }) });
-    const grp = (key, label, tone) => { const rows = all.filter((r) => r[1] === key).map(row); return { label, tone, rows, n: rows.length }; };
-    const count = Object.keys(sel).filter((k) => sel[k] && !this.state.done[k]).length;
-    return {
-      whose: ['Mine', 'Everyone'].map((k) => ({ label: k, on: k === this.state.whose ? 'true' : 'false', pick: () => this.setState({ whose: k }) })),
-      groups: [grp('late', 'Late', 'red'), grp('week', 'This week', ''), grp('later', 'Later', '')].filter((g) => g.n > 0),
-      hasSel: count > 0, selCount: count,
-      clear: () => this.setState({ sel: {} }),
-      markDone: () => { const d = Object.assign({}, this.state.done); Object.keys(sel).forEach((k) => { if (sel[k]) d[k] = true; }); this.setState({ done: d, sel: {} }); }
-    };
-  }
-}
-
+<script>ZK.def("Tasks", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script>ZK.mount("Tasks");</script>
+<script src="store.js?v=mxrqkkzd"></script>
+<script src="live.js?v=mxrqkkzd"></script>
+<script>start("Tasks");</script>
 </body>
 </html>

@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}.chart > div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}.chart b{display:block;width:100%;max-width:28px;border-radius:3px 3px 0 0;background:#E4DFD8}.chart b.cur{background:#E0988F}.chart span{font-size:11px;color:#77736C}.hb{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:12px;font-size:13px;padding:6px 0}</style>
-<link rel="stylesheet" href="zk.css?v=mxrplrd5">
+<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrplrd5"></script>
+<script src="zk.js?v=mxrqkkzd"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -151,11 +151,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 
   <div class="sb-g">
     <a class="nav {{n.Dashboard}}" href="dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"></path></svg>Today</a>
-    <a class="nav {{n.Sales}}" href="sales.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales<span class="k">12</span></a>
-    <a class="nav {{n.Clients}}" href="clients.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>Clients<span class="k">10</span></a>
-    <a class="nav {{n.Projects}}" href="projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>Projects<span class="k">5</span></a>
-    <a class="nav {{n.Tasks}}" href="tasks.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>Tasks<span class="k"><span class="count">2</span></span></a>
-    <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><span class="count">2</span></span></a>
+    <a class="nav {{n.Sales}}" href="sales.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales<span class="k">{{k.sales}}</span></a>
+    <a class="nav {{n.Clients}}" href="clients.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>Clients<span class="k">{{k.clients}}</span></a>
+    <a class="nav {{n.Projects}}" href="projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>Projects<span class="k">{{k.projects}}</span></a>
+    <a class="nav {{n.Tasks}}" href="tasks.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>Tasks<span class="k"><sc-if value="{{k.late}}"><span class="count">{{k.late}}</span></sc-if></span></a>
+    <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><sc-if value="{{k.over}}"><span class="count">{{k.over}}</span></sc-if></span></a>
   </div>
 
   <div class="sb-g">
@@ -165,7 +165,8 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
     <a class="nav {{n.Settings}}" href="settings.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>Settings</a>
   </div>
 
-  <div class="sb-me">
+  <div class="zk-demo"><span>Demo · {{day}}</span><button data-demo="next">Next day</button><button data-demo="reset">Start again</button></div>
+  <div class="sb-me" style="margin-top: 0">
     <span class="av">FZ</span>
     <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500">Firas Zakout<span style="display: block; font-size: 12px; color: #77736C; font-weight: 400">Admin</span></span>
     <a href="index.html" aria-label="Sign out" style="color: #77736C; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
@@ -188,13 +189,13 @@ return Component; })());</script>
 <header class="zk-top" style="height: 56px; padding: 0 40px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #F0EEEB; background: #FFFFFF">
   <label style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 6px; background: #F6F5F3; flex: 0 1 380px; color: #77736C">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-    <input aria-label="Search everything" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; flex: 1; min-width: 0; color: #3A3A40">
+    <input readonly aria-label="Search everything" onClick="{{find}}" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; flex: 1; min-width: 0; color: #3A3A40">
     <span style="font-size: 11px; color: #77736C">⌘K</span>
   </label>
   <div style="flex: 1"></div>
   <button class="btn ghost" aria-label="Notifications" style="width: 34px; padding: 0; justify-content: center; position: relative">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"></path></svg>
-    <span style="position: absolute; top: 7px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #E0988F"></span>
+    <sc-if value="{{any}}"><span style="position: absolute; top: 7px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #E0988F"></span></sc-if>
   </button>
   <button class="btn pri">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New
@@ -219,14 +220,14 @@ return Component; })());</script>
         <h1>Analytics</h1>
         <p class="sub">Admins only. Fees, invoices and payments come from Zoho Books. Sample figures in AED.</p>
       </div>
-      <div class="row-g"><button class="btn">Last 12 months ▾</button><button class="btn">Export</button></div>
+      <div class="row-g"><button class="btn" onClick="{{csv}}">Export</button></div>
     </header>
 
     <section aria-label="Totals" class="stats">
-      <div class="stat"><div class="v">184,250</div><div class="l">Fees invoiced</div></div>
-      <div class="stat"><div class="v">12,450</div><div class="l">Unpaid invoices</div></div>
-      <div class="stat"><div class="v">106,884</div><div class="l">Open quotes</div></div>
-      <div class="stat"><div class="v">41%</div><div class="l">Quotes won</div></div>
+      <div class="stat"><div class="v">{{t.fees}}</div><div class="l">Fees invoiced</div></div>
+      <div class="stat"><div class="v">{{t.unpaid}}</div><div class="l">Unpaid invoices</div></div>
+      <div class="stat"><div class="v">{{t.quotes}}</div><div class="l">Open quotes</div></div>
+      <div class="stat"><div class="v">{{t.won}}</div><div class="l">Quotes won</div></div>
     </section>
 
     <div class="cols" style="gap: 20px">
@@ -254,21 +255,10 @@ return Component; })());</script>
   </div>
 </div>
 </script>
-<script>ZK.def("Analytics", (function () {
-class Component extends DCLogic {
-  renderVals() {
-    const mo = [['Jan', 9], ['Feb', 12], ['Mar', 15], ['Apr', 11], ['May', 14], ['Jun', 17], ['Jul', 13], ['Aug', 16], ['Sep', 19], ['Oct', 22], ['Nov', 18], ['Dec', 8]];
-    const pipe = [['New lead', 2], ['Contacted', 2], ['Quote sent', 6], ['Decision', 2], ['Won', 2]];
-    const sv = [['Mainland Formation', 4], ['Free Zone Formation', 4], ['Golden Visa', 4], ['Visa Processing', 4], ['Visa Cancellation', 2], ['Licence Amendment', 2], ['Renewals', 1], ['Company Deregistration', 1]];
-    return {
-      months: mo.map((m, i) => ({ m: m[0], h: Math.round(m[1] / 22 * 120) + 'px', cls: i === mo.length - 1 ? 'cur' : '' })),
-      pipe: pipe.map((p) => ({ label: p[0], n: p[1], pct: Math.round(p[1] / 6 * 100) + '%' })),
-      services: sv.map((s) => ({ label: s[0], n: s[1], pct: (s[1] / 4 * 100) + '%' }))
-    };
-  }
-}
-
+<script>ZK.def("Analytics", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script>ZK.mount("Analytics");</script>
+<script src="store.js?v=mxrqkkzd"></script>
+<script src="live.js?v=mxrqkkzd"></script>
+<script>start("Analytics");</script>
 </body>
 </html>

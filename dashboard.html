@@ -138,11 +138,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .kcard .f .num:empty{display:none}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxrplrd5">
+<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrplrd5"></script>
+<script src="zk.js?v=mxrqkkzd"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -150,11 +150,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 
   <div class="sb-g">
     <a class="nav {{n.Dashboard}}" href="dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"></path></svg>Today</a>
-    <a class="nav {{n.Sales}}" href="sales.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales<span class="k">12</span></a>
-    <a class="nav {{n.Clients}}" href="clients.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>Clients<span class="k">10</span></a>
-    <a class="nav {{n.Projects}}" href="projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>Projects<span class="k">5</span></a>
-    <a class="nav {{n.Tasks}}" href="tasks.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>Tasks<span class="k"><span class="count">2</span></span></a>
-    <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><span class="count">2</span></span></a>
+    <a class="nav {{n.Sales}}" href="sales.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales<span class="k">{{k.sales}}</span></a>
+    <a class="nav {{n.Clients}}" href="clients.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>Clients<span class="k">{{k.clients}}</span></a>
+    <a class="nav {{n.Projects}}" href="projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>Projects<span class="k">{{k.projects}}</span></a>
+    <a class="nav {{n.Tasks}}" href="tasks.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>Tasks<span class="k"><sc-if value="{{k.late}}"><span class="count">{{k.late}}</span></sc-if></span></a>
+    <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><sc-if value="{{k.over}}"><span class="count">{{k.over}}</span></sc-if></span></a>
   </div>
 
   <div class="sb-g">
@@ -164,7 +164,8 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
     <a class="nav {{n.Settings}}" href="settings.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>Settings</a>
   </div>
 
-  <div class="sb-me">
+  <div class="zk-demo"><span>Demo · {{day}}</span><button data-demo="next">Next day</button><button data-demo="reset">Start again</button></div>
+  <div class="sb-me" style="margin-top: 0">
     <span class="av">FZ</span>
     <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500">Firas Zakout<span style="display: block; font-size: 12px; color: #77736C; font-weight: 400">Admin</span></span>
     <a href="index.html" aria-label="Sign out" style="color: #77736C; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
@@ -187,13 +188,13 @@ return Component; })());</script>
 <header class="zk-top" style="height: 56px; padding: 0 40px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #F0EEEB; background: #FFFFFF">
   <label style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 6px; background: #F6F5F3; flex: 0 1 380px; color: #77736C">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-    <input aria-label="Search everything" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; flex: 1; min-width: 0; color: #3A3A40">
+    <input readonly aria-label="Search everything" onClick="{{find}}" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; flex: 1; min-width: 0; color: #3A3A40">
     <span style="font-size: 11px; color: #77736C">⌘K</span>
   </label>
   <div style="flex: 1"></div>
   <button class="btn ghost" aria-label="Notifications" style="width: 34px; padding: 0; justify-content: center; position: relative">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"></path></svg>
-    <span style="position: absolute; top: 7px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #E0988F"></span>
+    <sc-if value="{{any}}"><span style="position: absolute; top: 7px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #E0988F"></span></sc-if>
   </button>
   <button class="btn pri">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New
@@ -215,8 +216,8 @@ return Component; })());</script>
   <main class="zk-main">
     <header class="ph">
       <div>
-        <p class="xs faint">Monday, 7 December</p>
-        <h1 style="margin-top: 4px">Good morning, Firas</h1>
+        <p class="xs faint">{{date}}</p>
+        <h1 style="margin-top: 4px">{{hello}}</h1>
       </div>
       <a href="settings.html" class="sm mute" style="display: flex; align-items: center; gap: 8px">Setup 2 of 6 <span class="bar" style="width: 48px"><span style="width: 33%; background: #D98A81"></span></span></a>
     </header>
@@ -236,7 +237,7 @@ return Component; })());</script>
               <input class="check" type="checkbox" checked="{{t.done}}" onChange="{{t.toggle}}" aria-label="Done: {{t.title}}">
               <div class="grow">
                 <div class="t" style="text-decoration: {{t.strike}}; color: {{t.ink}}">{{t.title}}</div>
-                <div class="m"><a href="client.html">{{t.where}}</a></div>
+                <div class="m"><a href="{{t.href}}">{{t.where}}</a></div>
               </div>
               <span class="st {{t.tone}}">{{t.due}}</span>
             </li>
@@ -249,7 +250,7 @@ return Component; })());</script>
         <ul class="list">
           <sc-for list="{{renewals}}" as="r" hint-placeholder-count="4">
             <li class="li">
-              <div class="grow"><div class="t">{{r.item}}</div><div class="m"><a href="client.html">{{r.client}}</a></div></div>
+              <div class="grow"><div class="t">{{r.item}}</div><div class="m"><a href="{{r.href}}">{{r.client}}</a></div></div>
               <span class="st {{r.tone}}">{{r.due}}</span>
             </li>
           </sc-for>
@@ -258,7 +259,7 @@ return Component; })());</script>
         <ul class="list">
           <sc-for list="{{follow}}" as="f" hint-placeholder-count="3">
             <li class="li">
-              <div class="grow"><div class="t">{{f.who}}</div><div class="m">{{f.what}}</div></div>
+              <button class="grow zk-open" onClick="{{f.show}}"><span class="t">{{f.who}}</span><span class="m">{{f.what}}</span></button>
               <span class="st {{f.tone}}">{{f.when}}</span>
             </li>
           </sc-for>
@@ -267,7 +268,7 @@ return Component; })());</script>
     </div>
 
     <section>
-      <div class="sec-h"><h2>Next 7 days, done for you</h2></div>
+      <div class="sec-h"><h2>Next 7 days, done for you</h2><button class="zk-mini" onClick="{{next}}">See the next day</button></div>
       <ul class="list">
         <sc-for list="{{auto}}" as="a" hint-placeholder-count="5">
           <li class="li">
@@ -276,53 +277,16 @@ return Component; })());</script>
             <div class="grow"><div class="t" style="font-weight: 400">{{a.what}}</div></div>
           </li>
         </sc-for>
-      </ul>
+      </ul><sc-if value="{{more}}"><button class="zk-mini" onClick="{{showAll}}" style="margin-top: 8px">{{all}}</button></sc-if>
     </section>
   </main>
   </div>
 </div>
 </script>
-<script>ZK.def("Main", (function () {
-class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { done: {} }; }
-  renderVals() {
-    const done = this.state.done;
-    const tasks = [
-      ['Notify client and confirm renewal', 'Northgate HR Consultancy', 'Late 3d', 'red'],
-      ['Collect passport, photo and documents', 'Sandcrest FZ · James Porter', 'Late 1d', 'red'],
-      ['Collect passport, photo and documents', 'Brightline Marketing', 'Today', 'amber'],
-      ['Submit application (DLD / ICP)', 'Haddad Family', 'Today', 'amber'],
-      ['Send invoice from Zoho Books', 'Northgate HR Consultancy', '9 Dec', 'grey']
-    ].map((t, i) => ({ title: t[0], where: t[1], due: t[2], tone: t[3], done: !!done[i],
-      strike: done[i] ? 'line-through' : 'none', ink: done[i] ? '#77736C' : '#3A3A40',
-      toggle: () => this.setState({ done: Object.assign({}, done, { [i]: !done[i] }) }) }));
-    return {
-      left: tasks.filter((t) => !t.done).length,
-      kpis: [
-        { value: '2', label: 'Renewals overdue', tone: 'red', href: 'renewals.html' },
-        { value: '106,884', label: 'Open quotes, AED', tone: '', href: 'sales.html' },
-        { value: '12,450', label: 'Unpaid invoices, AED', tone: '', href: 'analytics.html' }
-      ],
-      tasks,
-      renewals: [
-        ['Trade licence', 'Northgate HR Consultancy', 'Overdue 19d', 'red'],
-        ['Ejari', 'Northgate HR Consultancy', 'Overdue 17d', 'red'],
-        ['Establishment card', 'Northgate HR Consultancy', '22 days', 'amber']
-      ].map((r) => ({ item: r[0], client: r[1], due: r[2], tone: r[3] })),
-      follow: [
-        { who: 'Oliver Grant', what: 'Send the company and visa comparison', when: 'Today', tone: 'amber' },
-        { who: 'Omar', what: 'Quote sent 6 days ago, no reply', when: 'Tomorrow', tone: 'grey' }
-      ],
-      auto: [
-        { when: 'Tomorrow', kind: 'Email', what: 'Follow-up to Omar about the tiles trading quote' },
-        { when: '9 Dec', kind: 'Zoho Books', what: 'Payment reminder for invoice INV-000142, Brightline Marketing, AED 4,895' },
-        { when: '14 Dec', kind: 'Reminder', what: '15-day reminder to Northgate HR Consultancy: establishment card expires 29 Dec' }
-      ]
-    };
-  }
-}
-
+<script>ZK.def("Main", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script>ZK.mount("Main");</script>
+<script src="store.js?v=mxrqkkzd"></script>
+<script src="live.js?v=mxrqkkzd"></script>
+<script>start("Main");</script>
 </body>
 </html>

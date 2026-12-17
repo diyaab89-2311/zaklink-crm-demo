@@ -138,11 +138,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .kcard .f .num:empty{display:none}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxrplrd5">
+<link rel="stylesheet" href="zk.css?v=mxrqkkzd">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrplrd5"></script>
+<script src="zk.js?v=mxrqkkzd"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -150,11 +150,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 
   <div class="sb-g">
     <a class="nav {{n.Dashboard}}" href="dashboard.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"></path></svg>Today</a>
-    <a class="nav {{n.Sales}}" href="sales.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales<span class="k">12</span></a>
-    <a class="nav {{n.Clients}}" href="clients.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>Clients<span class="k">10</span></a>
-    <a class="nav {{n.Projects}}" href="projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>Projects<span class="k">5</span></a>
-    <a class="nav {{n.Tasks}}" href="tasks.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>Tasks<span class="k"><span class="count">2</span></span></a>
-    <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><span class="count">2</span></span></a>
+    <a class="nav {{n.Sales}}" href="sales.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"></path></svg>Sales<span class="k">{{k.sales}}</span></a>
+    <a class="nav {{n.Clients}}" href="clients.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M16 9h2a2 2 0 012 2v10M8 7h4M8 11h4M8 15h4M3 21h18"></path></svg>Clients<span class="k">{{k.clients}}</span></a>
+    <a class="nav {{n.Projects}}" href="projects.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg>Projects<span class="k">{{k.projects}}</span></a>
+    <a class="nav {{n.Tasks}}" href="tasks.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>Tasks<span class="k"><sc-if value="{{k.late}}"><span class="count">{{k.late}}</span></sc-if></span></a>
+    <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><sc-if value="{{k.over}}"><span class="count">{{k.over}}</span></sc-if></span></a>
   </div>
 
   <div class="sb-g">
@@ -164,7 +164,8 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
     <a class="nav {{n.Settings}}" href="settings.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>Settings</a>
   </div>
 
-  <div class="sb-me">
+  <div class="zk-demo"><span>Demo · {{day}}</span><button data-demo="next">Next day</button><button data-demo="reset">Start again</button></div>
+  <div class="sb-me" style="margin-top: 0">
     <span class="av">FZ</span>
     <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500">Firas Zakout<span style="display: block; font-size: 12px; color: #77736C; font-weight: 400">Admin</span></span>
     <a href="index.html" aria-label="Sign out" style="color: #77736C; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
@@ -187,13 +188,13 @@ return Component; })());</script>
 <header class="zk-top" style="height: 56px; padding: 0 40px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #F0EEEB; background: #FFFFFF">
   <label style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 6px; background: #F6F5F3; flex: 0 1 380px; color: #77736C">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-    <input aria-label="Search everything" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; flex: 1; min-width: 0; color: #3A3A40">
+    <input readonly aria-label="Search everything" onClick="{{find}}" placeholder="Search" style="border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; flex: 1; min-width: 0; color: #3A3A40">
     <span style="font-size: 11px; color: #77736C">⌘K</span>
   </label>
   <div style="flex: 1"></div>
   <button class="btn ghost" aria-label="Notifications" style="width: 34px; padding: 0; justify-content: center; position: relative">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"></path></svg>
-    <span style="position: absolute; top: 7px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #E0988F"></span>
+    <sc-if value="{{any}}"><span style="position: absolute; top: 7px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: #E0988F"></span></sc-if>
   </button>
   <button class="btn pri">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New
@@ -206,152 +207,73 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script type="text/zk-template" id="t-Client">
-
-<div class="app">
-  <div class="zk-side"><dc-import name="Sidebar" current="Clients" hint-size="100%,100%"></dc-import></div>
-  <div class="zk-page">
-  <dc-import name="TopBar" hint-size="100%,56px"></dc-import>
+<script type="text/zk-template" id="t-Client"><div class="app">
+  <div class="zk-side"><dc-import name="Sidebar" current="Clients"></dc-import></div>
+  <div class="zk-page"><dc-import name="TopBar"></dc-import>
   <main class="zk-main" style="gap: 24px">
     <div>
-      <p class="xs faint"><a href="clients.html">Clients</a> / ZL-0001</p>
+      <p class="xs faint"><a href="clients.html">Clients</a> / {{c.id}}</p>
       <header class="ph" style="margin-top: 8px">
-        <div>
-          <h1>NORTHGATE HR CONSULTANCY L.L.C</h1>
-          <p class="sub">Mainland · Dubai DET · Northgate Group (5 companies) · <span class="st green">Active</span></p>
-        </div>
-        <div class="row-g">
-          <button class="btn">Log work</button>
-          <button class="btn">Create invoice</button>
-          <button class="btn pri">+ New project</button>
-        </div>
+        <div><h1>{{c.name}}</h1><p class="sub">{{c.sub}}</p></div>
+        <div class="row-g"><button class="btn">Log work</button><button class="btn">Create invoice</button><button class="btn pri">+ New project</button></div>
       </header>
     </div>
-
     <div class="tabs" role="tablist" aria-label="Client sections">
-      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      <sc-for list="{{tabs}}" as="t"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
     </div>
-
-    <sc-if value="{{show.overview}}" hint-placeholder-val="{{true}}">
-      <div class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg><span><strong style="font-weight: 600">Needs a decision.</strong> The renewal with change of name is in progress, and de-registration is also quoted. Which one goes ahead?</span></div>
-    </sc-if>
-
+    <sc-if value="{{decide}}"><div class="note"><span style="flex: 1">Needs a decision: the licence renewal is in progress, and closing the company is also quoted. Which one goes ahead?</span><button class="btn s" onClick="{{seeDeal}}">See the quote</button></div></sc-if>
     <div class="cols">
       <div style="flex: 3 1 460px; display: flex; flex-direction: column; gap: 32px">
-        <sc-if value="{{show.projects}}" hint-placeholder-val="{{true}}">
-          <section>
-            <div class="sec-h"><h2>Projects<span class="n">4</span></h2><button class="btn ghost s">Apply a process</button></div>
-            <ul class="list">
-              <sc-for list="{{projects}}" as="p" hint-placeholder-count="4">
-                <li class="li">
-                  <div class="grow"><div class="t">{{p.name}}</div><div class="m">{{p.meta}}</div></div>
-                  <span class="xs faint num">{{p.tasks}}</span>
-                  <span class="st {{p.tone}}" style="width: 96px">{{p.status}}</span>
-                </li>
-              </sc-for>
-            </ul>
-          </section>
-        </sc-if>
-
-        <sc-if value="{{show.renewals}}" hint-placeholder-val="{{true}}">
-          <section>
-            <div class="sec-h"><h2>Renewals<span class="n">4</span></h2><button class="btn ghost s">+ Add renewal</button></div>
-            <ul class="list">
-              <sc-for list="{{dates}}" as="d" hint-placeholder-count="4">
-                <li class="li"><div class="grow"><div class="t">{{d.item}}</div><div class="m">Expires {{d.date}}</div></div><span class="st {{d.tone}}">{{d.left}}</span></li>
-              </sc-for>
-            </ul>
-          </section>
-        </sc-if>
-
-        <sc-if value="{{show.log}}" hint-placeholder-val="{{true}}">
-          <section>
-            <div class="sec-h"><h2>Work log</h2></div>
-            <div style="display: flex; gap: 8px; margin: 6px 0 4px">
-              <input class="input" aria-label="Add a note" placeholder="What did you do for this client?" style="flex: 1">
-              <button class="btn">Add to log</button>
-            </div>
-            <ul class="list">
-              <sc-for list="{{log}}" as="l" hint-placeholder-count="3">
-                <li class="li"><div class="grow"><div class="t" style="font-weight: 400">{{l.text}}</div><div class="m">{{l.who}}</div></div></li>
-              </sc-for>
-            </ul>
-          </section>
-        </sc-if>
+        <sc-if value="{{show.projects}}"><section>
+          <div class="sec-h"><h2>Projects<span class="n">{{nP}}</span></h2><button class="btn ghost s">Apply a process</button></div>
+          <ul class="list"><sc-for list="{{projects}}" as="p">
+            <li class="li"><button class="grow zk-open" onClick="{{p.show}}"><span class="t">{{p.name}}</span><span class="m">{{p.meta}}</span></button><span class="xs faint num">{{p.tasks}}</span><span class="st {{p.tone}}" style="width: 130px">{{p.status}}</span></li>
+          </sc-for></ul>
+          <sc-if value="{{noP}}"><p class="sm mute">No projects yet.</p></sc-if>
+        </section></sc-if>
+        <sc-if value="{{show.renewals}}"><section>
+          <div class="sec-h"><h2>Renewals<span class="n">{{nR}}</span></h2><button class="btn ghost s">+ Add renewal</button></div>
+          <ul class="list"><sc-for list="{{dates}}" as="d">
+            <li class="li"><div class="grow"><div class="t">{{d.item}}</div><div class="m">Expires {{d.date}}</div></div><span class="st {{d.tone}}">{{d.left}}</span><button class="btn s ghost" onClick="{{d.renew}}" style="margin-right: -10px">Mark renewed</button></li>
+          </sc-for></ul>
+          <sc-if value="{{noR}}"><p class="sm mute">No expiry dates yet. Add one and the reminders are scheduled for you.</p></sc-if>
+        </section></sc-if>
+        <sc-if value="{{show.log}}"><section>
+          <div class="sec-h"><h2>Work log</h2></div>
+          <div style="display: flex; gap: 8px; margin: 6px 0 4px"><input class="input" aria-label="Add a note" placeholder="What did you do for this client?" style="flex: 1; min-width: 0"><button class="btn" data-add-note onClick="{{add}}">Add</button></div>
+          <ul class="list"><sc-for list="{{log}}" as="l"><li class="li"><div class="grow"><div class="t" style="white-space: normal">{{l.text}}</div><div class="m">{{l.who}}</div></div></li></sc-for></ul>
+          <sc-if value="{{noL}}"><p class="sm mute">Nothing logged yet.</p></sc-if>
+        </section></sc-if>
       </div>
-
       <aside style="flex: 2 1 300px; display: flex; flex-direction: column; gap: 16px">
-        <sc-if value="{{show.invoices}}" hint-placeholder-val="{{true}}">
+        <sc-if value="{{show.invoices}}"><section class="card pad">
+          <div class="sec-h"><h2>Invoices</h2><span class="xs faint">From Zoho Books</span></div>
+          <ul class="list"><sc-for list="{{invoices}}" as="i">
+            <li class="li" style="padding: 9px 0"><div class="grow"><div class="t sm">{{i.no}}</div><div class="m">{{i.what}}</div><sc-if value="{{i.open}}"><button class="zk-mini" onClick="{{i.pay}}" aria-label="Mark {{i.no}} paid">Mark paid</button></sc-if></div><div style="text-align: right"><div class="sm num">{{i.amount}}</div><span class="st {{i.tone}}">{{i.status}}</span></div></li>
+          </sc-for></ul>
+          <sc-if value="{{noI}}"><p class="sm mute">No invoices yet.</p></sc-if>
+          <p class="xs mute" style="margin-top: 8px">{{owed}}</p>
+        </section></sc-if>
+        <sc-if value="{{show.overview}}">
           <section class="card pad">
-            <div class="sec-h"><h2>Invoices</h2><span class="xs faint">From Zoho Books</span></div>
-            <ul class="list">
-              <sc-for list="{{invoices}}" as="i" hint-placeholder-count="3">
-                <li class="li" style="padding: 9px 0"><div class="grow"><div class="t sm">{{i.no}}</div><div class="m">{{i.what}}</div></div><div style="text-align: right"><div class="sm num">{{i.amount}}</div><span class="st {{i.tone}}">{{i.status}}</span></div></li>
-              </sc-for>
-            </ul>
-            <p class="xs mute" style="margin-top: 8px">Outstanding AED 7,555 · synced 5 minutes ago</p>
-          </section>
-        </sc-if>
-        <sc-if value="{{show.overview}}" hint-placeholder-val="{{true}}">
-          <section class="card pad">
-            <h2 style="margin-bottom: 12px">Details</h2>
-            <dl class="dl">
-              <dt>Licence no.</dt><dd class="faint">Not added</dd>
-              <dt>Activity</dt><dd>HR consultancy (change pending)</dd>
-              <dt>Account mgr</dt><dd class="faint">Not assigned</dd>
-              <dt>Corporate Tax</dt><dd>First return due 30 Sep 2026 · <span class="red">filed?</span></dd>
-              <dt>VAT</dt><dd class="faint">Not confirmed</dd>
-            </dl>
+            <div class="sec-h" style="margin-bottom: 12px"><h2>Details</h2><button class="zk-mini" onClick="{{edit}}" aria-label="Edit details">Edit</button></div>
+            <dl class="dl"><dt>Licence no.</dt><dd>{{c.licence}}</dd><dt>Activity</dt><dd>{{c.activity}}</dd><dt>Account mgr</dt><dd>{{c.manager}}</dd><dt>Corporate Tax</dt><dd>{{c.tax}}</dd><dt>VAT</dt><dd>{{c.vat}}</dd></dl>
           </section>
           <section class="card pad">
             <h2 style="margin-bottom: 10px">Main contact</h2>
-            <div class="sm" style="font-weight: 500">[Contact name]</div>
-            <div class="xs mute" style="margin-top: 2px">[email] · [phone]</div>
+            <div class="sm">{{c.contact}}</div><div class="xs mute" style="margin-top: 2px; overflow-wrap: anywhere">{{c.reach}}</div>
             <div class="row-g" style="margin-top: 12px"><button class="btn s">Email</button><button class="btn s">WhatsApp</button></div>
           </section>
         </sc-if>
       </aside>
     </div>
-  </main>
-  </div>
+  </main></div>
 </div>
 </script>
-<script>ZK.def("Client", (function () {
-class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { tab: 'Overview' }; }
-  renderVals() {
-    const names = ['Overview', 'Projects', 'Renewals', 'Invoices', 'Work log'];
-    const cur = this.state.tab, all = cur === 'Overview';
-    return {
-      tabs: names.map((label) => ({ label, on: label === cur ? 'true' : 'false', pick: () => this.setState({ tab: label }) })),
-      show: { overview: all, projects: all || cur === 'Projects', renewals: all || cur === 'Renewals', invoices: all || cur === 'Invoices', log: all || cur === 'Work log' },
-      dates: [
-        { item: 'Trade licence', date: '18 Nov 2026', left: 'Overdue 19d', tone: 'red' },
-        { item: 'Ejari', date: '20 Nov 2026', left: 'Overdue 17d', tone: 'red' },
-        { item: 'Establishment card', date: '29 Dec 2026', left: '22 days', tone: 'amber' },
-        { item: 'Corporate Tax return', date: '30 Sep 2026', left: 'Confirm filed', tone: 'grey' }
-      ],
-      projects: [
-        { name: 'Licence renewal + change of activity and name', meta: 'Renewals process · AED 24,360.50', tasks: '0 / 5', status: 'In progress', tone: 'blue' },
-        { name: 'De-registration', meta: 'In Sales as a quote · AED 9,868.50', tasks: '0 / 7', status: 'Quoted', tone: 'amber' },
-        { name: 'Investor visa cancellation', meta: 'Visa cancellation · AED 590', tasks: '4 / 4', status: 'Completed', tone: 'green' },
-        { name: 'Family visa cancellations (4)', meta: 'Visa cancellation', tasks: '4 / 4', status: 'Completed', tone: 'green' }
-      ],
-      invoices: [
-        { no: 'INV-000139', what: 'Licence renewal, first payment', amount: '7,555.00', status: 'Unpaid', tone: 'amber' },
-        { no: 'INV-000121', what: 'Family visa cancellations', amount: '2,360.00', status: 'Paid', tone: 'green' },
-        { no: 'INV-000118', what: 'Investor visa cancellation', amount: '1,180.00', status: 'Paid', tone: 'green' }
-      ],
-      log: [
-        { text: 'Family visa cancellations (4) completed', who: 'Project closed · 4 of 4 tasks' },
-        { text: 'Investor visa cancellation completed', who: 'Project closed · 4 of 4 tasks' },
-        { text: 'Client imported from the ZAKLINK Drive folder', who: 'System · 7 Dec 2026' }
-      ]
-    };
-  }
-}
-
+<script>ZK.def("Client", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script>ZK.mount("Client");</script>
+<script src="store.js?v=mxrqkkzd"></script>
+<script src="live.js?v=mxrqkkzd"></script>
+<script>start("Client");</script>
 </body>
 </html>
