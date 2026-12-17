@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.lad{display:inline-flex;gap:4px;align-items:center}.lad i{width:7px;height:7px;border-radius:50%;background:#EEEBE7}.lad i.p{background:#A9A49C}.lad i.n{background:#E0988F}</style>
-<link rel="stylesheet" href="zk.css?v=mxru8wls">
+<link rel="stylesheet" href="zk.css?v=mxruu10v">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxru8wls"></script>
+<script src="zk.js?v=mxruu10v"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -158,17 +158,17 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
     <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><sc-if value="{{k.over}}"><span class="count">{{k.over}}</span></sc-if></span></a>
   </div>
 
-  <div class="sb-g">
+  <sc-if value="{{adm}}"><div class="sb-g">
     <div class="sb-l">Admin</div>
     <a class="nav {{n.Processes}}" href="processes.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 6h.01M4 12h.01M4 18h.01"></path></svg>Processes</a>
     <a class="nav {{n.Analytics}}" href="analytics.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"></path></svg>Analytics</a>
     <a class="nav {{n.Settings}}" href="settings.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>Settings</a>
-  </div>
+  </div></sc-if>
 
   <div class="zk-demo"><span>Demo · {{day}}</span><button data-demo="next">Next day</button><button data-demo="reset">Start again</button></div>
   <div class="sb-me" style="margin-top: 0">
-    <span class="av">FZ</span>
-    <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500">Firas Zakout<span style="display: block; font-size: 12px; color: #77736C; font-weight: 400">Admin</span></span>
+    <span class="av" style="background: {{me.bg}}">{{me.ini}}</span>
+    <a href="account.html" style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500" aria-label="My account">{{me.name}}<span style="display: block; font-size: 12px; color: #77736C; font-weight: 400">{{role}} · My account</span></a>
     <a href="index.html" aria-label="Sign out" style="color: #77736C; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
   </div>
 </nav>
@@ -225,26 +225,27 @@ return Component; })());</script>
     <sc-for list="{{groups}}" as="g"><section class="bg c-{{g.c}}">
       <h2 class="bg-h"><button onClick="{{g.toggle}}" aria-label="{{g.label}}: show or hide" aria-expanded="{{g.exp}}"><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>{{g.label}}</button><span>{{g.n}}</span></h2>
       <sc-if value="{{g.open}}"><div class="bx"><table class="b">
-        <thead><tr><th style="width: 29%">Item</th><th style="width: 12%">Owner</th><th style="width: 14%">Status</th><th style="width: 13%">Expires</th><th style="width: 18%">Reminders sent</th><th style="width: 14%"><span class="sr">Action</span></th></tr></thead>
+        <thead><tr><th style="width: 27%">Item</th><th style="width: 11%">Owner</th><th style="width: 13%">Status</th><th style="width: 11%">Expires</th><th style="width: 12%">Reminders sent</th><th style="width: 13%">Who is reminded</th><th style="width: 13%"><span class="sr">Action</span></th></tr></thead>
         <tbody><sc-for list="{{g.rows}}" as="r"><tr>
-          <td class="main"><span class="name">{{r.title}}</span><a class="u" href="{{r.href}}">{{r.client}}</a></td>
+          <td class="main"><span class="name">{{r.title}}</span><a class="u" href="{{r.href}}">{{r.who}}{{r.client}}</a></td>
           <td><span class="who"><span class="av" style="background: {{r.o.bg}}">{{r.o.ini}}</span>{{r.o.first}}</span></td>
           <td class="fill"><span class="sc c-{{r.c}}">{{r.due}}</span></td>
           <td class="mid num">{{r.date}}</td>
-          <td class="mid hide-s"><span class="lad" role="img" aria-label="{{r.ladderLabel}}"><sc-for list="{{r.ladder}}" as="s"><i class="{{s}}"></i></sc-for></span><span class="xs mute">{{r.alerts}}</span></td>
-          <td class="mid"><button class="btn s" onClick="{{r.renew}}" aria-label="Mark renewed: {{r.title}}, {{r.client}}">Mark renewed</button></td>
+          <td class="mid hide-s"><span class="lad" role="img" aria-label="{{r.ladderLabel}}"><sc-for list="{{r.ladder}}" as="s"><i class="{{s}}"></i></sc-for></span></td>
+          <td class="mid"><button class="pill {{r.ac}}" onClick="{{r.setAlerts}}" aria-label="Who is reminded: {{r.title}}, {{r.who}}{{r.client}}">{{r.alerts}}</button></td>
+          <td class="mid"><button class="btn s" onClick="{{r.renew}}" aria-label="{{r.btn}}: {{r.title}}, {{r.who}}{{r.client}}">{{r.btn}}</button></td>
         </tr></sc-for></tbody>
       </table></div></sc-if>
     </section></sc-for>
     <sc-if value="{{none}}"><p class="empty">Nothing matches. Clear the search or the person filter.</p></sc-if>
-    <p class="xs faint">Reminder steps: 90, 60, 30, 15 and 5 days before, and on the day. Dark = sent, coral = next. Marking renewed sets the next expiry and its reminders.</p>
+    <p class="xs faint">Reminder steps: 90, 60, 30, 15 and 5 days before, and on the day. Dark = sent, coral = next. Marking renewed sets the next expiry and its reminders. No reminders go out after the expiry date.</p>
   </main></div>
 </div>
 </script>
 <script>ZK.def("Renewals", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxru8wls"></script>
-<script src="live.js?v=mxru8wls"></script>
+<script src="store.js?v=mxruu10v"></script>
+<script src="live.js?v=mxruu10v"></script>
 <script>start("Renewals");</script>
 </body>
 </html>

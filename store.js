@@ -1,11 +1,17 @@
 /* ZAKLINK CRM demo: the data. Everything is made up and saved only in this browser. */
-const KEY = 'zaklink-demo-1';
-const ME = 'Firas Zakout';
+const KEY = 'zaklink-demo-2';
+const OWNER = 'Firas Zakout';
+let ME = OWNER; /* who is looking: changed by "See the CRM as" on My account */
 const DEAL_STAGES = ['New lead', 'Contacted', 'Quote sent', 'Decision', 'Won', 'Lost'];
 const PROJECT_STAGES = ['Not started', 'In progress', 'Waiting on client', 'Waiting on authority', 'Completed'];
 const REMIND = [90, 60, 30, 15, 5, 0];
 const ROLES = ['Account Manager', 'PRO', 'Bookkeeper', 'Admin'];
-const CLIENT_TYPES = ['Mainland', 'Free zone', 'Individual'];
+const CLIENT_TYPES = ['Mainland', 'Free zone', 'Offshore', 'Individual'];
+const AUTHORITIES = ['Dubai DET', 'IFZA', 'ADGM', 'Expo City Dubai', 'RAKEZ', 'DMCC', 'JAFZA Offshore', 'RAK ICC', 'ICP', 'Other'];
+/* Expiry rules: company licence 1 year, Golden Visa 10 years, other visas 2 years, all from the issue date */
+const TERMS = { 'Trade licence': 1, 'Establishment card': 1, 'Ejari': 1, 'Golden Visa': 10, 'Investor visa': 2, 'Employment visa': 2, 'Partner visa': 2, 'Dependant visa': 2, 'Other': 1 };
+const VISAS = ['Golden Visa', 'Investor visa', 'Employment visa', 'Partner visa', 'Dependant visa'];
+const SIGNINS = ['Google', 'Temporary password', 'Invite email'];
 
 /* ---------- Dates: whole days, so nothing shifts with time zones ---------- */
 const Day = {
@@ -17,6 +23,10 @@ const Day = {
   iso(n) { return this.date(n).toISOString().slice(0, 10); },
   parse(s) { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? Math.floor(Date.UTC(+m[1], m[2] - 1, +m[3]) / 864e5) : null; },
   addYears(n, y) { const d = this.date(n); d.setUTCFullYear(d.getUTCFullYear() + y); return Math.floor(d.getTime() / 864e5); },
+  /* Month ends stay month ends: 31 Dec + 9 months = 30 Sep */
+  addMonths(n, m) { const d = this.date(n), y = d.getUTCFullYear(), mo = d.getUTCMonth() + m, last = (a, b) => new Date(Date.UTC(a, b + 1, 0)).getUTCDate(), end = d.getUTCDate() === last(y, d.getUTCMonth()); return Math.floor(Date.UTC(y, mo, end ? last(y, mo) : Math.min(d.getUTCDate(), last(y, mo))) / 864e5); },
+  monthEnd(n) { const d = this.date(n); return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0) / 864e5); },
+  month(n) { const d = this.date(n); return d.getUTCFullYear() * 12 + d.getUTCMonth(); },
   rel(n, t) { return n === t ? 'Today' : n === t + 1 ? 'Tomorrow' : n === t - 1 ? 'Yesterday' : this.fmt(n); }
 };
 const money = (v) => (v || v === 0 ? Number(v).toLocaleString('en-US', Number.isInteger(Number(v)) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '');
@@ -42,17 +52,17 @@ const PROCESSES = [
 ];
 
 function seed(T) {
-  const db = { v: 1, start: T, skip: 0, lastRun: T, seq: 100, inv: 142, clients: [], deals: [], projects: [], tasks: [], renewals: [], invoices: [], log: [], done: [], noteClosed: false, settings: { sender: 'ZAKLINK Corporate Services', email: '', copyAM: true, copyAdmin: true, copyPRO: false }, checklist: {} };
+  const db = { v: 2, as: OWNER, start: T, skip: 0, lastRun: T, seq: 100, inv: 142, clients: [], deals: [], projects: [], tasks: [], renewals: [], invoices: [], quotes: [], vendors: [], people: [], docs: [], sent: [], qt: 60, log: [], done: [], noteClosed: false, settings: { sender: 'ZAKLINK Corporate Services', email: '', copyAM: true, copyAdmin: true, copyPRO: false }, checklist: {} };
   db.team = [
     { name: ME, role: 'Admin', signin: 'Google', status: 'Active' }, { name: 'Layla', role: AM, signin: 'Google', status: 'Active' },
-    { name: 'Imran', role: PRO, signin: 'Email + password', status: 'Active' }, { name: 'Maria', role: BK, signin: 'Email + password', status: 'Active' }];
-  db.processes = PROCESSES.map((p) => ({ name: p[0], steps: p[1].map((s, i) => ({ title: s[0], role: s[1], day: i * 2 })) }));
-  const C = (name, short, group, type, auth, manager, contact, x) => db.clients.push(Object.assign({ id: 'ZL-' + String(db.clients.length + 1).padStart(4, '0'), name, short, group, type, auth, manager, contact, email: short.toLowerCase().replace(/[^a-z0-9]+/g, '') + '@example.com', phone: '+971 50 000 00' + String(db.clients.length + 10), licence: '', activity: '', tax: '', vat: '', alerts: true }, x || {}));
-  C('NORTHGATE HR CONSULTANCY L.L.C', 'Northgate HR Consultancy', 'Northgate Group', 'Mainland', 'Dubai DET', ME, 'Adam Reid', { activity: 'HR consultancy (change pending)', tax: 'First return due 30 Sep 2026, confirm filed' });
+    { name: 'Imran', role: PRO, signin: 'Temporary password', status: 'Active' }, { name: 'Maria', role: BK, signin: 'Temporary password', status: 'Active' }];
+  db.processes = PROCESSES.map((p) => ({ name: p[0], service: p[0], def: true, steps: p[1].map((s, i) => ({ title: s[0], role: s[1], day: i * 2 })) }));
+  const C = (name, short, group, type, auth, manager, contact, x) => db.clients.push(Object.assign({ id: 'ZL-' + String(db.clients.length + 1).padStart(4, '0'), name, short, group, type, auth, manager, contact, email: short.toLowerCase().replace(/[^a-z0-9]+/g, '') + '@example.com', phone: '+971 50 000 00' + String(db.clients.length + 10), licence: '', activity: '', tx: {} }, x || {}));
+  C('NORTHGATE HR CONSULTANCY L.L.C', 'Northgate HR Consultancy', 'Northgate Group', 'Mainland', 'Dubai DET', ME, 'Adam Reid', { activity: 'HR consultancy (change pending)' });
   C('MERIDIAN MANAGEMENT SERVICES - FZCO', 'Meridian Management', 'Northgate Group', 'Free zone', 'IFZA', 'Layla', 'Emma Thornton', { activity: 'Management services' });
-  C('NG HOLDINGS SPV LTD', 'NG Holdings SPV Ltd', 'Northgate Group', 'Free zone', 'ADGM', ME, 'Adam Reid', { alerts: false, activity: 'Holding company' });
-  C('HARBOUR LANE 2 SPV LTD', 'Harbour Lane 2 SPV Ltd', 'Northgate Group', 'Free zone', 'ADGM', ME, 'Adam Reid', { alerts: false, activity: 'Holding company' });
-  C('NG LIFTWORKS HOLDINGS LTD', 'NG Liftworks Holdings Ltd', 'Northgate Group', 'Free zone', 'ADGM', ME, 'Adam Reid', { alerts: false, activity: 'Holding company' });
+  C('NG HOLDINGS SPV LTD', 'NG Holdings SPV Ltd', 'Northgate Group', 'Free zone', 'ADGM', ME, 'Adam Reid', { activity: 'Holding company' });
+  C('HARBOUR LANE 2 SPV LTD', 'Harbour Lane 2 SPV Ltd', 'Northgate Group', 'Free zone', 'ADGM', ME, 'Adam Reid', { activity: 'Holding company' });
+  C('NG LIFTWORKS HOLDINGS LTD', 'NG Liftworks Holdings Ltd', 'Northgate Group', 'Free zone', 'ADGM', ME, 'Adam Reid', { activity: 'Holding company' });
   C('Brightline Marketing L.L.C S.O.C', 'Brightline Marketing', '', 'Mainland', 'Dubai DET', ME, 'Nikos Vale', { activity: 'Marketing management' });
   C('SANDCREST FZ L.L.C', 'Sandcrest FZ', '', 'Free zone', 'Expo City Dubai', ME, 'James Porter', {});
   C('ORBITAL TECH FZ L.L.C', 'Orbital Tech FZ L.L.C', 'Internal', 'Free zone', 'Expo City Dubai', ME, ME, { activity: 'Software' });
@@ -75,30 +85,47 @@ function seed(T) {
   D('Brightline Marketing', 'Establishment card + investor visa', 4, 4895, 'Existing client', 'Won', -5, ME, 'ZL-0006');
   D('Haddad Family', 'Dependant Golden Visas', 4, 14305, 'Referral', 'Won', -9, 'Layla', 'ZL-0009');
 
-  const P = (clientId, title, process, stage, done, cost, due) => {
-    const c = db.clients.find((x) => x.id === clientId), p = { id: 'P' + (db.projects.length + 1), clientId, title, process, stage, cost, started: T + due - done * 2 };
+  const P = (clientId, title, process, stage, done, fee, due, cost) => {
+    const c = db.clients.find((x) => x.id === clientId), p = { id: 'P' + (db.projects.length + 1), clientId, title, process, stage, fee, started: T + due - done * 2 };
     db.projects.push(p);
+    if (cost) db.vendors.push({ id: 'V' + (db.vendors.length + 1), projectId: p.id, vendor: 'Sample Vendor LLC', amount: cost, ok: true });
     db.processes.find((x) => x.name === process).steps.forEach((s, i) => db.tasks.push({ id: 'T' + (++db.seq), projectId: p.id, clientId, title: s.title, role: s.role, who: s.role === AM ? c.manager : s.role === PRO ? 'Imran' : 'Maria', order: i, due: T + due + (i - done) * 2, done: i < done, doneOn: i < done ? T + due + (i - done) * 2 : null }));
   };
-  P('ZL-0001', 'Licence renewal + change of activity and name', 'Renewals', 1, 0, 24360.5, -3);
-  P('ZL-0006', 'Establishment card + investor visa (fast-track)', 'Visa Processing', 1, 2, 4895, 2);
-  P('ZL-0009', 'Dependant Golden Visas: Lina, Maya, Zara', 'Golden Visa', 1, 2, 14305, 0);
-  P('ZL-0002', 'Employee visas: Daniel and Emma Thornton', 'Visa Processing', 2, 0, 17820.5, 3);
+  P('ZL-0001', 'Licence renewal + change of activity and name', 'Renewals', 1, 0, 29500, -3, 24360.5);
+  P('ZL-0006', 'Establishment card + investor visa (fast-track)', 'Visa Processing', 1, 2, 4895, 2, 3600);
+  P('ZL-0009', 'Dependant Golden Visas: Lina, Maya, Zara', 'Golden Visa', 1, 2, 14305, 0, 11200);
+  P('ZL-0002', 'Employee visas: Daniel and Emma Thornton', 'Visa Processing', 2, 0, 17820.5, 3, 14100);
   P('ZL-0007', 'Investor visa: James Porter', 'Visa Processing', 2, 0, 0, -1);
-  P('ZL-0010', 'Golden Visa: property investor', 'Golden Visa', 4, 8, 11328, -20);
-  P('ZL-0006', 'Mainland formation: marketing management', 'Mainland Formation', 4, 9, 16550, -60);
-  P('ZL-0002', 'Licence upgrade to 3 visas', 'Licence Amendment', 4, 5, 18279, -40);
-  P('ZL-0001', 'Investor visa cancellation', 'Visa Cancellation', 4, 4, 590, -30);
+  P('ZL-0010', 'Golden Visa: property investor', 'Golden Visa', 4, 8, 11328, -20, 9000);
+  P('ZL-0006', 'Mainland formation: marketing management', 'Mainland Formation', 4, 9, 16550, -60, 13200);
+  P('ZL-0002', 'Licence upgrade to 3 visas', 'Licence Amendment', 4, 5, 18279, -40, 14800);
+  P('ZL-0001', 'Investor visa cancellation', 'Visa Cancellation', 4, 4, 1180, -30, 590);
   const K = (clientId, title, role, who, due) => db.tasks.push({ id: 'T' + (++db.seq), projectId: '', clientId, title, role, who, order: 0, due: T + due, done: false, doneOn: null });
   K('ZL-0006', 'Get the signed office lease', AM, ME, 0);
   K('ZL-0001', 'Agree: renew the licence or close the company', AM, ME, 2);
   K('ZL-0009', 'Confirm the family\'s visa expiry dates', AM, ME, 9);
   K('ZL-0001', 'Check the Corporate Tax return was filed', BK, 'Maria', 9);
 
-  const R = (clientId, item, due, years) => db.renewals.push({ id: 'R' + (db.renewals.length + 1), clientId, item, expires: T + due, years });
+  const R = (clientId, item, due, years) => db.renewals.push({ id: 'R' + (db.renewals.length + 1), clientId, item, expires: T + due, years, alerts: !/ADGM/.test(item) });
   R('ZL-0001', 'Trade licence', -19, 1); R('ZL-0001', 'Ejari', -17, 1); R('ZL-0001', 'Establishment card', 22, 1);
   R('ZL-0003', 'Trade licence (ADGM)', 64, 1); R('ZL-0004', 'Trade licence (ADGM)', 71, 1); R('ZL-0002', 'Trade licence', 149, 1); R('ZL-0005', 'Trade licence (ADGM)', 196, 1);
-  R('ZL-0006', 'Trade licence', 303, 1); R('ZL-0008', 'Trade licence', 331, 1); R('ZL-0007', 'Trade licence', 332, 1); R('ZL-0010', 'Golden Visa + Emirates ID', 3599, 10);
+  R('ZL-0006', 'Trade licence', 303, 1); R('ZL-0008', 'Trade licence', 331, 1); R('ZL-0007', 'Trade licence', 332, 1); 
+  /* People: contacts, visas and Emirates IDs. Each visa date is also a renewal. */
+  const H = (clientId, name, rel, visa, left, eid) => {
+    const p = { id: 'H' + (db.people.length + 1), clientId, name, rel, visa, issued: null, eid: eid || '', email: name.toLowerCase().replace(/[^a-z]+/g, '.') + '@example.com', phone: '' };
+    db.people.push(p);
+    if (left != null) { p.issued = Day.addYears(T + left + 1, -TERMS[visa]); db.renewals.push({ id: 'R' + (db.renewals.length + 1), clientId, personId: p.id, item: visa + ' + Emirates ID', expires: T + left, years: TERMS[visa], alerts: true }); }
+  };
+  H('ZL-0010', 'Karim Nassar', 'Investor', 'Golden Visa', 3599, '784-0000-0000001-0'); H('ZL-0002', 'Adam Reid', 'Employee', 'Employment visa', 642, '784-0000-0000002-0');
+  H('ZL-0001', 'Adam Reid', 'Owner', '', null); H('ZL-0002', 'Daniel Thornton', 'Employee', 'Employment visa', null); H('ZL-0002', 'Emma Thornton', 'Employee', 'Employment visa', null);
+  H('ZL-0006', 'Nikos Vale', 'Owner', 'Investor visa', null); H('ZL-0007', 'James Porter', 'Owner', 'Investor visa', null);
+  H('ZL-0009', 'Lina Haddad', 'Dependant', 'Golden Visa', null); H('ZL-0009', 'Maya Haddad', 'Dependant', 'Golden Visa', null); H('ZL-0009', 'Zara Haddad', 'Dependant', 'Golden Visa', null);
+
+  /* Tax: the next Corporate Tax and VAT deadlines are kept as renewals */
+  const X = (clientId, tx) => { const c = db.clients.find((x) => x.id === clientId); c.tx = tx; taxDates(db, c); };
+  const y = Day.date(T).getUTCFullYear(), yEnd = Math.floor(Date.UTC(y, 11, 31) / 864e5), qEnd = Day.monthEnd(Day.addMonths(Math.floor(Date.UTC(y, Math.floor(Day.date(T).getUTCMonth() / 3) * 3 + 2, 1) / 864e5), 0));
+  X('ZL-0002', { inc: T - 220, fyEnd: yEnd, ct: 'Yes', ctn: 'Sample-CT-0001', vat: 'Yes', vatn: 'Sample-VAT-0001', vatEnd: qEnd });
+  X('ZL-0008', { inc: T - 34, fyEnd: firstYearEnd(T - 34, 11), ct: 'Yes', ctn: 'Sample-CT-0002', vat: 'No', vatn: '', vatEnd: null });
 
   const I = (no, clientId, what, amount, day, paid, projectId) => db.invoices.push({ id: 'INV-' + String(no).padStart(6, '0'), clientId, projectId: projectId || '', what, amount, day: T + day, paid });
   I(118, 'ZL-0001', 'Investor visa cancellation', 1180, -30, true); I(121, 'ZL-0001', 'Family visa cancellations', 2360, -26, true);
@@ -106,12 +133,34 @@ function seed(T) {
   I(139, 'ZL-0001', 'Licence renewal, first payment', 7555, -1, false, 'P1'); I(141, 'ZL-0009', 'Dependant Golden Visas', 14305, -9, true);
   I(142, 'ZL-0006', 'Establishment card + investor visa', 4895, -5, false, 'P2');
 
-  const L = (clientId, text, who, day) => db.log.push({ clientId, text, who, day: T + day });
+  const V = (d) => db.quotes.push({ id: 'QT-' + String(++db.qt).padStart(6, '0'), clientId: d.clientId, dealId: d.id, projectId: '', what: d.service, amount: d.value, day: T - 6, status: d.stage === 4 ? 'Accepted' : 'Sent' });
+  db.deals.filter((d) => d.value).forEach(V);
+  const F = (clientId, name, kind, day) => db.docs.push({ id: 'F' + (db.docs.length + 1), clientId, name, kind, who: 'Layla', day: T + day });
+  F('ZL-0001', 'Trade licence.pdf', 'Trade licence', -340); F('ZL-0001', 'Ejari.pdf', 'Ejari', -340); F('ZL-0006', 'Trade licence.pdf', 'Trade licence', -60); F('ZL-0010', 'Emirates ID.pdf', 'Emirates ID', -22); F('ZL-0010', 'Title deed.pdf', 'Title deed', -50);
+  /* Reminders that already went out before the demo starts */
+  db.renewals.forEach((r) => REMIND.forEach((s) => { if (r.expires - s <= T) db.sent.push(sentRow(r, db.clients.find((c) => c.id === r.clientId), s, r.expires - s)); }));
+  const L = (clientId, text, who, day) => db.log.push({ clientId, text, who, day: T + day, k: /^Deal won/.test(text) ? 'change' : 'work' });
   L('ZL-0001', 'Family visa cancellations (4) completed', 'Imran', -24); L('ZL-0001', 'Investor visa cancellation completed', 'Imran', -30);
   L('ZL-0006', 'Deal won: Establishment card + investor visa', ME, -5); L('ZL-0009', 'Deal won: Dependant Golden Visas', 'Layla', -9);
   L('ZL-0010', 'Golden Visa issued', 'Imran', -22); L('ZL-0002', 'Licence upgraded to 3 visas', 'Imran', -40);
   return db;
 }
+
+/* ---------- Rules ---------- */
+/* First financial year end: the first year-end month at least 6 months after the company was set up (6 to 18 months) */
+function firstYearEnd(inc, month) { let n = Day.monthEnd(Day.addMonths(inc, 6)); while (Day.date(n).getUTCMonth() !== month) n = Day.monthEnd(Day.addMonths(n, 1)); return n; }
+/* Corporate Tax return: 9 months after the year end. VAT return: 28 days after the period end. */
+function taxDates(db, c) {
+  const t = c.tx || {}, set = (kind, item, expires, alerts) => {
+    let r = db.renewals.find((x) => x.clientId === c.id && x.kind === kind);
+    if (expires == null) { db.renewals = db.renewals.filter((x) => x !== r); return; }
+    if (!r) { r = { id: 'R' + kind + c.id, clientId: c.id, kind, item, years: 0 }; db.renewals.push(r); }
+    r.expires = expires; r.alerts = alerts;
+  };
+  set('ct', 'Corporate Tax return', t.ct !== 'No' && t.fyEnd ? Day.addMonths(t.fyEnd, 9) : null, t.ct === 'Yes');
+  set('vat', 'VAT return', t.vat === 'Yes' && t.vatEnd ? t.vatEnd + 28 : null, true);
+}
+const sentRow = (r, c, s, day) => ({ day, clientId: c.id, what: r.item + (s ? ', ' + s + ' days before ' + (r.kind ? 'the deadline' : 'expiry') : ', on the day'), to: r.alerts ? (c.contact || c.short) + ' and the team' : 'Team only', how: 'Email', status: 'Sent' });
 
 /* ---------- Store: load, save, undo ---------- */
 const S = {
@@ -121,50 +170,95 @@ const S = {
   load() {
     let d = null;
     try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* storage blocked: the demo still works for this page */ }
-    this.db = d && d.v === 1 ? d : seed(this.real());
+    this.db = d && d.v === 2 ? d : seed(this.real());
+    ME = this.db.as || OWNER;
     const n = this.catchUp();
     this.save();
     return n;
   },
-  save() { try { localStorage.setItem(KEY, JSON.stringify(this.db)); } catch (e) { /* see load */ } },
+  save() { ME = this.db.as || OWNER; try { localStorage.setItem(KEY, JSON.stringify(this.db)); } catch (e) { /* see load */ } },
   reset() { this.db = seed(this.real()); this._undo = null; this.save(); },
   act(fn) { const before = JSON.stringify(this.db); const r = fn(this.db); this._undo = before; this.save(); return r; },
   undo() { if (!this._undo) return; this.db = JSON.parse(this._undo); this._undo = null; this.save(); },
   id(p) { return p + (++this.db.seq); },
 
+  /* Admins see everything. Staff see only clients they manage or have a task for. */
+  get admin() { const m = this.db.team.find((x) => x.name === ME); return !m || m.role === 'Admin'; },
+  get v() {
+    const d = this.db; if (this._all || this.admin) return d;
+    const mine = new Set(d.clients.filter((c) => c.manager === ME).map((c) => c.id).concat(d.tasks.filter((t) => t.who === ME && !t.done).map((t) => t.clientId)));
+    const f = (l) => l.filter((x) => mine.has(x.clientId));
+    return Object.assign({}, d, { clients: d.clients.filter((c) => mine.has(c.id)), deals: d.deals.filter((x) => x.owner === ME || mine.has(x.clientId)), projects: f(d.projects), tasks: f(d.tasks), renewals: f(d.renewals), invoices: f(d.invoices), quotes: f(d.quotes), people: f(d.people), docs: f(d.docs), sent: f(d.sent), log: f(d.log) });
+  },
   client(id) { return this.db.clients.find((c) => c.id === id); },
   deal(id) { return this.db.deals.find((d) => d.id === id); },
   project(id) { return this.db.projects.find((p) => p.id === id); },
   cname(id) { const c = this.client(id); return c ? c.short : ''; },
-  log(clientId, text, who) { this.db.log.push({ clientId, text, who: who || ME, day: this.today }); },
+  /* k: work = what was done for the client, change = who changed what */
+  log(clientId, text, who, k) { this.db.log.push({ clientId, text, who: who || ME, day: this.today, k: k || 'work' }); },
+  changed(clientId, text, who) { this.log(clientId, text, who, 'change'); },
+  cost(pid) { return this.db.vendors.filter((x) => x.projectId === pid && x.ok).reduce((a, x) => a + x.amount, 0); },
   steps(pid) { return this.db.tasks.filter((t) => t.projectId === pid).sort((a, b) => a.order - b.order); },
   /* Only the next step of each project is shown, so lists stay short. */
   openTasks() {
-    const next = {};
-    this.db.projects.filter((p) => p.stage < 4).forEach((p) => { const t = this.steps(p.id).find((x) => !x.done); if (t) next[t.id] = 1; });
-    return this.db.tasks.filter((t) => !t.done && (!t.projectId || next[t.id])).sort((a, b) => a.due - b.due);
+    const next = {}, d = this.v;
+    d.projects.filter((p) => p.stage < 4).forEach((p) => { const t = this.steps(p.id).find((x) => !x.done); if (t) next[t.id] = 1; });
+    return d.tasks.filter((t) => !t.done && (!t.projectId || next[t.id])).sort((a, b) => a.due - b.due);
   },
-  openDeals() { return this.db.deals.filter((d) => d.stage < 4); },
-  quoted() { return this.db.deals.filter((d) => d.stage === 2 || d.stage === 3).reduce((a, d) => a + d.value, 0); },
-  unpaid(cid) { return this.db.invoices.filter((i) => !i.paid && (!cid || i.clientId === cid)).reduce((a, i) => a + i.amount, 0); },
-  overdue() { return this.db.renewals.filter((r) => r.expires < this.today); },
+  openDeals() { return this.v.deals.filter((d) => d.stage < 4); },
+  quoted() { return this.v.deals.filter((d) => d.stage === 2 || d.stage === 3).reduce((a, d) => a + d.value, 0); },
+  unpaid(cid) { return this.v.invoices.filter((i) => !i.paid && (!cid || i.clientId === cid)).reduce((a, i) => a + i.amount, 0); },
+  overdue() { return this.v.renewals.filter((r) => r.expires < this.today); },
   late() { return this.openTasks().filter((t) => t.due < this.today); },
   roleWho(role, client) { if (role === AM && client && client.manager) return client.manager; const m = this.db.team.find((x) => x.role === role); return m ? m.name : ME; },
 
   addClient(o) {
     const top = this.db.clients.reduce((a, c) => Math.max(a, +c.id.slice(3)), 0);
-    const c = Object.assign({ id: 'ZL-' + String(top + 1).padStart(4, '0'), short: o.name, group: '', type: 'Mainland', auth: '', manager: ME, contact: '', email: '', phone: '', licence: '', activity: '', tax: '', vat: '', alerts: true }, o);
-    this.db.clients.push(c); this.log(c.id, 'Client added'); return c;
+    const c = Object.assign({ id: 'ZL-' + String(top + 1).padStart(4, '0'), short: o.name, group: '', type: 'Mainland', auth: '', manager: ME, contact: '', email: '', phone: '', licence: '', activity: '', tx: {} }, o);
+    this.db.clients.push(c); this.changed(c.id, 'Client added'); return c;
   },
-  addProject(clientId, title, process, cost, start) {
-    const c = this.client(clientId), pr = this.db.processes.find((x) => x.name === process), p = { id: this.id('P'), clientId, title, process, stage: 0, cost: cost || 0, started: start, fresh: true };
-    this.db.projects.push(p);
-    pr.steps.forEach((s, i) => this.db.tasks.push({ id: this.id('T'), projectId: p.id, clientId, title: s.title, role: s.role, who: this.roleWho(s.role, c), order: i, due: start + s.day, done: false, doneOn: null }));
-    this.log(clientId, 'Project started: ' + title); return p;
+  /* who: { role: person } chosen for this project; otherwise the client's account manager or the first person with that role */
+  addSteps(p, process, start, who) {
+    const c = this.client(p.clientId), pr = this.db.processes.find((x) => x.name === process), from = this.steps(p.id).length;
+    pr.steps.forEach((s, i) => this.db.tasks.push({ id: this.id('T'), projectId: p.id, clientId: p.clientId, title: s.title, role: s.role, who: (who && who[s.role]) || this.roleWho(s.role, c), order: from + i, due: start + s.day, done: false, doneOn: null }));
+    return pr.steps.length;
+  },
+  addProject(clientId, title, process, fee, start, who) {
+    const p = { id: this.id('P'), clientId, title, process, stage: 0, fee: fee || 0, started: start, fresh: true };
+    this.db.projects.push(p); this.addSteps(p, process, start, who); this.changed(clientId, 'Project started: ' + title); return p;
+  },
+  applyProcess(ids, process, start, who) {
+    ids.forEach((id) => { const p = this.project(id); this.addSteps(p, process, start, who); if (p.stage === 4) p.stage = 1; this.changed(p.clientId, process + ' process added to ' + p.title); });
+  },
+  defaultFor(service) { const l = this.db.processes; return (l.find((p) => p.service === service && p.def) || l.find((p) => p.service === service) || l[0]).name; },
+  addQuote(clientId, what, amount, o) {
+    const q = Object.assign({ id: 'QT-' + String(++this.db.qt).padStart(6, '0'), clientId: clientId || '', dealId: '', projectId: '', what, amount, day: this.today, status: 'Sent' }, o);
+    this.db.quotes.push(q); if (clientId) this.changed(clientId, 'Quote ' + q.id + ' created, AED ' + money(amount)); return q;
+  },
+  quoteOf(dealId) { return this.db.quotes.filter((q) => q.dealId === dealId).pop(); },
+  savePerson(id, v) {
+    const db = this.db; let p = db.people.find((x) => x.id === id);
+    if (!p) { p = { id: this.id('H') }; db.people.push(p); }
+    Object.assign(p, v);
+    let r = db.renewals.find((x) => x.personId === p.id);
+    if (p.visa && p.issued != null) {
+      if (!r) { r = { id: this.id('R'), clientId: p.clientId, personId: p.id, alerts: true }; db.renewals.push(r); }
+      r.item = p.visa + ' + Emirates ID'; r.years = TERMS[p.visa]; r.expires = Day.addYears(p.issued, r.years) - 1;
+    } else if (r) db.renewals = db.renewals.filter((x) => x !== r);
+    this.changed(p.clientId, p.name + (id ? ' updated' : ' added') + ' in People and visas'); return p;
+  },
+  saveTax(id, v) { const c = this.client(id); c.tx = v; if (!v.fyEnd && v.inc) v.fyEnd = firstYearEnd(v.inc, 11); taxDates(this.db, c); this.changed(id, 'Tax details updated'); return c; },
+  /* Marking a renewal done creates the next one */
+  renew(id) {
+    const db = this.db, r = db.renewals.find((x) => x.id === id), c = this.client(r.clientId);
+    if (r.kind === 'ct') { c.tx.fyEnd = Day.addMonths(c.tx.fyEnd, 12); taxDates(db, c); }
+    else if (r.kind === 'vat') { c.tx.vatEnd = Day.addMonths(c.tx.vatEnd, 3); taxDates(db, c); }
+    else { do { r.expires = Day.addYears(r.expires, r.years); } while (r.expires < this.today); const p = r.personId && db.people.find((x) => x.id === r.personId); if (p) p.issued = Day.addYears(r.expires + 1, -r.years); }
+    this.changed(c.id, r.item + (r.kind ? ' filed, next one due ' : ' renewed until ') + Day.fmt(r.expires, true)); return r;
   },
   addInvoice(clientId, what, amount, projectId) {
     const i = { id: 'INV-' + String(++this.db.inv).padStart(6, '0'), clientId, projectId: projectId || '', what, amount, day: this.today, paid: false, fresh: true };
-    this.db.invoices.push(i); this.log(clientId, 'Invoice ' + i.id + ' created, AED ' + money(amount)); return i;
+    this.db.invoices.push(i); this.changed(clientId, 'Invoice ' + i.id + ' created, AED ' + money(amount)); return i;
   },
   /* Returns a short sentence about what happens next. */
   finish(id) {
@@ -172,7 +266,7 @@ const S = {
     t.done = true; t.doneOn = this.today; this.log(t.clientId, 'Done: ' + t.title, t.who);
     const p = t.projectId && this.project(t.projectId); if (!p) return 'Task done.';
     const next = this.steps(p.id).find((x) => !x.done);
-    if (!next) { p.stage = 4; this.log(p.clientId, 'Project completed: ' + p.title); return 'Last step done. The project is now completed.'; }
+    if (!next) { p.stage = 4; this.changed(p.clientId, 'Project completed: ' + p.title); return 'Last step done. The project is now completed.'; }
     if (p.stage === 0) p.stage = 1;
     if (next.due <= this.today) next.due = this.today + 2;
     return 'Done. Next step: ' + next.title + ' (' + next.who + ').';
@@ -187,8 +281,8 @@ const S = {
     const d = this.deal(dealId);
     const c = d.clientId ? this.client(d.clientId) : this.addClient({ name: d.name, type: o.type, auth: o.type === 'Individual' ? 'ICP' : o.type === 'Mainland' ? 'Dubai DET' : '', manager: d.owner, contact: d.name, email: d.email, phone: d.phone });
     d.clientId = c.id; d.stage = 4; d.wonOn = this.today; d.value = o.value; d.step = 'Won'; d.log.push({ day: this.today, text: 'Won' });
-    this.log(c.id, 'Deal won: ' + d.service, d.owner);
-    const p = this.addProject(c.id, d.service, o.process, o.value, this.today);
+    this.changed(c.id, 'Deal won: ' + d.service, d.owner); this.db.quotes.forEach((q) => { if (q.dealId === d.id) { q.clientId = c.id; q.status = 'Accepted'; } });
+    const p = this.addProject(c.id, d.service, o.process, o.value, this.today, o.who);
     const i = o.value > 0 ? this.addInvoice(c.id, d.service, o.value, p.id) : null;
     return { c, p, i };
   },
@@ -196,12 +290,12 @@ const S = {
     const d = this.deal(id); d.stage = stage; d.log.push({ day: this.today, text: 'Moved to ' + DEAL_STAGES[stage] });
     const next = { 1: ['Send information', 2], 2: d.value ? ['Follow up', 3] : ['Price the quote', 1], 3: ['Get the decision', 3] }[stage];
     if (next) { d.step = next[0]; d.due = this.today + next[1]; }
-    if (stage === 5) d.step = 'Lost';
+    if (stage === 5) { d.step = 'Lost'; this.db.quotes.forEach((q) => { if (q.dealId === id) q.status = 'Declined'; }); }
   },
   moveProject(id, stage) {
     const p = this.project(id); p.stage = stage;
     if (stage === 4) this.steps(id).forEach((t) => { if (!t.done) { t.done = true; t.doneOn = this.today; } });
-    this.log(p.clientId, p.title + ': ' + PROJECT_STAGES[stage]);
+    this.changed(p.clientId, p.title + ': ' + PROJECT_STAGES[stage]);
   },
 
   /* ---------- What the CRM does on its own ---------- */
@@ -211,21 +305,22 @@ const S = {
       const left = r.expires - day, c = this.client(r.clientId);
       if (!REMIND.includes(left) || !c) return;
       const when = left ? left + '-day reminder' : 'Expiry-day reminder';
-      out.push({ kind: 'Reminder', day, clientId: c.id, what: when + (c.alerts ? ' to ' + c.short : ' to your team about ' + c.short) + ': ' + low(r.item) + ' expires ' + Day.fmt(r.expires, true) });
+      out.push({ kind: 'Reminder', day, clientId: c.id, sent: sentRow(r, c, left, day), what: when + (r.alerts ? ' to ' + c.short : ' to your team about ' + c.short) + ': ' + low(r.item) + ' expires ' + Day.fmt(r.expires, true) });
     });
-    db.deals.forEach((d) => { if (d.stage === 2 && d.step === 'Follow up' && d.due === day) out.push({ kind: 'Email', day, dealId: d.id, clientId: d.clientId, what: 'Follow-up to ' + d.name + ' about the quote: ' + d.service }); });
-    db.invoices.forEach((i) => { const age = day - i.day; if (!i.paid && age > 0 && age % 7 === 0) out.push({ kind: 'Zoho Books', day, clientId: i.clientId, what: 'Payment reminder for ' + i.id + ' to ' + this.cname(i.clientId) + ', AED ' + money(i.amount) }); });
-    this.openTasks().forEach((t) => { if (t.due === day - 1) out.push({ kind: 'Nudge', day, clientId: t.clientId, what: t.who + ' is told a task is now late: ' + t.title + ', ' + this.cname(t.clientId) }); });
+    db.deals.forEach((d) => { if (d.stage === 2 && d.step === 'Follow up' && d.due === day) out.push({ kind: 'Email', day, sent: { day, clientId: d.clientId, what: 'Quote follow-up: ' + d.service, to: d.name, how: 'Email', status: 'Sent' }, dealId: d.id, clientId: d.clientId, what: 'Follow-up to ' + d.name + ' about the quote: ' + d.service }); });
+    db.invoices.forEach((i) => { const age = day - i.day; if (!i.paid && age > 0 && age % 7 === 0) out.push({ kind: 'Zoho Books', day, sent: { day, clientId: i.clientId, what: 'Payment reminder for ' + i.id, to: this.cname(i.clientId), how: 'Zoho Books', status: 'Sent' }, clientId: i.clientId, what: 'Payment reminder for ' + i.id + ' to ' + this.cname(i.clientId) + ', AED ' + money(i.amount) }); });
+    this._all = true; const open = this.openTasks(); this._all = false;
+    open.forEach((t) => { if (t.due === day - 1) out.push({ kind: 'Nudge', day, clientId: t.clientId, what: t.who + ' is told a task is now late: ' + t.title + ', ' + this.cname(t.clientId) }); });
     return out;
   },
-  upcoming(days) { let out = []; for (let i = 1; i <= days; i++) out = out.concat(this.jobs(this.today + i).filter((j) => j.kind !== 'Nudge')); return out; },
+  upcoming(days) { let out = []; for (let i = 1; i <= days; i++) out = out.concat(this.jobs(this.today + i).filter((j) => j.kind !== 'Nudge')); const seen = new Set(this.v.clients.map((c) => c.id)); return this.admin ? out : out.filter((j) => seen.has(j.clientId)); },
   catchUp() {
     const made = [];
     if (this.today - this.db.lastRun > 60) this.db.lastRun = this.today - 60;
     for (let day = this.db.lastRun + 1; day <= this.today; day++) {
       this.jobs(day).forEach((j) => {
         made.push(j); this.db.done.unshift(j);
-        if (j.clientId && j.kind !== 'Nudge') this.db.log.push({ clientId: j.clientId, text: j.what, who: 'Automatic', day });
+        if (j.clientId && j.sent) this.db.sent.push(j.sent);
         if (j.dealId) { const d = this.deal(j.dealId); d.log.push({ day, text: 'Follow-up email sent' }); d.step = 'Call, no reply yet'; d.due = day + 2; }
       });
       this.db.lastRun = day;

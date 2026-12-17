@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.steps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}.steps li{display:flex;align-items:center;gap:8px;font-size:13px;color:#77736C;padding-right:14px}.steps b{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;background:#F6F5F3;color:#6F6C67}.steps li.done{color:#5C5955}.steps li.done b{background:#F3F1EE;color:#5C5955}.steps li.cur{color:#3A3A40;font-weight:500}.steps li.cur b{background:#FBEFEC;color:#A63D33}</style>
-<link rel="stylesheet" href="zk.css?v=mxru8wls">
+<link rel="stylesheet" href="zk.css?v=mxruu10v">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxru8wls"></script>
+<script src="zk.js?v=mxruu10v"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -158,17 +158,17 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
     <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><sc-if value="{{k.over}}"><span class="count">{{k.over}}</span></sc-if></span></a>
   </div>
 
-  <div class="sb-g">
+  <sc-if value="{{adm}}"><div class="sb-g">
     <div class="sb-l">Admin</div>
     <a class="nav {{n.Processes}}" href="processes.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 6h.01M4 12h.01M4 18h.01"></path></svg>Processes</a>
     <a class="nav {{n.Analytics}}" href="analytics.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"></path></svg>Analytics</a>
     <a class="nav {{n.Settings}}" href="settings.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>Settings</a>
-  </div>
+  </div></sc-if>
 
   <div class="zk-demo"><span>Demo · {{day}}</span><button data-demo="next">Next day</button><button data-demo="reset">Start again</button></div>
   <div class="sb-me" style="margin-top: 0">
-    <span class="av">FZ</span>
-    <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500">Firas Zakout<span style="display: block; font-size: 12px; color: #77736C; font-weight: 400">Admin</span></span>
+    <span class="av" style="background: {{me.bg}}">{{me.ini}}</span>
+    <a href="account.html" style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500" aria-label="My account">{{me.name}}<span style="display: block; font-size: 12px; color: #77736C; font-weight: 400">{{role}} · My account</span></a>
     <a href="index.html" aria-label="Sign out" style="color: #77736C; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
   </div>
 </nav>
@@ -282,8 +282,8 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script src="store.js?v=mxru8wls"></script>
-<script src="live.js?v=mxru8wls"></script>
+<script src="store.js?v=mxruu10v"></script>
+<script src="live.js?v=mxruu10v"></script>
 <script>start("Import");</script>
 </body>
 </html>

@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}.chart > div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}.chart b{display:block;width:100%;max-width:28px;border-radius:3px 3px 0 0;background:#E4DFD8}.chart b.cur{background:#E0988F}.chart span{font-size:11px;color:#77736C}.hb{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:12px;font-size:13px;padding:6px 0}</style>
-<link rel="stylesheet" href="zk.css?v=mxru8wls">
+<link rel="stylesheet" href="zk.css?v=mxruu10v">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxru8wls"></script>
+<script src="zk.js?v=mxruu10v"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -158,17 +158,17 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
     <a class="nav {{n.Renewals}}" href="renewals.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Renewals<span class="k"><sc-if value="{{k.over}}"><span class="count">{{k.over}}</span></sc-if></span></a>
   </div>
 
-  <div class="sb-g">
+  <sc-if value="{{adm}}"><div class="sb-g">
     <div class="sb-l">Admin</div>
     <a class="nav {{n.Processes}}" href="processes.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 6h.01M4 12h.01M4 18h.01"></path></svg>Processes</a>
     <a class="nav {{n.Analytics}}" href="analytics.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V5M17 20v-6M3 20h18"></path></svg>Analytics</a>
     <a class="nav {{n.Settings}}" href="settings.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"></path><circle cx="16" cy="6" r="2.2"></circle><circle cx="10" cy="12" r="2.2"></circle><circle cx="18" cy="18" r="2.2"></circle></svg>Settings</a>
-  </div>
+  </div></sc-if>
 
   <div class="zk-demo"><span>Demo · {{day}}</span><button data-demo="next">Next day</button><button data-demo="reset">Start again</button></div>
   <div class="sb-me" style="margin-top: 0">
-    <span class="av">FZ</span>
-    <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500">Firas Zakout<span style="display: block; font-size: 12px; color: #77736C; font-weight: 400">Admin</span></span>
+    <span class="av" style="background: {{me.bg}}">{{me.ini}}</span>
+    <a href="account.html" style="flex: 1; min-width: 0; font-size: 13px; font-weight: 500" aria-label="My account">{{me.name}}<span style="display: block; font-size: 12px; color: #77736C; font-weight: 400">{{role}} · My account</span></a>
     <a href="index.html" aria-label="Sign out" style="color: #77736C; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 16l-4-4 4-4M6 12h10"></path></svg></a>
   </div>
 </nav>
@@ -208,57 +208,33 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script type="text/zk-template" id="t-Analytics">
-
-<div class="app">
-  <div class="zk-side"><dc-import name="Sidebar" current="Analytics" hint-size="100%,100%"></dc-import></div>
-  <div class="zk-page">
-  <dc-import name="TopBar" hint-size="100%,56px"></dc-import>
+<script type="text/zk-template" id="t-Analytics"><div class="app">
+  <div class="zk-side"><dc-import name="Sidebar" current="Analytics"></dc-import></div>
+  <div class="zk-page"><dc-import name="TopBar"></dc-import>
   <main class="zk-main">
-    <header class="ph">
-      <div>
-        <h1>Analytics</h1>
-        <p class="sub">Admins only. Fees, invoices and payments come from Zoho Books. Sample figures in AED.</p>
-      </div>
-      <div class="row-g"><button class="btn" onClick="{{csv}}">Export</button></div>
-    </header>
-
-    <section aria-label="Totals" class="stats">
-      <div class="stat c-green"><div class="v">{{t.fees}}</div><div class="l">Fees invoiced</div></div>
-      <div class="stat c-amber"><div class="v">{{t.unpaid}}</div><div class="l">Unpaid invoices</div></div>
-      <div class="stat c-purple"><div class="v">{{t.quotes}}</div><div class="l">Open quotes</div></div>
-      <div class="stat c-blue"><div class="v">{{t.won}}</div><div class="l">Quotes won</div></div>
-    </section>
-
-    <div class="cols" style="gap: 20px">
-      <section class="card pad" style="flex: 3 1 460px">
-        <div class="sec-h"><h2>Fees invoiced by month</h2><span class="xs faint">Zoho Books</span></div>
-        <div class="chart">
-          <sc-for list="{{months}}" as="m" hint-placeholder-count="12"><div><b class="{{m.cls}}" style="height: {{m.h}}"></b><span>{{m.m}}</span></div></sc-for>
-        </div>
-      </section>
-      <section class="card pad" style="flex: 2 1 320px">
-        <div class="sec-h"><h2>Sales pipeline</h2><a class="link" href="sales.html">Open</a></div>
-        <sc-for list="{{pipe}}" as="p" hint-placeholder-count="5">
-          <div class="hb c-{{p.c}}" style="grid-template-columns: 100px 1fr 60px"><span class="mute">{{p.label}}</span><span class="bar"><span style="width: {{p.pct}}"></span></span><span class="num r sm">{{p.n}}</span></div>
-        </sc-for>
-      </section>
+    <header class="ph"><div><h1>Analytics</h1><p class="sub">Admins only. Last 12 months, in AED. Sample figures: in the real CRM fees and payments come from Zoho Books.</p></div><button class="btn" onClick="{{csv}}">Export</button></header>
+    <section aria-label="Totals" class="stats"><sc-for list="{{kpis}}" as="k"><div class="stat c-{{k.c}}"><div class="v">{{k.value}}</div><div class="l">{{k.label}}</div></div></sc-for></section>
+    <div class="wg">
+      <section class="w w2"><div class="sec-h"><h2>Fees and vendor cost by month</h2><ul class="leg" style="margin: 0"><li><i style="background: #2563B8"></i>Fees</li><li><i style="background: #E08A1E"></i>Vendor cost</li></ul></div>
+        <div class="gb"><sc-for list="{{months}}" as="m"><div tabindex="0" role="img" aria-label="{{m.tip}}" data-tip="{{m.tip}}"><p><b style="height: {{m.f}}"></b><b class="two" style="height: {{m.c}}"></b></p><span>{{m.m}}</span></div></sc-for></div></section>
+      <section class="w"><div class="sec-h"><h2>Sales pipeline</h2><a class="link" href="sales.html">Open</a></div>
+        <sc-for list="{{pipe}}" as="p"><div class="hb c-{{p.c}}" style="grid-template-columns: 84px 1fr 24px 62px"><span>{{p.label}}</span><span class="bar"><span style="width: {{p.pct}}"></span></span><span class="num" style="text-align: right">{{p.n}}</span><span class="num mute" style="text-align: right">{{p.sum}}</span></div></sc-for></section>
+      <section class="w w3"><div class="sec-h"><h2>Month by month</h2></div>
+        <div class="sx"><table class="b an"><thead><tr><th>Month</th><th class="r">Quoted</th><th class="r">Fees</th><th class="r">Vendor cost</th><th class="r">Margin</th><th class="r">Margin of fees</th></tr></thead><tbody><sc-for list="{{rows}}" as="r"><tr><td>{{r.m}}</td><td class="r num">{{r.q}}</td><td class="r num">{{r.f}}</td><td class="r num">{{r.c}}</td><td class="r num">{{r.g}}</td><td class="r num">{{r.p}}</td></tr></sc-for></tbody><tfoot><tr><td><b>Total</b></td><td class="r num"><b>{{tot.q}}</b></td><td class="r num"><b>{{tot.f}}</b></td><td class="r num"><b>{{tot.c}}</b></td><td class="r num"><b>{{tot.g}}</b></td><td class="r num"><b>{{tot.p}}</b></td></tr></tfoot></table></div></section>
+      <section class="w w2"><div class="sec-h"><h2>Renewals by month<span class="n">next 12 months</span></h2><a class="link" href="renewals.html">Open</a></div>
+        <div class="gb one"><sc-for list="{{ren}}" as="m"><div tabindex="0" role="img" aria-label="{{m.tip}}" data-tip="{{m.tip}}"><em>{{m.n}}</em><p><b class="{{m.cls}}" style="height: {{m.h}}"></b></p><span>{{m.m}}</span></div></sc-for></div></section>
+      <section class="w"><div class="sec-h"><h2>Quoted by month</h2></div>
+        <div class="gb one"><sc-for list="{{quoted}}" as="m"><div tabindex="0" role="img" aria-label="{{m.tip}}" data-tip="{{m.tip}}"><p><b style="height: {{m.h}}"></b></p><span>{{m.m}}</span></div></sc-for></div></section>
+      <section class="w w3"><div class="sec-h"><h2>Projects by service</h2><span class="xs faint">Last 12 months</span></div>
+        <sc-for list="{{services}}" as="s"><div class="hb" style="grid-template-columns: 160px 1fr 24px"><span>{{s.label}}</span><span class="bar"><span style="width: {{s.pct}}"></span></span><span class="num" style="text-align: right">{{s.n}}</span></div></sc-for></section>
     </div>
-
-    <section class="card pad">
-      <div class="sec-h"><h2>Projects by service</h2><span class="xs faint">Last 12 months</span></div>
-      <sc-for list="{{services}}" as="s" hint-placeholder-count="8">
-        <div class="hb"><span class="mute">{{s.label}}</span><span class="bar"><span style="width: {{s.pct}}"></span></span><span class="num sm" style="text-align: right">{{s.n}}</span></div>
-      </sc-for>
-    </section>
-  </main>
-  </div>
+  </main></div>
 </div>
 </script>
 <script>ZK.def("Analytics", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxru8wls"></script>
-<script src="live.js?v=mxru8wls"></script>
+<script src="store.js?v=mxruu10v"></script>
+<script src="live.js?v=mxruu10v"></script>
 <script>start("Analytics");</script>
 </body>
 </html>

@@ -71,6 +71,7 @@ const ZK = {
     const kb = this.root.querySelector('.kanban'), left = kb ? kb.scrollLeft : 0;
     this.handlers = [];
     this.root.innerHTML = this.comp(this.page, {}, 'p');
+    this.root.querySelectorAll('.tabs').forEach((t) => { const o = t.querySelector('[aria-selected=true]'); if (o && t.scrollWidth > t.clientWidth) t.scrollLeft = o.offsetLeft - t.offsetLeft - (t.clientWidth - o.offsetWidth) / 2; });
     const nk = this.root.querySelector('.kanban'); if (nk) nk.scrollLeft = left;
     if (key) { const el = [...this.root.querySelectorAll('[aria-label]')].find((x) => x.getAttribute('aria-label') === key); if (el) { el.focus({ preventScroll: true }); if (at != null && el.setSelectionRange) el.setSelectionRange(at, at); } }
     this.root.querySelectorAll('[data-zk-click]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); this.handlers[+el.dataset.zkClick](e); }));
@@ -114,10 +115,11 @@ const UI = {
     let i;
     if (f.type === 'select') i = '<select id="' + id + '" name="' + f.k + '">' + f.opts.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return '<option value="' + e(v) + '"' + (String(v) === String(f.val) ? ' selected' : '') + '>' + e(l) + '</option>'; }).join('') + '</select>';
     else if (f.type === 'textarea') i = '<textarea id="' + id + '" name="' + f.k + '" rows="3" placeholder="' + e(f.ph) + '"' + req + '>' + e(f.val) + '</textarea>';
+    else if (f.type === 'checks') return '<fieldset class="zk-field zk-checks"><legend>' + e(f.label) + '</legend>' + f.opts.map(([v, l, sub]) => '<label><input type="checkbox" class="check" name="' + f.k + '" value="' + e(v) + '"' + ((f.val || []).includes(v) ? ' checked' : '') + '><span>' + e(l) + '<small>' + e(sub) + '</small></span></label>').join('') + '</fieldset>';
     else i = '<input id="' + id + '" name="' + f.k + '" type="' + (f.type || 'text') + '" value="' + e(f.val) + '" placeholder="' + e(f.ph) + '"' + (f.type === 'number' ? ' min="0" step="any" inputmode="decimal"' : '') + req + ' autocomplete="off">';
     return '<label class="zk-field" for="' + id + '">' + e(f.label) + i + '</label>';
   },
-  values(form) { const o = {}; form.querySelectorAll('[name]').forEach((x) => { o[x.name] = x.value.trim(); }); return o; },
+  values(form) { const o = {}; form.querySelectorAll('[name]').forEach((x) => { if (x.type === 'checkbox') { o[x.name] = o[x.name] || []; if (x.checked) o[x.name].push(x.value); } else o[x.name] = x.value.trim(); }); return o; },
   form(title, fields, save, done, note) {
     const m = this.modal(title, '<form id="zk-form" class="zk-grid">' + fields.map((f) => this.field(f)).join('') + (note ? '<p class="zk-note">' + ZK.esc(note) + '</p>' : '') + '</form>',
       '<button class="zk-btn ghost" type="button" data-close>Cancel</button><button class="zk-btn" type="submit" form="zk-form">' + ZK.esc(save) + '</button>');
@@ -159,6 +161,9 @@ const Shell = {
     this.built = true; this.refresh();
   },
   refresh() {
+    let as = document.getElementById('zk-as');
+    if (S.admin && as) as.remove();
+    if (!S.admin) { if (!as) { as = document.createElement('div'); as.id = 'zk-as'; document.body.insertBefore(as, document.body.firstChild); } as.innerHTML = '<span>Demo: you see what <b>' + ZK.esc(ME) + '</b> sees</span><button>Back to ' + ZK.esc(OWNER.split(' ')[0]) + '</button>'; as.querySelector('button').onclick = (e) => { e.stopPropagation(); viewAs(OWNER); }; }
     const c = { tasks: S.late().length, renewals: S.overdue().length };
     document.querySelectorAll('.zk-mnav [data-b]').forEach((b) => { const n = c[b.dataset.b] || 0; b.hidden = !n; b.textContent = n; });
     document.querySelectorAll('.zk-mh .dot').forEach((d) => { d.hidden = !NOTES().length; });
@@ -166,9 +171,9 @@ const Shell = {
   rootEl() { return document.getElementById('app'); },
   menu() {
     const a = (href, label, extra) => '<a href="' + href + '">' + label + '<span>' + (extra || '›') + '</span></a>';
-    UI.modal('Menu', '<div class="zk-menu"><small>Work</small>' + a('dashboard.html', 'Today') + a('sales.html', 'Sales', S.openDeals().length + ' open') + a('clients.html', 'Clients', S.db.clients.length) + a('projects.html', 'Projects', S.db.projects.filter((p) => p.stage < 4).length) + a('tasks.html', 'Tasks', S.late().length + ' late') + a('renewals.html', 'Renewals', S.overdue().length + ' overdue') +
-      '<small>Admin</small>' + a('processes.html', 'Processes', S.db.processes.length) + a('analytics.html', 'Analytics') + a('settings.html', 'Settings') + a('import.html', 'Import from Zoho Practice') +
+    UI.modal('Menu', '<div class="zk-menu"><small>Work</small>' + a('dashboard.html', 'Today') + a('sales.html', 'Sales', S.openDeals().length + ' open') + a('clients.html', 'Clients', S.v.clients.length) + a('projects.html', 'Projects', S.v.projects.filter((p) => p.stage < 4).length) + a('tasks.html', 'Tasks', S.late().length + ' late') + a('renewals.html', 'Renewals', S.overdue().length + ' overdue') +
+      (S.admin ? '<small>Admin</small>' + a('processes.html', 'Processes', S.db.processes.length) + a('analytics.html', 'Analytics') + a('settings.html', 'Settings') + a('import.html', 'Import from Zoho Practice') : '') +
       '<small>Demo · ' + Day.long(S.today) + '</small><button data-demo="next">Go to the next day</button><button data-demo="reset">Start again</button>' +
-      '<small>Firas Zakout</small>' + a('index.html', 'Sign out') + '</div>');
+      '<small>' + ZK.esc(ME) + '</small>' + a('account.html', 'My account') + a('index.html', 'Sign out') + '</div>');
   }
 };

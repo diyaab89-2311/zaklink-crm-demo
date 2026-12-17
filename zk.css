@@ -288,6 +288,29 @@ button.sc{cursor:pointer;transition:filter .12s}button.sc:hover{filter:brightnes
 .zk-stages button{border-color:#DCD8D1;color:#45454D}.zk-stages button.on{background:var(--c,#FFD07A);border-color:transparent;color:#26262B;font-weight:500}
 .zk-scrim{background:rgba(46,46,52,.32)}.zk-mini{color:#5F5D63}
 
+/* requirement screens: money, people, tax, processes, analytics, account */
+.pg-Account .zk-main{background:#FBFAF8}
+.zk-money{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #E4E0DA;border-radius:10px;margin:0 0 12px;overflow:hidden}
+.zk-money > div{display:flex;flex-direction:column;gap:2px;padding:10px 13px;border-right:1px solid #E9E6E0;font-size:12px;color:#5F5D63}.zk-money > div:last-child{border-right:0}.zk-money b{font-size:17px;font-weight:600;color:#2E2E34;font-variant-numeric:tabular-nums}.zk-money .zk-mini{align-self:flex-start;font-size:12px}.zk-money small{font-size:12px;padding-top:3px}
+.zk-links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.zk-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.zk-checks{grid-column:1/-1;border:0;margin:0;padding:0;min-width:0}.zk-checks legend{padding:0 0 6px}.zk-checks label{display:flex;gap:11px;align-items:flex-start;padding:8px 0;border-top:1px solid #ECE9E4;color:#2E2E34;font-size:13.5px;cursor:pointer}.zk-checks small{display:block;font-size:12px;color:#66636A}
+.zk-field .check{width:17px;height:17px;padding:0;flex:none;margin-top:1px}.zk-field input[type=file]{padding:7px 8px;font-size:12.5px}
+.sx{overflow-x:auto}.dl dt{color:#5F5D63}
+.b td small{display:block;font-size:11px;color:#66636A}
+.txs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.tx{border:1px solid #E4E0DA;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:stretch}.tx .sec-h{margin:0}.tx h3{font-size:14px}.tx .sc{height:36px;border-radius:6px}.tx .btn{align-self:flex-start}
+.acts{display:inline-flex;gap:2px}.acts button{min-width:30px;height:30px;border:0;border-radius:6px;background:transparent;color:#45454D;font:inherit;font-size:13px;cursor:pointer}.acts button:hover{background:#EFECE7}.acts button:disabled{opacity:.3;cursor:default;background:transparent}
+.av.big{width:52px;height:52px;font-size:18px}
+.gb{display:flex;align-items:flex-end;gap:8px;padding-top:8px}.gb > div{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:4px}
+.gb p{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%;margin:0;border-bottom:1px solid #D8D3CB}.gb b{flex:0 1 15px;background:#2563B8;border-radius:4px 4px 0 0}.gb b.two{background:#E08A1E}.gb b.late{background:#BF3327}.gb.one b{flex-basis:22px}
+.gb span{font-size:11px;color:#5F5D63}.gb em{font:500 12px Inter,sans-serif;color:#45454D;margin-bottom:-3px}
+.gb > div:hover b{filter:brightness(1.12)}
+.gb > div:hover::after,.gb > div:focus-visible::after{content:attr(data-tip);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);z-index:5;width:max-content;max-width:210px;padding:7px 10px;border-radius:7px;background:#2E2E34;color:#FFFFFF;font-size:12px;line-height:1.4;pointer-events:none}
+.gb > div:nth-last-child(-n+2)::after{left:auto!important;right:0;transform:none!important}.gb > div:nth-child(-n+2)::after{left:0!important;transform:none!important}
+.an td,.an th{height:36px!important}.an{min-width:620px}
+#zk-as{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:7px 14px;background:#FFE3A8;color:#4A2E04;font:400 13px Inter,system-ui,sans-serif}#zk-as ~ * .zk-side{height:calc(100vh - 42px);min-height:0}#zk-as ~ * .app,#zk-as ~ * .sb{min-height:calc(100vh - 42px)}#zk-as button{height:28px;padding:0 11px;border:0;border-radius:6px;background:#2E2E34;color:#FFFFFF;font:500 12.5px Inter,sans-serif;cursor:pointer}
+.app .stats{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+
 @media (max-width:1100px) and (min-width:761px){.wg{grid-template-columns:1fr 1fr}.wg .w2{grid-column:1/-1}.zk-app .zk-side{flex-basis:190px}}
 @media (max-width:760px){
   .zk-mnav .badge{background:#D2382C;color:#FFFFFF}.zk-mnav a.on svg,.zk-mh .dot{color:#D2382C}.zk-mh .dot{background:#D2382C}.zk-mh button.pri{background:#D2382C;color:#FFFFFF}.zk-mnav a{color:#5F5D63}
@@ -310,6 +333,10 @@ button.sc{cursor:pointer;transition:filter .12s}button.sc:hover{filter:brightnes
   .b td > .prog{width:120px}
   .b button.sc,.b button.pill{min-height:32px}
   .w table.b{border:0;border-radius:0;overflow:visible}.w .b tbody tr{border-width:1px 0 0;border-radius:0;margin:0;padding:11px 0}.w .b tbody tr:first-child{border-top:0}
+  .sx table.b{min-width:0!important}.sx .an{min-width:560px!important;display:table!important}.an tbody{display:table-row-group}.an thead{display:table-header-group!important}.an tfoot{display:table-footer-group!important}.an tr{display:table-row!important}.an td{display:table-cell!important;padding:0 10px!important;border-bottom:1px solid #E9E6E0!important}.an td.r{text-align:right!important;font-weight:400}
+  .b small.mp:not(:empty)::after{content:' margin'}
+  .gb{gap:4px}.gb.one b{flex-basis:16px}.gb span{font-size:9.5px}.acts button{min-height:34px}.pr td.main{flex:1 1 100%}
+  .app .hb{font-size:12.5px;gap:8px!important}
   .app .kcol{min-height:0}.app .zk-kanban{margin:0 -14px;padding:0 14px 8px;scroll-padding:0 14px}
   .facts{grid-template-columns:1fr 1fr}.facts > div:nth-child(2){border-right:0}.facts > div:nth-child(n+3){border-top:1px solid #E9E6E0}
   .auto .tag{display:none}.auto .pill{min-width:0}.app .auto .grow{flex:1 1 100%}

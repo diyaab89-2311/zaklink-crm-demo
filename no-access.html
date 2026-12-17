@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex, nofollow">
+<title>ZAKLINK CRM · No access</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style data-ui>
+*{box-sizing:border-box}
+body{margin:0;background:#FFFFFF;color:#3A3A40;font:400 14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Instrument Sans",Inter,system-ui,sans-serif;margin:0;letter-spacing:-0.01em;font-weight:600}
+h1{font-size:22px;line-height:1.2}h2{font-size:14.5px}h3{font-size:13.5px}
+p{margin:0}a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:flex;min-height:100vh}
+.zk-side{flex:0 0 216px;position:sticky;top:0;height:100vh;align-self:flex-start}
+.zk-page{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+.zk-main{width:100%;max-width:1180px;padding:32px 40px 64px;display:flex;flex-direction:column;gap:32px}
+.zk-main.wide{max-width:none}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sub{margin-top:4px;font-size:13px;color:#6F6C67}
+.mute{color:#6F6C67}.faint{color:#77736C}
+.sm{font-size:12.5px}.xs{font-size:12px}
+.num{font-variant-numeric:tabular-nums}
+.row-g{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{height:34px;padding:0 13px;border-radius:6px;border:1px solid #EAE7E3;background:#FFFFFF;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:#CFCAC2}
+.btn.pri{background:#3A3A40;border-color:#3A3A40;color:#FFFFFF}
+.btn.pri:hover{background:#2A2A2D}
+.btn.ghost{border-color:transparent;background:transparent;color:#5C5955}
+.btn.ghost:hover{background:#F6F5F3}
+.btn.s{height:28px;padding:0 10px;font-size:12.5px}
+.link{color:#B5453B;font-weight:500;font-size:13px}
+.link:hover{text-decoration:underline}
+.seg{display:inline-flex;gap:2px;padding:2px;background:#F6F5F3;border-radius:7px}
+.seg button{border:0;background:transparent;height:28px;padding:0 11px;border-radius:5px;font-size:12.5px;font-weight:500;color:#6F6C67}
+.seg button[aria-selected="true"]{background:#FFFFFF;color:#3A3A40;box-shadow:0 1px 2px rgba(14,14,16,.08)}
+.card{background:#FFFFFF;border:1px solid #F0EEEB;border-radius:10px}
+.pad{padding:18px 20px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sec-h h2 .n{font-weight:400;color:#77736C;margin-left:6px}
+.list{list-style:none;margin:0;padding:0}
+.li{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid #F5F3F0}
+.li:first-child{border-top:0}
+.li .grow{flex:1;min-width:0}
+.li .t{font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.li .m{font-size:12.5px;color:#6F6C67;margin-top:1px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap;color:#6F6C67}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.red{color:#B5453B}.amber{color:#97650A}.green{color:#2F6A3A}.blue{color:#3F5E6E}.grey{color:#77736C}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;background:#F7F6F4;font-size:12px;color:#5C5955;white-space:nowrap}
+.count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#DA3529;color:#FFFFFF;font-size:11px;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px}
+.stat .v{font-family:"Instrument Sans",Inter,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:#6F6C67}
+.stat .v.red{color:#B5453B}
+table.t{width:100%;border-collapse:collapse}
+.t th{text-align:left;font-size:12px;font-weight:500;color:#77736C;padding:0 12px 8px;border-bottom:1px solid #F0EEEB;white-space:nowrap}
+.t td{padding:11px 12px;border-bottom:1px solid #F5F3F0;vertical-align:middle}
+.t th:first-child,.t td:first-child{padding-left:0}.t th:last-child,.t td:last-child{padding-right:0}
+.t tr:last-child td{border-bottom:0}
+.t a.name{font-weight:500}.t a.name:hover{color:#B5453B}
+.t .r{text-align:right}
+.bar{height:4px;border-radius:2px;background:#EFECE7;overflow:hidden;display:block}
+.bar > span{display:block;height:4px;background:#3A3A40}
+.cols{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.cols > *{min-width:0}
+.input{height:34px;border:1px solid #EAE7E3;border-radius:6px;background:#FFFFFF;padding:0 11px;font:inherit;font-size:13px;color:#3A3A40;outline:0}
+.input:focus{border-color:#3A3A40}
+.check{width:16px;height:16px;margin:0;accent-color:#3A3A40;flex:none}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:8px;background:#FBF3F1;color:#5C100B;font-size:13px}
+.dl{display:grid;grid-template-columns:120px 1fr;row-gap:9px;margin:0;font-size:13px}
+.dl dt{color:#77736C}.dl dd{margin:0}
+.kanban{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.kcol{flex:1 0 190px;min-width:190px}
+.kcol h3{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#5C5955;padding:0 2px 10px}
+.kcol h3 .n{color:#77736C;font-weight:400}
+.kcol h3 .v{margin-left:auto;color:#77736C;font-weight:400;font-family:Inter,sans-serif}
+.kcard{display:block;background:#FFFFFF;border:1px solid #F0EEEB;border-radius:8px;padding:11px 12px;margin-bottom:8px}
+.kcard:hover{border-color:#CFCAC2}
+.kcard .t{font-size:13px;font-weight:500;line-height:1.35}
+.kcard .m{font-size:12px;color:#6F6C67;margin-top:3px}
+.kcard .f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px;color:#6F6C67}
+.kcard .f{flex-wrap:wrap;row-gap:4px}.kcard .f .st{font-size:12px;white-space:normal}
+.kempty{border:1px dashed #E1DDD6;border-radius:8px;padding:14px;text-align:center;font-size:12px;color:#77736C}
+.tabs{display:flex;gap:20px;border-bottom:1px solid #F0EEEB;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:0 0 10px;font-size:13px;font-weight:500;color:#6F6C67;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:#3A3A40;border-bottom-color:#3A3A40}
+.sr{position:absolute;left:-9999px}
+/* sidebar */
+.sb{width:100%;height:100%;min-height:100vh;background:#FCFBFA;border-right:1px solid #F0EEEB;padding:20px 12px 14px;display:flex;flex-direction:column;gap:22px}
+.sb-logo{display:flex;flex-direction:column;align-items:flex-start;padding:0 10px}
+.sb-logo b{font:500 17px/1 "Instrument Sans",Inter,sans-serif;letter-spacing:.14em}
+.sb-logo i{display:block;width:22px;height:2px;background:#E03A2F;margin-top:6px}
+.sb-g{display:flex;flex-direction:column;gap:1px}
+.sb-l{font-size:11px;color:#77736C;padding:0 10px 6px;letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;font-size:13.5px;font-weight:500;color:#5C5955}
+.nav svg{flex:none;color:#8F8B84}
+.nav:hover{background:#F0EEEB}
+.nav.on{background:#FFFFFF;color:#3A3A40;box-shadow:0 1px 2px rgba(14,14,16,.07)}
+.nav.on svg{color:#DA3529}
+.nav .k{margin-left:auto;font-size:12px;color:#77736C;font-weight:400}
+.sb-me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px}
+.sb-me .av{width:28px;height:28px;border-radius:50%;background:#3A3A40;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none}
+
+/* light touch: quiet weights, tinted main action, colour only where something needs attention */
+h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
+.zk-main{padding-top:36px;gap:40px}
+.btn{font-weight:400}
+.btn.pri,.btn.pri:hover{background:#FBEFEC;border-color:#FBEFEC;color:#A63D33;font-weight:500}
+.btn.pri:hover{background:#F8E5E1}
+.zk-top .btn.pri,.zk-top .btn.pri:hover{background:#FFFFFF;border-color:#EAE7E3;color:#3A3A40;font-weight:400}
+.link{font-weight:400;color:#6F6C67}.link:hover{color:#B5453B}
+.sub .link{text-decoration:underline;text-decoration-color:#D9D5CF;text-underline-offset:3px}
+.li .t,.kcard .t,.t a.name{font-weight:400}
+.li{padding:13px 0}.t td{padding-top:13px;padding-bottom:13px}
+.t th{font-weight:400}
+.st::before{display:none}
+.amber{color:#86682F}.green,.blue,.grey{color:#77736C}
+.count{background:#FBEFEC;color:#A63D33;font-weight:500}
+.stat .v{font-weight:500;font-size:23px}
+.seg button{font-weight:400}.seg button[aria-selected="true"]{box-shadow:0 1px 2px rgba(58,58,64,.07)}
+.tabs button{font-weight:400}.tabs button[aria-selected="true"]{border-bottom-color:#D98A81}
+.bar{height:3px;background:#F3F1EE}.bar > span{height:3px;background:#C9C4BC}
+.check{accent-color:#C0695F}
+.input:focus{border-color:#C9C4BC}
+.note{background:#FCFBFA;color:#5C5955}
+.chip{background:transparent;padding:0;color:#77736C}
+.kcol h3{font-weight:500}
+.kcard{border-color:#F0EEEB;padding:12px 13px}
+.nav,.nav.on{font-weight:400}.nav.on{background:#F6F4F1;box-shadow:none}.nav:hover{background:#F8F6F4}
+.nav.on svg{color:#C0695F}
+.sb-me .av{background:#F3F1EE;color:#5C5955;font-weight:500}
+.kcol h3 .st{display:none}
+.kcard .f .num:empty{display:none}
+.sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
+</style>
+<style>.lf{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#6F6C67}.lf .input{height:40px;font-size:14px}</style>
+<link rel="stylesheet" href="zk.css?v=mxruu10v">
+</head>
+<body>
+<div id="app"></div>
+<script src="zk.js?v=mxruu10v"></script>
+
+<script type="text/zk-template" id="t-NoAccess"><div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; background: #FFFFFF">
+  <span style="font: 500 22px/1 'Instrument Sans', Inter, sans-serif; letter-spacing: 0.14em">ZAKLINK</span><span style="width: 28px; height: 2px; background: #E03A2F; margin: 8px 0 28px"></span>
+  <h1>Access not approved</h1><p class="sm mute" style="max-width: 340px; margin: 10px 0 22px">Your email is not on the ZAKLINK team list. Ask an admin to add you in Settings, then sign in again.</p>
+  <a class="btn" href="index.html" style="height: 40px">Back to sign in</a>
+</div>
+</script>
+<script>ZK.def("NoAccess", (function () {class Component extends DCLogic {}
+return Component; })());</script>
+<script src="store.js?v=mxruu10v"></script>
+<script src="live.js?v=mxruu10v"></script>
+<script>start("NoAccess");</script>
+</body>
+</html>
