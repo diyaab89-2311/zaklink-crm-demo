@@ -138,11 +138,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .kcard .f .num:empty{display:none}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxruu10v">
+<link rel="stylesheet" href="zk.css?v=mxrvbdkn">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxruu10v"></script>
+<script src="zk.js?v=mxrvbdkn"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -212,7 +212,7 @@ return Component; })());</script>
   <div class="zk-page"><dc-import name="TopBar"></dc-import>
   <main class="zk-main">
     <header class="ph"><div><p class="xs mute">{{date}}</p><h1 style="margin-top: 2px">{{hello}}</h1></div>
-      <sc-if value="{{adm}}"><a href="settings.html" class="sm mute setup">Setup 2 of 6 <span class="bar" style="width: 64px"><span style="width: 33%"></span></span></a></sc-if></header>
+      <sc-if value="{{adm}}"><a href="settings.html#connections" class="sm mute setup">Setup 2 of 6 <span class="bar" style="width: 64px"><span style="width: 33%"></span></span></a></sc-if></header>
     <section aria-label="Key numbers" class="stats"><sc-for list="{{kpis}}" as="k"><a class="stat c-{{k.c}}" href="{{k.href}}"><div class="v">{{k.value}}</div><div class="l">{{k.label}}</div></a></sc-for></section>
     <div class="wg">
       <section class="w w2"><div class="sec-h"><h2>My tasks<span class="n">{{left}} left</span></h2><a class="link" href="tasks.html">All tasks</a></div>
@@ -239,8 +239,8 @@ return Component; })());</script>
 </script>
 <script>ZK.def("Main", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxruu10v"></script>
-<script src="live.js?v=mxruu10v"></script>
+<script src="store.js?v=mxrvbdkn"></script>
+<script src="live.js?v=mxrvbdkn"></script>
 <script>start("Main");</script>
 </body>
 </html>

@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.sn{display:flex;flex-direction:column;gap:1px;position:sticky;top:20px}.sn a{display:flex;align-items:center;height:32px;padding:0 10px;border-radius:6px;font-size:13px;color:#5C5955}.sn a:hover{background:#F6F5F3}.mail{white-space:pre-line;font-size:13px;line-height:1.6;color:#5C5955;margin-top:10px}.conn{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #F5F3F0}.conn:first-child{border-top:0}.conn .lg{width:32px;height:32px;border-radius:8px;background:#F7F6F4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#5C5955;flex:none}</style>
-<link rel="stylesheet" href="zk.css?v=mxruu10v">
+<link rel="stylesheet" href="zk.css?v=mxrvbdkn">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxruu10v"></script>
+<script src="zk.js?v=mxrvbdkn"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -208,89 +208,49 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script type="text/zk-template" id="t-Settings">
-
-<div class="app">
-  <div class="zk-side"><dc-import name="Sidebar" current="Settings" hint-size="100%,100%"></dc-import></div>
-  <div class="zk-page">
-  <dc-import name="TopBar" hint-size="100%,56px"></dc-import>
+<script type="text/zk-template" id="t-Settings"><div class="app">
+  <div class="zk-side"><dc-import name="Sidebar" current="Settings"></dc-import></div>
+  <div class="zk-page"><dc-import name="TopBar"></dc-import>
   <main class="zk-main">
-    <header class="ph"><div><h1>Settings</h1><p class="sub">Admins only.</p></div></header>
-
-    <div class="cols" style="gap: 40px">
-      <nav class="sn zk-setnav" aria-label="Settings sections" style="flex: 0 0 180px">
-        <a href="#team">Team and access</a>
-        <a href="#reminders">Reminders</a>
-        <a href="#connections">Connections</a>
-        <a href="import.html">Zoho Practice import</a>
-      </nav>
-
-      <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 48px">
-        <section id="team" style="scroll-margin-top: 20px">
-          <div class="sec-h" style="margin-bottom: 12px">
-            <div><h2>Team and access</h2><p class="xs mute" style="margin-top: 2px">Only people on this list can sign in. Anyone else sees <a class="link" href="no-access.html">this page</a>. Staff see only their own clients; costs and Analytics are admin-only.</p></div>
-            <button class="btn s">+ Add team member</button>
-          </div>
-          <ul class="list">
-            <sc-for list="{{team}}" as="m" hint-placeholder-count="4">
-              <li class="li"><span class="av" style="background: {{m.o.bg}}">{{m.o.ini}}</span>
-                <div class="grow"><div class="t">{{m.name}}</div><div class="m">{{m.role}} · {{m.signin}}</div></div>
-                <span class="st {{m.tone}}">{{m.status}}</span><button class="btn s" onClick="{{m.manage}}" aria-label="Manage {{m.name}}">Manage</button>
-              </li>
-            </sc-for>
-          </ul>
-        </section>
-
-        <section id="reminders" style="scroll-margin-top: 20px">
-          <h2>Reminders</h2>
-          <p class="xs mute" style="margin-top: 2px">90, 60, 30, 15 and 5 days before an expiry, and on the day. Never daily.</p>
-          <div class="row-g" style="margin-top: 14px; gap: 12px">
-            <label class="xs mute" style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 220px">Sender name<input class="input" value="{{set.sender}}" data-k="sender" onChange="{{save}}"></label>
-            <label class="xs mute" style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 220px">Sender email<input class="input" placeholder="name@zaklink.co" value="{{set.email}}" data-k="email" onChange="{{save}}"></label>
-          </div>
-          <div class="row-g" style="margin-top: 14px; gap: 18px">
-            <span class="xs mute">Team copy goes to</span>
-            <label class="sm row-g" style="gap: 6px"><input class="check" type="checkbox" checked="{{set.copyAM}}" data-k="copyAM" onChange="{{save}}">Account manager</label>
-            <label class="sm row-g" style="gap: 6px"><input class="check" type="checkbox" checked="{{set.copyAdmin}}" data-k="copyAdmin" onChange="{{save}}">Admins</label>
-            <label class="sm row-g" style="gap: 6px"><input class="check" type="checkbox" checked="{{set.copyPRO}}" data-k="copyPRO" onChange="{{save}}">PRO on the project</label>
-          </div>
-          <div style="margin-top: 22px">
-            <div class="seg" role="tablist" aria-label="Reminder">
-              <sc-for list="{{stages}}" as="t"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
-            </div>
-            <div class="cols" style="gap: 16px; margin-top: 14px">
-              <div class="card pad" style="flex: 1 1 300px">
-                <div class="xs faint">To the client</div>
-                <div class="sm" style="margin-top: 4px; font-weight: 500">{{cur.subject}}</div>
-                <p class="mail">{{cur.body}}</p>
-              </div>
-              <div class="card pad" style="flex: 1 1 260px">
-                <div class="xs faint">To the team</div>
-                <div class="sm" style="margin-top: 4px; font-weight: 500">{{cur.teamSubject}}</div>
-                <p class="mail">{{cur.team}}</p>
-              </div>
-            </div>
-            <p class="xs faint" style="margin-top: 10px">Words in brackets are filled in for each client.</p>
-          </div>
-        </section>
-
-        <section id="connections" style="scroll-margin-top: 20px">
-          <h2>Connections</h2>
-          <p class="xs mute" style="margin-top: 2px">What the CRM talks to.</p>
-          <div style="margin-top: 8px">
-            <sc-for list="{{connections}}" as="c" hint-placeholder-count="8">
-              <div class="conn">
-                <span class="lg">{{c.ab}}</span>
-                <div style="flex: 1; min-width: 0"><div class="sm" style="font-weight: 500">{{c.name}} <span class="st {{c.tone}}" style="margin-left: 6px">{{c.status}}</span></div><div class="xs mute" style="margin-top: 2px">{{c.what}}</div></div>
-                <button class="btn s" onClick="{{c.open}}">{{c.action}}</button>
-              </div>
-            </sc-for>
-          </div>
-        </section>
-      </div>
-    </div>
-  </main>
-  </div>
+    <header class="ph"><div><h1>Settings</h1><p class="sub">Who can sign in, what gets sent and what the CRM is connected to. Admins only.</p></div><a class="btn" href="import.html">Import from Zoho Practice</a></header>
+    <div class="tabs" role="tablist" aria-label="Settings sections"><sc-for list="{{tabs}}" as="t"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+    <sc-if value="{{show.team}}"><section class="w">
+      <div class="sec-h"><div><h2>Team <span class="n">{{team.length}}</span></h2><p class="xs mute">Only people on this list can sign in. Anyone else sees the <a class="link" href="no-access.html">Access not approved</a> page.</p></div><button class="btn pri">+ Add team member</button></div>
+      <table class="b"><thead><tr><th>Person</th><th style="width: 140px">Role</th><th style="width: 160px">Signs in with</th><th style="width: 150px">Sees</th><th style="width: 84px">Clients</th><th style="width: 96px">Open tasks</th><th style="width: 110px">Access</th><th style="width: 96px"><span class="sr">Action</span></th></tr></thead><tbody><sc-for list="{{team}}" as="m"><tr>
+        <td class="main"><span class="pn"><span class="av" style="background: {{m.o.bg}}">{{m.o.ini}}</span><span><span class="name">{{m.name}}</span><span class="u">{{m.mail}}</span></span></span></td>
+        <td class="mid"><span class="tag {{m.rc}}">{{m.role}}</span></td><td class="mid hide-s">{{m.signin}}</td><td class="mid hide-s">{{m.sees}}</td><td class="mid num hide-s">{{m.nc}}</td><td class="mid num hide-s">{{m.nt}}</td>
+        <td class="fill"><span class="sc c-{{m.tone}}">{{m.status}}</span></td><td class="mid"><button class="btn s" onClick="{{m.manage}}" aria-label="Manage {{m.name}}">Manage</button></td></tr></sc-for></tbody></table>
+      <p class="xs mute" style="margin-top: 12px">Staff see only their own clients. Vendor costs, margins and Analytics are for admins.</p>
+    </section></sc-if>
+    <sc-if value="{{show.rem}}">
+      <section class="w">
+        <div class="sec-h"><div><h2>When and who</h2><p class="xs mute">Each reminder goes out once, and never after the expiry date.</p></div></div>
+        <div class="when" aria-label="Reminder days"><sc-for list="{{days}}" as="d"><span class="sc c-{{d.c}}">{{d.label}}</span></sc-for></div>
+        <div class="fm">
+          <label>Sender name<input class="input" value="{{set.sender}}" data-k="sender" onChange="{{save}}"></label>
+          <label>Sender email<input class="input" placeholder="name@zaklink.co" value="{{set.email}}" data-k="email" onChange="{{save}}"></label>
+        </div>
+        <div class="row-g" style="margin-top: 16px; gap: 10px 20px"><span class="xs mute">Team copy goes to</span>
+          <label class="sm row-g" style="gap: 8px"><input class="check" type="checkbox" checked="{{set.copyAM}}" data-k="copyAM" onChange="{{save}}">Account manager</label>
+          <label class="sm row-g" style="gap: 8px"><input class="check" type="checkbox" checked="{{set.copyAdmin}}" data-k="copyAdmin" onChange="{{save}}">Admins</label>
+          <label class="sm row-g" style="gap: 8px"><input class="check" type="checkbox" checked="{{set.copyPRO}}" data-k="copyPRO" onChange="{{save}}">PRO on the project</label></div>
+      </section>
+      <section class="w">
+        <div class="sec-h"><div><h2>Wording</h2><p class="xs mute">Words in brackets are filled in for each client.</p></div>
+          <div class="seg" role="tablist" aria-label="Reminder"><sc-for list="{{stages}}" as="t"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></div>
+        <div class="mails">
+          <article class="ml c-blue"><h3>To the client</h3><div><strong>{{cur.subject}}</strong><p class="mail">{{cur.body}}</p></div></article>
+          <article class="ml c-purple"><h3>To the team</h3><div><strong>{{cur.teamSubject}}</strong><p class="mail">{{cur.team}}</p></div></article>
+        </div>
+      </section>
+    </sc-if>
+    <sc-if value="{{show.con}}"><section class="w">
+      <div class="sec-h"><div><h2>Connections <span class="n">{{connections.length}}</span></h2><p class="xs mute">The services the CRM works with. None is live in this demo.</p></div></div>
+      <table class="b"><thead><tr><th>Service</th><th style="width: 150px">Status</th><th style="width: 130px"><span class="sr">Action</span></th></tr></thead><tbody><sc-for list="{{connections}}" as="c"><tr>
+        <td class="main"><span class="pn"><span class="lg2 c-{{c.lc}}">{{c.ab}}</span><span><span class="name">{{c.name}}</span><span class="u wrap">{{c.what}}</span></span></span></td>
+        <td class="fill"><span class="sc c-{{c.tone}}">{{c.status}}</span></td><td class="mid"><button class="btn s" onClick="{{c.open}}" aria-label="{{c.action}}: {{c.name}}">{{c.action}}</button></td></tr></sc-for></tbody></table>
+    </section></sc-if>
+  </main></div>
 </div>
 </script>
 <script>ZK.def("Settings", (function () {
@@ -342,8 +302,8 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script src="store.js?v=mxruu10v"></script>
-<script src="live.js?v=mxruu10v"></script>
+<script src="store.js?v=mxrvbdkn"></script>
+<script src="live.js?v=mxrvbdkn"></script>
 <script>start("Settings");</script>
 </body>
 </html>

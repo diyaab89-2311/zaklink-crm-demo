@@ -54,8 +54,8 @@ const PROCESSES = [
 function seed(T) {
   const db = { v: 2, as: OWNER, start: T, skip: 0, lastRun: T, seq: 100, inv: 142, clients: [], deals: [], projects: [], tasks: [], renewals: [], invoices: [], quotes: [], vendors: [], people: [], docs: [], sent: [], qt: 60, log: [], done: [], noteClosed: false, settings: { sender: 'ZAKLINK Corporate Services', email: '', copyAM: true, copyAdmin: true, copyPRO: false }, checklist: {} };
   db.team = [
-    { name: ME, role: 'Admin', signin: 'Google', status: 'Active' }, { name: 'Layla', role: AM, signin: 'Google', status: 'Active' },
-    { name: 'Imran', role: PRO, signin: 'Temporary password', status: 'Active' }, { name: 'Maria', role: BK, signin: 'Temporary password', status: 'Active' }];
+    { name: ME, role: 'Admin', signin: 'Google', email: 'firas@example.com', status: 'Active' }, { name: 'Layla', role: AM, signin: 'Google', email: 'layla@example.com', status: 'Active' },
+    { name: 'Imran', role: PRO, signin: 'Temporary password', email: 'imran@example.com', status: 'Active' }, { name: 'Maria', role: BK, signin: 'Temporary password', email: 'maria@example.com', status: 'Active' }];
   db.processes = PROCESSES.map((p) => ({ name: p[0], service: p[0], def: true, steps: p[1].map((s, i) => ({ title: s[0], role: s[1], day: i * 2 })) }));
   const C = (name, short, group, type, auth, manager, contact, x) => db.clients.push(Object.assign({ id: 'ZL-' + String(db.clients.length + 1).padStart(4, '0'), name, short, group, type, auth, manager, contact, email: short.toLowerCase().replace(/[^a-z0-9]+/g, '') + '@example.com', phone: '+971 50 000 00' + String(db.clients.length + 10), licence: '', activity: '', tx: {} }, x || {}));
   C('NORTHGATE HR CONSULTANCY L.L.C', 'Northgate HR Consultancy', 'Northgate Group', 'Mainland', 'Dubai DET', ME, 'Adam Reid', { activity: 'HR consultancy (change pending)' });

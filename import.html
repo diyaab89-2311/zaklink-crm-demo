@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.steps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}.steps li{display:flex;align-items:center;gap:8px;font-size:13px;color:#77736C;padding-right:14px}.steps b{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;background:#F6F5F3;color:#6F6C67}.steps li.done{color:#5C5955}.steps li.done b{background:#F3F1EE;color:#5C5955}.steps li.cur{color:#3A3A40;font-weight:500}.steps li.cur b{background:#FBEFEC;color:#A63D33}</style>
-<link rel="stylesheet" href="zk.css?v=mxruu10v">
+<link rel="stylesheet" href="zk.css?v=mxrvbdkn">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxruu10v"></script>
+<script src="zk.js?v=mxrvbdkn"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -208,46 +208,29 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script type="text/zk-template" id="t-Import">
-
-<div class="app">
-  <div class="zk-side"><dc-import name="Sidebar" current="Settings" hint-size="100%,100%"></dc-import></div>
-  <div class="zk-page">
-  <dc-import name="TopBar" hint-size="100%,56px"></dc-import>
+<script type="text/zk-template" id="t-Import"><div class="app">
+  <div class="zk-side"><dc-import name="Sidebar" current="Settings"></dc-import></div>
+  <div class="zk-page"><dc-import name="TopBar"></dc-import>
   <main class="zk-main">
     <div>
       <p class="xs faint"><a href="settings.html">Settings</a> / Import from Zoho Practice</p>
-      <header class="ph" style="margin-top: 8px"><div><h1>Leave Zoho Practice</h1><p class="sub">Bring everything across, check it, switch the team over, then cancel the subscription.</p></div></header>
+      <header class="ph" style="margin-top: 8px"><div><h1>Import from Zoho Practice</h1><p class="sub">Bring everything across, check it, switch the team over, then cancel the subscription.</p></div>
+        <div class="row-g"><button class="btn">Download report</button><button class="btn pri">Import into the CRM</button></div></header>
     </div>
-
-    <ol class="steps" aria-label="Steps">
-      <sc-for list="{{steps}}" as="s" hint-placeholder-count="5"><li class="{{s.cls}}"><b>{{s.mark}}</b>{{s.label}}</li></sc-for>
-    </ol>
-
-    <div class="cols" style="gap: 40px">
-      <section style="flex: 3 1 480px">
-        <div class="sec-h" style="margin-bottom: 12px"><div><h2>Check what will come across</h2><p class="xs mute" style="margin-top: 2px">Matching records merge with the clients already in the CRM, never duplicated.</p></div></div>
-        <table class="t">
-          <thead><tr><th>In Zoho Practice</th><th>Becomes</th><th>Check</th></tr></thead>
-          <tbody>
-            <sc-for list="{{map}}" as="m" hint-placeholder-count="9">
-              <tr><td class="sm">{{m.from}}</td><td class="sm mute">{{m.to}}</td><td><span class="st {{m.tone}}">{{m.check}}</span></td></tr>
-            </sc-for>
-          </tbody>
-        </table>
-        <div class="row-g" style="justify-content: flex-end; margin-top: 16px"><button class="btn">Download report</button><button class="btn pri">Import into the CRM</button></div>
+    <section class="facts five" aria-label="Steps"><sc-for list="{{steps}}" as="s"><div><span>{{s.n}}. {{s.label}}</span><span class="sc c-{{s.c}}">{{s.state}}</span></div></sc-for></section>
+    <div class="cols" style="gap: 16px">
+      <section class="w" style="flex: 3 1 480px">
+        <div class="sec-h"><div><h2>What comes across</h2><p class="xs mute">Matching records merge with clients already in the CRM, never duplicated.</p></div></div>
+        <table class="b"><thead><tr><th>In Zoho Practice</th><th style="width: 38%; text-align: left">Becomes</th><th style="width: 160px">Check</th></tr></thead><tbody><sc-for list="{{map}}" as="m"><tr>
+          <td class="main"><span class="name">{{m.from}}</span></td><td>{{m.to}}</td><td class="fill"><span class="sc c-{{m.tone}}">{{m.check}}</span></td></tr></sc-for></tbody></table>
       </section>
-      <aside style="flex: 2 1 280px">
-        <h2>Switch-over checklist</h2>
-        <ul class="list" style="margin-top: 8px">
-          <sc-for list="{{checklist}}" as="c" hint-placeholder-count="8">
-            <li class="li" style="padding: 9px 0"><input class="check" type="checkbox" checked="{{c.done}}" onChange="{{c.toggle}}" aria-label="{{c.text}}"><span class="sm" style="color: {{c.color}}">{{c.text}}</span></li>
-          </sc-for>
-        </ul>
+      <aside class="w" style="flex: 2 1 300px">
+        <div class="sec-h"><h2>Switch-over checklist</h2><span class="sm mute num">{{nd}} of {{checklist.length}}</span></div>
+        <span class="bar" style="display: block; margin-bottom: 8px"><span style="width: {{pd}}"></span></span>
+        <ul class="list"><sc-for list="{{checklist}}" as="c"><li><label class="li ckl {{c.cls}}"><input class="check" type="checkbox" checked="{{c.done}}" onChange="{{c.toggle}}" aria-label="{{c.text}}"><span>{{c.text}}</span></label></li></sc-for></ul>
       </aside>
     </div>
-  </main>
-  </div>
+  </main></div>
 </div>
 </script>
 <script>ZK.def("Import", (function () {
@@ -282,8 +265,8 @@ class Component extends DCLogic {
 }
 
 return Component; })());</script>
-<script src="store.js?v=mxruu10v"></script>
-<script src="live.js?v=mxruu10v"></script>
+<script src="store.js?v=mxrvbdkn"></script>
+<script src="live.js?v=mxrvbdkn"></script>
 <script>start("Import");</script>
 </body>
 </html>

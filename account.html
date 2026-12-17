@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.lf{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#6F6C67}.lf .input{height:40px;font-size:14px}</style>
-<link rel="stylesheet" href="zk.css?v=mxruu10v">
+<link rel="stylesheet" href="zk.css?v=mxrvbdkn">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxruu10v"></script>
+<script src="zk.js?v=mxrvbdkn"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -212,22 +212,57 @@ return Component; })());</script>
   <div class="zk-side"><dc-import name="Sidebar" current="Account"></dc-import></div>
   <div class="zk-page"><dc-import name="TopBar"></dc-import>
   <main class="zk-main">
-    <header class="ph"><div class="cl"><span class="av big" style="background: {{me.bg}}">{{me.ini}}</span><div><h1>{{me.name}}</h1><p class="sub">{{role}}</p></div></div></header>
-    <div class="wg">
-      <section class="w"><h2 style="margin-bottom: 12px">Sign-in</h2><dl class="dl"><dt>Signs in with</dt><dd>{{signin}}</dd><dt>Role</dt><dd>{{role}}</dd></dl>
-        <div class="row-g" style="margin-top: 16px"><sc-if value="{{isPw}}"><button class="btn s" onClick="{{password}}">Change password</button></sc-if><a class="btn s" href="index.html">Sign out</a></div></section>
-      <section class="w w2"><h2 style="margin-bottom: 12px">What you can see</h2>
-        <table class="b"><thead><tr><th>Area</th><th style="width: 170px">Access</th></tr></thead><tbody><sc-for list="{{can}}" as="r"><tr><td class="main"><span class="name">{{r.t}}</span></td><td class="fill"><span class="sc c-{{r.c}}">{{r.v}}</span></td></tr></sc-for></tbody></table></section>
-      <section class="w w3"><div class="sec-h"><div><h2>See the CRM as a team member</h2><p class="xs mute">Demo only. Pick someone to check what they can and cannot see.</p></div></div>
-        <ul class="list"><sc-for list="{{as}}" as="m"><li class="li"><span class="av" style="background: {{m.bg}}">{{m.ini}}</span><div class="grow"><div class="t">{{m.name}}</div><div class="m">{{m.role}}</div></div><sc-if value="{{m.on}}"><span class="pill green">You now</span></sc-if><sc-if value="{{m.off}}"><button class="btn s" onClick="{{m.pick}}" aria-label="See as {{m.name}}">See as {{m.first}}</button></sc-if></li></sc-for></ul></section>
+    <div>
+      <p class="xs faint">My account</p>
+      <header class="ph" style="margin-top: 8px">
+        <div class="cl"><span class="av big" style="background: {{me.bg}}">{{me.ini}}</span><div><h1>{{me.name}}</h1><p class="row-g"><span class="tag {{rc}}">{{role}}</span><span class="tag">{{signin}}</span></p></div></div>
+        <div class="row-g"><a class="btn" href="index.html">Sign out</a></div>
+      </header>
+    </div>
+    <section class="facts" aria-label="My work">
+      <div><span>Clients I manage</span><b class="num">{{f.clients}}</b></div>
+      <div><span>My open tasks</span><b class="num">{{f.tasks}}</b></div>
+      <div><span>My late tasks</span><span class="sc c-{{f.lc}}">{{f.late}}</span></div>
+      <div><span>My next renewal</span><span class="sc c-{{f.rc}}">{{f.renewal}}</span></div>
+    </section>
+    <div class="cols" style="gap: 16px">
+      <div class="stack" style="flex: 3 1 480px">
+        <section class="w">
+          <div class="sec-h"><h2>My clients <span class="n">{{f.clients}}</span></h2><a class="link sm" href="clients.html">All clients</a></div>
+          <sc-if value="{{hasC}}"><table class="b"><thead><tr><th>Client</th><th style="width: 150px">Work status</th><th style="width: 130px">Next renewal</th></tr></thead><tbody><sc-for list="{{clients}}" as="c"><tr>
+            <td class="main"><a class="name" href="{{c.href}}">{{c.name}}</a><span class="u">{{c.sub}}</span></td><td class="fill"><span class="sc c-{{c.c}}">{{c.status}}</span></td><td class="mid"><span class="pill {{c.pc}}">{{c.renewal}}</span></td></tr></sc-for></tbody></table></sc-if>
+          <sc-if value="{{noC}}"><p class="empty">No clients yet. An admin can make you the account manager on a client.</p></sc-if>
+        </section>
+        <section class="w">
+          <div class="sec-h"><div><h2>See the CRM as a team member</h2><p class="xs mute">Demo only. Check what each person can and cannot see.</p></div></div>
+          <table class="b"><thead><tr><th>Person</th><th style="width: 150px">Sees</th><th style="width: 130px"><span class="sr">Action</span></th></tr></thead><tbody><sc-for list="{{as}}" as="m"><tr>
+            <td class="main"><span class="pn"><span class="av" style="background: {{m.bg}}">{{m.ini}}</span><span><span class="name">{{m.name}}</span><span class="u">{{m.role}}</span></span></span></td>
+            <td class="fill"><span class="sc c-{{m.sc}}">{{m.sees}}</span></td>
+            <td class="mid"><sc-if value="{{m.on}}"><span class="pill">You now</span></sc-if><sc-if value="{{m.off}}"><button class="btn s" onClick="{{m.pick}}" aria-label="See as {{m.name}}">See as {{m.first}}</button></sc-if></td></tr></sc-for></tbody></table>
+        </section>
+      </div>
+      <aside class="stack" style="flex: 2 1 300px">
+        <section class="w">
+          <div class="sec-h"><h2>My details</h2><button class="zk-mini" onClick="{{edit}}" aria-label="Edit my details">Edit</button></div>
+          <dl class="dl"><dt>Name</dt><dd>{{me.name}}</dd><dt>Work email</dt><dd>{{email}}</dd><dt>Phone</dt><dd>{{phone}}</dd><dt>Role</dt><dd>{{role}}</dd></dl>
+        </section>
+        <section class="w">
+          <div class="sec-h"><h2>Sign-in</h2><sc-if value="{{isPw}}"><button class="zk-mini" onClick="{{password}}">Change password</button></sc-if></div>
+          <dl class="dl"><dt>Signs in with</dt><dd>{{signin}}</dd><dt>Password</dt><dd>{{pw}}</dd></dl>
+        </section>
+        <section class="w">
+          <div class="sec-h"><h2>My access</h2></div>
+          <ul class="list acc"><sc-for list="{{can}}" as="r"><li class="li"><div class="grow"><div class="t">{{r.t}}</div></div><span class="pill {{r.c}}">{{r.v}}</span></li></sc-for></ul>
+        </section>
+      </aside>
     </div>
   </main></div>
 </div>
 </script>
 <script>ZK.def("Account", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxruu10v"></script>
-<script src="live.js?v=mxruu10v"></script>
+<script src="store.js?v=mxrvbdkn"></script>
+<script src="live.js?v=mxrvbdkn"></script>
 <script>start("Account");</script>
 </body>
 </html>

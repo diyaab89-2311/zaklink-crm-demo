@@ -138,11 +138,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .kcard .f .num:empty{display:none}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxruu10v">
+<link rel="stylesheet" href="zk.css?v=mxrvbdkn">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxruu10v"></script>
+<script src="zk.js?v=mxrvbdkn"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -238,7 +238,7 @@ return Component; })());</script>
         </section></sc-if>
         <sc-if value="{{show.renewals}}"><section class="w">
           <div class="sec-h"><h2>Renewals<span class="n">{{nR}}</span></h2><button class="btn s">+ Add renewal</button></div>
-          <table class="b"><thead><tr><th>Item</th><th style="width: 126px">Status</th><th style="width: 136px">Who is reminded</th><th style="width: 130px"><span class="sr">Action</span></th></tr></thead><tbody><sc-for list="{{dates}}" as="d"><tr><td class="main"><span class="name">{{d.item}}</span><span class="u">{{d.who}}Expires {{d.date}}</span></td><td class="fill"><span class="sc c-{{d.c}}">{{d.left}}</span></td><td class="mid"><button class="pill {{d.ac}}" onClick="{{d.setAlerts}}" aria-label="Who is reminded: {{d.item}}, {{d.who}}">{{d.alerts}}</button></td><td class="mid"><button class="btn s" onClick="{{d.renew}}" aria-label="{{d.btn}}: {{d.item}}, {{d.who}}">{{d.btn}}</button></td></tr></sc-for></tbody></table>
+          <table class="b"><thead><tr><th>Item</th><th style="width: 126px">Status</th><th style="width: 136px">Who is reminded</th><th style="width: 130px"><span class="sr">Action</span></th></tr></thead><tbody><sc-for list="{{dates}}" as="d"><tr><td class="main"><span class="name">{{d.item}}</span><span class="u">{{d.who}}{{d.word}} {{d.date}}</span></td><td class="fill"><span class="sc c-{{d.c}}">{{d.left}}</span></td><td class="mid"><button class="pill {{d.ac}}" onClick="{{d.setAlerts}}" aria-label="Who is reminded: {{d.item}}, {{d.who}}">{{d.alerts}}</button></td><td class="mid"><button class="btn s" onClick="{{d.renew}}" aria-label="{{d.btn}}: {{d.item}}, {{d.who}}">{{d.btn}}</button></td></tr></sc-for></tbody></table>
           <sc-if value="{{noR}}"><p class="sm mute">No expiry dates yet. Add one and the reminders are scheduled for you.</p></sc-if>
         </section></sc-if>
         <sc-if value="{{show.log}}"><section class="w">
@@ -272,11 +272,20 @@ return Component; })());</script>
           <sc-if value="{{noS}}"><p class="empty">Nothing sent yet. The first reminder goes out 90 days before an expiry.</p></sc-if>
         </section></sc-if>
       </div></sc-if>
-      <sc-if value="{{show.quotes}}"><div style="flex: 1 1 340px"><section class="w">
-          <div class="sec-h"><h2>Quotes</h2><span class="xs faint">In Zoho Books</span></div>
-          <ul class="list"><sc-for list="{{quotes}}" as="i"><li class="li" style="padding: 9px 0"><div class="grow"><div class="t sm">{{i.no}}</div><div class="m">{{i.what}}</div></div><div style="text-align: right"><div class="sm num">{{i.amount}}</div><span class="st {{i.tone}}">{{i.status}}</span></div></li></sc-for></ul>
+      <sc-if value="{{show.quotes}}"><div class="stack" style="flex: 1 1 100%">
+        <section class="w">
+          <div class="sec-h"><div><h2>Quotes <span class="n">{{quotes.length}}</span></h2><p class="xs mute">Created in Zoho Books.</p></div><button class="btn s">+ Create quote</button></div>
+          <sc-if value="{{hasQ}}"><table class="b"><thead><tr><th>Quote</th><th style="width: 120px">Sent on</th><th style="width: 130px">Status</th><th class="r" style="width: 130px">Amount, AED</th></tr></thead><tbody><sc-for list="{{quotes}}" as="i"><tr>
+            <td class="main"><span class="name">{{i.what}}</span><span class="u">{{i.no}}</span></td><td class="mid num">{{i.day}}</td><td class="fill"><span class="sc c-{{i.tone}}">{{i.status}}</span></td><td class="r num">{{i.amount}}</td></tr></sc-for></tbody></table></sc-if>
           <sc-if value="{{noQ}}"><p class="empty">No quotes yet.</p></sc-if>
-      </section></div></sc-if>
+        </section>
+        <section class="w">
+          <div class="sec-h"><div><h2>Invoices <span class="n">{{invoices.length}}</span></h2><p class="xs mute">{{owed}}. Payments come from Zoho Books.</p></div><button class="btn s">+ Create invoice</button></div>
+          <sc-if value="{{hasI}}"><table class="b"><thead><tr><th>Invoice</th><th style="width: 130px">Status</th><th style="width: 120px"><span class="sr">Action</span></th><th class="r" style="width: 130px">Amount, AED</th></tr></thead><tbody><sc-for list="{{invoices}}" as="i"><tr>
+            <td class="main"><span class="name">{{i.what}}</span><span class="u">{{i.no}}</span></td><td class="fill"><span class="sc c-{{i.tone}}">{{i.status}}</span></td><td class="mid"><sc-if value="{{i.open}}"><button class="btn s" onClick="{{i.pay}}" aria-label="Mark {{i.no}} paid">Mark paid</button></sc-if></td><td class="r num">{{i.amount}}</td></tr></sc-for></tbody></table></sc-if>
+          <sc-if value="{{noI}}"><p class="empty">No invoices yet.</p></sc-if>
+        </section>
+      </div></sc-if>
       <sc-if value="{{show.side}}"><aside style="flex: 2 1 300px; display: flex; flex-direction: column; gap: 16px">
         <sc-if value="{{show.invoices}}"><section class="w">
           <div class="sec-h"><h2>Invoices</h2><span class="xs faint">From Zoho Books</span></div>
@@ -304,8 +313,8 @@ return Component; })());</script>
 </script>
 <script>ZK.def("Client", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxruu10v"></script>
-<script src="live.js?v=mxruu10v"></script>
+<script src="store.js?v=mxrvbdkn"></script>
+<script src="live.js?v=mxrvbdkn"></script>
 <script>start("Client");</script>
 </body>
 </html>

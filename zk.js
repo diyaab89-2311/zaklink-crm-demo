@@ -138,6 +138,10 @@ const Shell = {
     tasks: '<rect x="3.5" y="3.5" width="17" height="17" rx="1"/><path d="M8 12l3 3 5-6"/>',
     renewals: '<rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    person: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.500 1.600-2.200 3-2.200s2.500.7 3 2.200M15 10h3M15 14h3"/>',
+    quote: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h4"/>',
+    invoice: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+    log: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
