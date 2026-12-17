@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}.chart > div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}.chart b{display:block;width:100%;max-width:28px;border-radius:3px 3px 0 0;background:#E4DFD8}.chart b.cur{background:#E0988F}.chart span{font-size:11px;color:#77736C}.hb{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:12px;font-size:13px;padding:6px 0}</style>
-<link rel="stylesheet" href="zk.css?v=mxrvbdkn">
+<link rel="stylesheet" href="zk.css?v=mxrvtyya">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrvbdkn"></script>
+<script src="zk.js?v=mxrvtyya"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -225,6 +225,10 @@ return Component; })());</script>
         <div class="gb one"><sc-for list="{{ren}}" as="m"><div tabindex="0" role="img" aria-label="{{m.tip}}" data-tip="{{m.tip}}"><em>{{m.n}}</em><p><b class="{{m.cls}}" style="height: {{m.h}}"></b></p><span>{{m.m}}</span></div></sc-for></div></section>
       <section class="w"><div class="sec-h"><h2>Quoted by month</h2></div>
         <div class="gb one"><sc-for list="{{quoted}}" as="m"><div tabindex="0" role="img" aria-label="{{m.tip}}" data-tip="{{m.tip}}"><p><b style="height: {{m.h}}"></b></p><span>{{m.m}}</span></div></sc-for></div></section>
+      <section class="w w2"><div class="sec-h"><h2>Projects by month</h2><ul class="leg" style="margin: 0"><li><i style="background: #2563B8"></i>New</li><li><i style="background: #E08A1E"></i>Completed</li></ul></div>
+        <div class="gb"><sc-for list="{{pm}}" as="m"><div tabindex="0" role="img" aria-label="{{m.tip}}" data-tip="{{m.tip}}"><p><b style="height: {{m.f}}"></b><b class="two" style="height: {{m.c}}"></b></p><span>{{m.m}}</span></div></sc-for></div></section>
+      <section class="w"><div class="sec-h"><h2>Projects by status</h2><a class="link" href="projects.html">Open</a></div>
+        <sc-for list="{{status}}" as="p"><div class="hb c-{{p.c}}" style="grid-template-columns: 130px 1fr 24px"><span>{{p.label}}</span><span class="bar"><span style="width: {{p.pct}}"></span></span><span class="num" style="text-align: right">{{p.n}}</span></div></sc-for></section>
       <section class="w w3"><div class="sec-h"><h2>Projects by service</h2><span class="xs faint">Last 12 months</span></div>
         <sc-for list="{{services}}" as="s"><div class="hb" style="grid-template-columns: 160px 1fr 24px"><span>{{s.label}}</span><span class="bar"><span style="width: {{s.pct}}"></span></span><span class="num" style="text-align: right">{{s.n}}</span></div></sc-for></section>
     </div>
@@ -233,8 +237,8 @@ return Component; })());</script>
 </script>
 <script>ZK.def("Analytics", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrvbdkn"></script>
-<script src="live.js?v=mxrvbdkn"></script>
+<script src="store.js?v=mxrvtyya"></script>
+<script src="live.js?v=mxrvtyya"></script>
 <script>start("Analytics");</script>
 </body>
 </html>

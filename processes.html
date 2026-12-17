@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.pl{display:flex;flex-direction:column;gap:1px}.pl button{display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;background:transparent;text-align:left;height:34px;padding:0 10px;border-radius:6px;font-size:13px;color:#5C5955}.pl button:hover{background:#F6F5F3}.pl button.on{background:#F6F4F1;color:#3A3A40;font-weight:500;box-shadow:none}.pl button span{font-size:12px;color:#77736C;font-weight:400}</style>
-<link rel="stylesheet" href="zk.css?v=mxrvbdkn">
+<link rel="stylesheet" href="zk.css?v=mxrvtyya">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrvbdkn"></script>
+<script src="zk.js?v=mxrvtyya"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -220,19 +220,21 @@ return Component; })());</script>
           <div><h2>{{cur.name}}</h2><p class="xs mute" style="margin-top: 4px"><sc-if value="{{cur.isDef}}"><span class="pill green">Default</span> Added to new {{cur.service}} projects automatically</sc-if><sc-if value="{{cur.notDef}}">For {{cur.service}}. <button class="zk-mini" onClick="{{makeDef}}">Make this the default</button></sc-if></p></div>
           <div class="row-g"><button class="btn s" onClick="{{copy}}">Duplicate</button><button class="btn s" onClick="{{apply}}">Apply to projects…</button><button class="btn s" onClick="{{start}}">Start a project</button></div>
         </div>
-        <table class="b pr"><thead><tr><th style="width: 44px">#</th><th style="text-align: left">Step</th><th style="width: 150px">Role</th><th style="width: 80px">Due</th><th style="width: 158px"><span class="sr">Actions</span></th></tr></thead><tbody><sc-for list="{{cur.steps}}" as="s"><tr>
-          <td class="mid mute num hide-s">{{s.i}}</td><td class="main"><span class="name">{{s.step}}</span></td><td class="mid"><span class="tag {{s.rc}}">{{s.role}}</span></td><td class="mid num">Day {{s.day}}</td>
+        <table class="b pr"><thead><tr><th style="width: 66px">#</th><th style="text-align: left">Step</th><th style="width: 150px">Role</th><th style="width: 80px">Due</th><th style="width: 158px"><span class="sr">Actions</span></th></tr></thead><tbody><sc-for list="{{cur.steps}}" as="s"><tr>
+          <td class="mid mute num"><label class="stp"><input class="check" type="checkbox" checked="{{s.sel}}" onChange="{{s.toggle}}" aria-label="Select step {{s.i}}">{{s.i}}</label></td><td class="main"><span class="name">{{s.step}}</span></td><td class="mid"><span class="tag {{s.rc}}">{{s.role}}</span></td><td class="mid num">Day {{s.day}}</td>
           <td class="mid"><span class="acts"><button onClick="{{s.up}}" disabled="{{s.first}}" aria-label="Move up: step {{s.i}}">↑</button><button onClick="{{s.down}}" disabled="{{s.last}}" aria-label="Move down: step {{s.i}}">↓</button><button onClick="{{s.edit}}" aria-label="Edit step {{s.i}}">Edit</button><button onClick="{{s.del}}" disabled="{{s.only}}" aria-label="Remove step {{s.i}}">×</button></span></td></tr></sc-for></tbody></table>
-        <button class="btn ghost s" style="margin-top: 10px">+ Add step</button>
+        <div class="row-g" style="margin-top: 10px"><button class="btn ghost s">+ Add step</button><button class="btn ghost s" onClick="{{many}}">Paste several steps</button></div>
       </section>
     </div>
+    <sc-if value="{{hasSel}}"><div role="region" aria-label="Bulk actions" class="bulk"><b>{{selCount}}</b><span>selected</span>
+      <button class="btn s" onClick="{{bulkRole}}">Set role</button><button class="btn s" onClick="{{bulkDay}}">Set due day</button><button class="btn s" onClick="{{bulkDel}}">Remove</button><button class="btn s ghost" onClick="{{clear}}" aria-label="Clear selection">×</button></div></sc-if>
   </main></div>
 </div>
 </script>
 <script>ZK.def("Processes", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrvbdkn"></script>
-<script src="live.js?v=mxrvbdkn"></script>
+<script src="store.js?v=mxrvtyya"></script>
+<script src="live.js?v=mxrvtyya"></script>
 <script>start("Processes");</script>
 </body>
 </html>

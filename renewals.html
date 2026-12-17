@@ -139,11 +139,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
 <style>.lad{display:inline-flex;gap:4px;align-items:center}.lad i{width:7px;height:7px;border-radius:50%;background:#EEEBE7}.lad i.p{background:#A9A49C}.lad i.n{background:#E0988F}</style>
-<link rel="stylesheet" href="zk.css?v=mxrvbdkn">
+<link rel="stylesheet" href="zk.css?v=mxrvtyya">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrvbdkn"></script>
+<script src="zk.js?v=mxrvtyya"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -225,27 +225,27 @@ return Component; })());</script>
     <sc-for list="{{groups}}" as="g"><section class="bg c-{{g.c}}">
       <h2 class="bg-h"><button onClick="{{g.toggle}}" aria-label="{{g.label}}: show or hide" aria-expanded="{{g.exp}}"><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>{{g.label}}</button><span>{{g.n}}</span></h2>
       <sc-if value="{{g.open}}"><div class="bx"><table class="b">
-        <thead><tr><th style="width: 27%">Item</th><th style="width: 11%">Owner</th><th style="width: 13%">Status</th><th style="width: 11%">Expires</th><th style="width: 12%">Reminders sent</th><th style="width: 13%">Who is reminded</th><th style="width: 13%"><span class="sr">Action</span></th></tr></thead>
+        <thead><tr><th style="width: 25%">Item</th><th style="width: 11%">Owner</th><th style="width: 13%">Status</th><th style="width: 11%">Expires</th><th style="width: 11%">Reminders sent</th><th style="width: 12%">Who is reminded</th><th style="width: 17%"><span class="sr">Action</span></th></tr></thead>
         <tbody><sc-for list="{{g.rows}}" as="r"><tr>
-          <td class="main"><span class="name">{{r.title}}</span><a class="u" href="{{r.href}}">{{r.who}}{{r.client}}</a></td>
+          <td class="main"><span class="name">{{r.title}}</span><a class="u" href="{{r.href}}">{{r.ref}}{{r.who}}{{r.client}}</a></td>
           <td><span class="who"><span class="av" style="background: {{r.o.bg}}">{{r.o.ini}}</span>{{r.o.first}}</span></td>
           <td class="fill"><span class="sc c-{{r.c}}">{{r.due}}</span></td>
           <td class="mid num">{{r.date}}</td>
           <td class="mid hide-s"><span class="lad" role="img" aria-label="{{r.ladderLabel}}"><sc-for list="{{r.ladder}}" as="s"><i class="{{s}}"></i></sc-for></span></td>
           <td class="mid"><button class="pill {{r.ac}}" onClick="{{r.setAlerts}}" aria-label="Who is reminded: {{r.title}}, {{r.who}}{{r.client}}">{{r.alerts}}</button></td>
-          <td class="mid"><button class="btn s" onClick="{{r.renew}}" aria-label="{{r.btn}}: {{r.title}}, {{r.who}}{{r.client}}">{{r.btn}}</button></td>
+          <td class="mid"><button class="btn s" onClick="{{r.renew}}" aria-label="{{r.btn}}: {{r.title}}, {{r.who}}{{r.client}}">{{r.btn}}</button><button class="btn s ghost" onClick="{{r.edit}}" aria-label="Edit {{r.title}}, {{r.who}}{{r.client}}">Edit</button></td>
         </tr></sc-for></tbody>
       </table></div></sc-if>
     </section></sc-for>
     <sc-if value="{{none}}"><p class="empty">Nothing matches. Clear the search or the person filter.</p></sc-if>
-    <p class="xs faint">Reminder steps: 90, 60, 30, 15 and 5 days before, and on the day. Dark = sent, coral = next. Marking renewed sets the next expiry and its reminders. No reminders go out after the expiry date.</p>
+    <p class="xs faint">Reminders go out {{daysText}}. Dark = sent, coral = next. Marking renewed sets the next expiry and its reminders. No reminders go out after the expiry date.</p>
   </main></div>
 </div>
 </script>
 <script>ZK.def("Renewals", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrvbdkn"></script>
-<script src="live.js?v=mxrvbdkn"></script>
+<script src="store.js?v=mxrvtyya"></script>
+<script src="live.js?v=mxrvtyya"></script>
 <script>start("Renewals");</script>
 </body>
 </html>

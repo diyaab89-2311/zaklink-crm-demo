@@ -138,11 +138,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .kcard .f .num:empty{display:none}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxrvbdkn">
+<link rel="stylesheet" href="zk.css?v=mxrvtyya">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrvbdkn"></script>
+<script src="zk.js?v=mxrvtyya"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -238,7 +238,7 @@ return Component; })());</script>
         </section></sc-if>
         <sc-if value="{{show.renewals}}"><section class="w">
           <div class="sec-h"><h2>Renewals<span class="n">{{nR}}</span></h2><button class="btn s">+ Add renewal</button></div>
-          <table class="b"><thead><tr><th>Item</th><th style="width: 126px">Status</th><th style="width: 136px">Who is reminded</th><th style="width: 130px"><span class="sr">Action</span></th></tr></thead><tbody><sc-for list="{{dates}}" as="d"><tr><td class="main"><span class="name">{{d.item}}</span><span class="u">{{d.who}}{{d.word}} {{d.date}}</span></td><td class="fill"><span class="sc c-{{d.c}}">{{d.left}}</span></td><td class="mid"><button class="pill {{d.ac}}" onClick="{{d.setAlerts}}" aria-label="Who is reminded: {{d.item}}, {{d.who}}">{{d.alerts}}</button></td><td class="mid"><button class="btn s" onClick="{{d.renew}}" aria-label="{{d.btn}}: {{d.item}}, {{d.who}}">{{d.btn}}</button></td></tr></sc-for></tbody></table>
+          <table class="b"><thead><tr><th>Item</th><th style="width: 126px">Status</th><th style="width: 136px">Who is reminded</th><th style="width: 176px"><span class="sr">Action</span></th></tr></thead><tbody><sc-for list="{{dates}}" as="d"><tr><td class="main"><span class="name">{{d.item}}</span><span class="u">{{d.who}}{{d.word}} {{d.date}}{{d.ref}}</span></td><td class="fill"><span class="sc c-{{d.c}}">{{d.left}}</span></td><td class="mid"><button class="pill {{d.ac}}" onClick="{{d.setAlerts}}" aria-label="Who is reminded: {{d.item}}, {{d.who}}">{{d.alerts}}</button></td><td class="mid"><button class="btn s" onClick="{{d.renew}}" aria-label="{{d.btn}}: {{d.item}}, {{d.who}}">{{d.btn}}</button><button class="btn s ghost" onClick="{{d.edit}}" aria-label="Edit {{d.item}}, {{d.who}}">Edit</button></td></tr></sc-for></tbody></table>
           <sc-if value="{{noR}}"><p class="sm mute">No expiry dates yet. Add one and the reminders are scheduled for you.</p></sc-if>
         </section></sc-if>
         <sc-if value="{{show.log}}"><section class="w">
@@ -249,8 +249,8 @@ return Component; })());</script>
         </section></sc-if>
         <sc-if value="{{show.people}}"><section class="w">
           <div class="sec-h"><div><h2>People and visas</h2><p class="xs mute">Contacts, visas and Emirates IDs. The expiry is worked out from the issue date and added to Renewals.</p></div><button class="btn s" onClick="{{addPerson}}">+ Add person</button></div>
-          <div class="sx"><table class="b" style="min-width: 820px"><thead><tr><th>Person</th><th style="width: 150px">Visa</th><th style="width: 116px">Issued</th><th style="width: 116px">Expires</th><th style="width: 128px">Status</th><th style="width: 160px">Emirates ID</th><th style="width: 70px"><span class="sr">Action</span></th></tr></thead><tbody><sc-for list="{{people}}" as="h"><tr>
-            <td class="main"><span class="name">{{h.name}}</span><span class="u">{{h.rel}} · {{h.reach}}</span></td><td class="mid"><span class="tag">{{h.visa}}</span></td><td class="mid num hide-s">{{h.issued}}</td><td class="mid num hide-s">{{h.exp}}</td><td class="fill"><span class="sc c-{{h.c}}">{{h.left}}</span></td><td class="mid num">{{h.eid}}</td><td class="mid"><button class="btn s" onClick="{{h.edit}}" aria-label="Edit {{h.name}}">Edit</button></td></tr></sc-for></tbody></table></div>
+          <div class="sx"><table class="b" style="min-width: 900px"><thead><tr><th>Person</th><th style="width: 150px">Visa</th><th style="width: 116px">Issued</th><th style="width: 116px">Expires</th><th style="width: 128px">Status</th><th style="width: 176px">Emirates ID</th><th style="width: 70px"><span class="sr">Action</span></th></tr></thead><tbody><sc-for list="{{people}}" as="h"><tr>
+            <td class="main"><span class="name">{{h.name}}</span><span class="u">{{h.rel}} · {{h.reach}}</span></td><td class="mid two"><span class="tag">{{h.visa}}</span><span class="u">{{h.file}}</span></td><td class="mid num hide-s">{{h.issued}}</td><td class="mid num hide-s">{{h.exp}}</td><td class="fill"><span class="sc c-{{h.c}}">{{h.left}}</span></td><td class="mid num two">{{h.eid}}<span class="u">{{h.eidx}}</span><span class="u">{{h.uid}}</span></td><td class="mid"><button class="btn s" onClick="{{h.edit}}" aria-label="Edit {{h.name}}">Edit</button></td></tr></sc-for></tbody></table></div>
           <sc-if value="{{noH}}"><p class="empty">Nobody added yet.</p></sc-if>
           <p class="xs mute" style="margin-top: 12px">Passport numbers, dates of birth and religion are not stored, on purpose.</p>
         </section></sc-if>
@@ -258,8 +258,10 @@ return Component; })());</script>
           <div class="sec-h"><div><h2>Tax</h2><p class="xs mute">The next deadlines are worked out for you and kept in Renewals.</p></div><button class="btn s" onClick="{{editTax}}">Edit tax details</button></div>
           <dl class="dl" style="grid-template-columns: 150px 1fr; margin-bottom: 16px"><dt>Company set up on</dt><dd>{{inc}}</dd><dt>Financial year</dt><dd>{{fy}}</dd></dl>
           <div class="txs"><sc-for list="{{tax}}" as="t"><div class="tx"><div class="sec-h"><h3>{{t.title}}</h3><span class="pill {{t.rc}}">{{t.reg}}</span></div>
-            <dl class="dl"><dt>Tax number</dt><dd>{{t.no}}</dd><dt>Next return</dt><dd>{{t.due}}</dd></dl>
+            <dl class="dl"><dt>Tax number</dt><dd>{{t.no}}</dd><dt>Effective from</dt><dd>{{t.from}}</dd><dt>Returns</dt><dd>{{t.every}}</dd><dt>Next return</dt><dd>{{t.due}}</dd></dl>
             <span class="sc c-{{t.c}}">{{t.left}}</span><p class="xs mute">{{t.extra}}. {{t.note}}</p><sc-if value="{{t.has}}"><button class="btn s" onClick="{{t.file}}" aria-label="Mark filed: {{t.title}}">Mark filed</button></sc-if></div></sc-for></div>
+          <sc-if value="{{hasY}}"><h3 class="hh">Corporate Tax filing dates</h3>
+          <table class="b"><thead><tr><th>Financial year</th><th style="width: 34%">Period</th><th style="width: 20%">Return due</th><th style="width: 20%">Status</th></tr></thead><tbody><sc-for list="{{years}}" as="y"><tr><td class="main"><span class="name">{{y.year}}</span></td><td class="mid num">{{y.period}}</td><td class="mid num">{{y.due}}</td><td class="fill"><span class="sc c-{{y.c}}">{{y.status}}</span></td></tr></sc-for></tbody></table></sc-if>
         </section></sc-if>
         <sc-if value="{{show.docs}}"><section class="w">
           <div class="sec-h"><div><h2>Documents</h2><p class="xs mute">Trade licences, passports, Emirates IDs and other files, in private storage.</p></div><button class="btn s">+ Add document</button></div>
@@ -298,11 +300,11 @@ return Component; })());</script>
         <sc-if value="{{show.overview}}">
           <section class="w">
             <div class="sec-h" style="margin-bottom: 12px"><h2>Details</h2><button class="zk-mini" onClick="{{edit}}" aria-label="Edit details">Edit</button></div>
-            <dl class="dl"><dt>Licence no.</dt><dd>{{c.licence}}</dd><dt>Activity</dt><dd>{{c.activity}}</dd><dt>Account mgr</dt><dd>{{c.manager}}</dd><dt>Corporate Tax</dt><dd>{{c.tax}}</dd><dt>VAT</dt><dd>{{c.vat}}</dd></dl>
+            <dl class="dl"><dt>Legal form</dt><dd>{{c.form}}</dd><dt>Licence no.</dt><dd>{{c.licence}}</dd><dt>Set up on</dt><dd>{{c.since}}</dd><dt>Activity</dt><dd>{{c.activity}}</dd><dt>Address</dt><dd>{{c.address}}</dd><dt>Corporate Tax</dt><dd>{{c.tax}}</dd><dt>VAT</dt><dd>{{c.vat}}</dd><dt>Drive folder</dt><dd><sc-if value="{{c.hasF}}"><a class="link" href="{{c.folder}}" target="_blank" rel="noopener">Open folder</a></sc-if><sc-if value="{{c.noF}}">Not added</sc-if></dd><dt>Notes</dt><dd>{{c.notes}}</dd></dl>
           </section>
           <section class="w">
             <h2 style="margin-bottom: 10px">Main contact</h2>
-            <div class="sm">{{c.contact}}</div><div class="xs mute" style="margin-top: 2px; overflow-wrap: anywhere">{{c.reach}}</div>
+            <div class="name" style="margin-bottom: 8px">{{c.contact}}</div><dl class="dl"><dt>Email</dt><dd style="overflow-wrap: anywhere">{{c.mail}}</dd><dt>Phone</dt><dd>{{c.phone}}</dd><dt>WhatsApp</dt><dd>{{c.wa}}</dd><dt>Country</dt><dd>{{c.country}}</dd></dl>
             <div class="row-g" style="margin-top: 12px"><button class="btn s">Email</button><button class="btn s">WhatsApp</button></div>
           </section>
         </sc-if>
@@ -313,8 +315,8 @@ return Component; })());</script>
 </script>
 <script>ZK.def("Client", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrvbdkn"></script>
-<script src="live.js?v=mxrvbdkn"></script>
+<script src="store.js?v=mxrvtyya"></script>
+<script src="live.js?v=mxrvtyya"></script>
 <script>start("Client");</script>
 </body>
 </html>

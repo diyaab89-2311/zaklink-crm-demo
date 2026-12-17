@@ -324,6 +324,15 @@ button.sc{cursor:pointer;transition:filter .12s}button.sc:hover{filter:brightnes
 .app .ckl{display:flex;align-items:center;gap:12px;font-size:13.5px;cursor:pointer}.ckl.done span{color:#66636A;text-decoration:line-through;text-decoration-color:#B9B4AB}.app li:first-child > .ckl{border-top:0}
 .pg-Processes .cols > section table.b{border:1px solid #E4E0DA;border-collapse:separate;border-spacing:0;border-radius:8px;overflow:hidden}.pg-Processes .b tbody tr:last-child td{border-bottom:0}
 .na{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center;background:#FFFFFF;color:#3A3A40}.na-l{font:500 22px/1 "Instrument Sans",Inter,sans-serif;letter-spacing:.14em}.na i{width:28px;height:2px;background:#E03A2F;margin:8px 0 28px}.na p{max-width:320px;margin:10px 0 24px;font-size:13.5px;line-height:1.5;color:#5F5D63}.na .btn{width:100%;max-width:360px;height:40px;justify-content:center}
+/* details from Firas's document: tax years, reminder days, task filters, step tools */
+.app .when{grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}.rd{border:1px solid #E4E0DA;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;padding-bottom:8px;background:#FFFFFF}.app .rd .sc{border-radius:0;margin-bottom:8px}.rd label{display:flex;align-items:center;gap:8px;padding:4px 12px;font-size:13px;cursor:pointer}.rd .zk-mini{align-self:flex-start;margin:2px 12px 0;font-size:12px}
+.tb-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sel{height:34px;max-width:100%;border:1px solid #DCD8D1;border-radius:6px;padding:0 30px 0 11px;font:inherit;font-size:13px;color:#2E2E34;appearance:none;-webkit-appearance:none;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2355535A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 10px center}
+.pickall,.stp{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font:inherit}.stp{gap:9px}.b td.two{line-height:1.35}.b td.two .u{font-size:11.5px}.b td .btn.s.ghost{margin-left:2px;padding:0 8px;border-color:transparent;background:transparent;text-decoration:underline;text-decoration-color:#CFCAC2;text-underline-offset:3px}
+.b:has(td.two) td{height:62px}
+.zk-who{flex:none;height:28px;max-width:130px;border:1px solid #E4E0DA;border-radius:6px;background:#FFFFFF;font:400 12.5px Inter,sans-serif;color:#55535A;padding:0 6px}
+.zk-who{appearance:none;-webkit-appearance:none;width:124px;padding:0 24px 0 9px;background:#FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%2355535A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 8px center}
+.zk-row:has(.zk-who) label{flex:1}.zk-row:has(.zk-who) > em{width:52px;text-align:right}
+.zk-field:has(textarea){grid-column:1/-1}
 /* pop-ups */
 .zk-choice strong{color:#2E2E34}.zk-choice:last-child:nth-child(odd){grid-column:1/-1}.zk-field{min-width:0}.zk-field input,.zk-field select{width:100%;min-width:0}.zk-field input.check{width:17px;min-width:17px}
 .zk-head h2{font-weight:600!important;font-size:17px}.zk-h{font-weight:600!important;font-size:13px!important;color:#2E2E34!important}
@@ -359,6 +368,7 @@ button.sc{cursor:pointer;transition:filter .12s}button.sc:hover{filter:brightnes
   .b small.mp:not(:empty)::after{content:' margin'}
   .gb{gap:4px}.gb.one b{flex-basis:16px}.gb span{font-size:9.5px}.acts button{min-height:34px}.pr td.main{flex:1 1 100%}
   .when{grid-template-columns:repeat(3,1fr)}.fm,.mails{grid-template-columns:1fr}.facts.five{grid-template-columns:1fr}.facts.five > div{flex-direction:row;align-items:center;justify-content:space-between;border:0!important;border-top:1px solid #E9E6E0!important;padding:8px 14px}.facts.five > div:first-child{border-top:0!important}.facts.five > div > span:first-child{border:0;padding:0;font-size:13.5px;color:#2E2E34}.facts.five .sc{width:74px;height:26px;border-radius:6px;font-size:12.5px}
+  .app .when{grid-template-columns:1fr 1fr}.tb{flex-wrap:wrap}.tb-f{flex:1 1 100%}.tb-f .sel{flex:1 1 120px;min-width:0;height:40px;font-size:16px}.tb-f .seg{flex:1 1 100%}.tb-f .seg button{flex:1!important;min-height:34px}.b td.two .u:not(:empty){display:inline;margin-left:6px}.b:has(td.two) td{height:auto}.zk-who{font-size:16px;height:34px;max-width:112px}
   .app .ckl{flex-wrap:nowrap}.when .sc{font-size:12px;padding:0 4px;white-space:nowrap}.b tr:has(.wrap) td.fill{height:auto}
   .b tr:has(.wrap) td{height:auto}.b tr:has(.wrap) .sc{height:28px;min-height:0}
   .app .seg{overflow-x:auto;max-width:100%}.app .seg button{flex:none}
@@ -373,3 +383,10 @@ button.sc{cursor:pointer;transition:filter .12s}button.sc:hover{filter:brightnes
   #zk-pop button{min-height:42px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+@media (max-width:760px){
+  .pg-Analytics .app .hb,.app.pg-Analytics .hb,.pg-Analytics .hb{grid-template-columns:104px 1fr 22px!important}
+  .pg-Analytics .hb:has(> :nth-child(4)){grid-template-columns:78px 1fr 18px 52px!important}
+  .sx table.b.an{min-width:560px!important}.sx .an th.r{text-align:right}
+  .pg-Processes .cols > section table.b{border:0;border-radius:0;overflow:visible}
+}

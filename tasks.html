@@ -138,11 +138,11 @@ h1,h2,h3{font-weight:500}h1{font-size:21px}h2{font-size:14px}
 .kcard .f .num:empty{display:none}
 .sec-h .btn.ghost,.t .btn.ghost{margin-right:-10px}
 </style>
-<link rel="stylesheet" href="zk.css?v=mxrvbdkn">
+<link rel="stylesheet" href="zk.css?v=mxrvtyya">
 </head>
 <body>
 <div id="app"></div>
-<script src="zk.js?v=mxrvbdkn"></script>
+<script src="zk.js?v=mxrvtyya"></script>
 <script type="text/zk-template" id="t-Sidebar">
 
 <nav class="sb" aria-label="Main menu">
@@ -215,11 +215,13 @@ return Component; })());</script>
     <div class="tabs" role="tablist" aria-label="Whose tasks"><sc-for list="{{whose}}" as="w"><button role="tab" aria-selected="{{w.on}}" onClick="{{w.pick}}">{{w.label}}</button></sc-for></div>
     <div class="tb"><button class="btn pri">+ New task</button>
       <label class="tb-s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="text" aria-label="Search tasks" placeholder="Search tasks" value="{{q}}" onInput="{{type}}"></label>
-      <div class="tb-p" role="group" aria-label="Filter by team member"><span>Person</span><sc-for list="{{people}}" as="m"><button class="av {{m.on}}" style="background: {{m.bg}}" aria-pressed="{{m.pressed}}" aria-label="Show only {{m.name}}" title="{{m.name}}" onClick="{{m.pick}}">{{m.ini}}</button></sc-for></div></div>
+      <div class="tb-p" role="group" aria-label="Filter by team member"><span>Person</span><sc-for list="{{people}}" as="m"><button class="av {{m.on}}" style="background: {{m.bg}}" aria-pressed="{{m.pressed}}" aria-label="Show only {{m.name}}" title="{{m.name}}" onClick="{{m.pick}}">{{m.ini}}</button></sc-for></div>
+      <div class="tb-f"><select class="sel" aria-label="Filter by role" onChange="{{setRole}}"><sc-for list="{{roles}}" as="o"><option value="{{o.v}}" selected="{{o.on}}">{{o.l}}</option></sc-for></select><select class="sel" aria-label="Filter by due date" onChange="{{setDueF}}"><sc-for list="{{dues}}" as="o"><option value="{{o.v}}" selected="{{o.on}}">{{o.l}}</option></sc-for></select>
+        <div class="seg" role="tablist" aria-label="Which tasks"><sc-for list="{{steps}}" as="w"><button role="tab" aria-selected="{{w.on}}" onClick="{{w.pick}}">{{w.label}}</button></sc-for></div></div></div>
     <sc-for list="{{groups}}" as="g"><section class="bg c-{{g.c}}">
       <h2 class="bg-h"><button onClick="{{g.toggle}}" aria-label="{{g.label}}: show or hide" aria-expanded="{{g.exp}}"><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>{{g.label}}</button><span>{{g.n}}</span></h2>
       <sc-if value="{{g.open}}"><div class="bx"><table class="b">
-        <thead><tr><th style="width: 36%">Task</th><th style="width: 12%">Owner</th><th style="width: 12%">Role</th><th style="width: 11%">Due date</th><th style="width: 15%">Project status</th><th style="width: 14%">Process</th></tr></thead>
+        <thead><tr><th style="width: 36%"><label class="pickall"><input class="check" type="checkbox" checked="{{g.every}}" onChange="{{g.pickAll}}" aria-label="Select all: {{g.label}}">Task</label></th><th style="width: 12%">Owner</th><th style="width: 12%">Role</th><th style="width: 11%">Due date</th><th style="width: 15%">Project status</th><th style="width: 14%">Process</th></tr></thead>
         <tbody><sc-for list="{{g.rows}}" as="r"><tr>
           <td class="main ck"><input class="check" type="checkbox" checked="{{r.sel}}" onChange="{{r.toggle}}" aria-label="Select: {{r.title}}, {{r.where}}"><div><span class="name">{{r.title}}</span><a class="u" href="{{r.href}}">{{r.where}}</a></div></td>
           <td><button class="who" onClick="{{r.setWho}}" aria-label="Change owner: {{r.title}}"><span class="av" style="background: {{r.o.bg}}">{{r.o.ini}}</span>{{r.o.first}}</button></td>
@@ -239,8 +241,8 @@ return Component; })());</script>
 </script>
 <script>ZK.def("Tasks", (function () {class Component extends DCLogic {}
 return Component; })());</script>
-<script src="store.js?v=mxrvbdkn"></script>
-<script src="live.js?v=mxrvbdkn"></script>
+<script src="store.js?v=mxrvtyya"></script>
+<script src="live.js?v=mxrvtyya"></script>
 <script>start("Tasks");</script>
 </body>
 </html>
